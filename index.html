@@ -3,9 +3,41 @@
 <head>
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-    <title>Odooclaw - The Lightweight AI Assistant for Odoo</title>
-    <meta id="meta-description" name="description" content="Odooclaw v0.3.0 brings secure business operations, strategic Engram memory, OCR, voice, and Browser Copilot into real Odoo workflows.">
+    <title>OdooClaw — Open source AI assistant for Odoo ERP</title>
+    <meta id="meta-description" name="description" content="OdooClaw brings secure AI assistance, OCR, voice, memory, MCP tools, and Browser Copilot into real Odoo ERP workflows."/>
+    <meta name="robots" content="index,follow,max-image-preview:large"/>
+    <meta name="author" content="Nicolás Ramos"/>
+    <meta name="theme-color" content="#edf8ff"/>
+    <link rel="canonical" href="https://odooclaw.dev/"/>
+    <link rel="alternate" hreflang="en" href="https://odooclaw.dev/"/>
+    <link rel="alternate" hreflang="es" href="https://odooclaw.dev/"/>
+    <link rel="alternate" hreflang="x-default" href="https://odooclaw.dev/"/>
+    <meta property="og:site_name" content="OdooClaw"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:url" content="https://odooclaw.dev/"/>
+    <meta property="og:title" content="OdooClaw — Open source AI assistant for Odoo ERP"/>
+    <meta id="og-description" property="og:description" content="Secure AI assistance, OCR, voice, memory, MCP tools, and Browser Copilot for real Odoo workflows."/>
+    <meta property="og:image" content="https://odooclaw.dev/logo_openclaw_web.png"/>
+    <meta property="og:image:alt" content="OdooClaw logo"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:title" content="OdooClaw — Open source AI assistant for Odoo ERP"/>
+    <meta id="twitter-description" name="twitter:description" content="Secure AI assistance, OCR, voice, memory, MCP tools, and Browser Copilot for real Odoo workflows."/>
+    <meta name="twitter:image" content="https://odooclaw.dev/logo_openclaw_web.png"/>
     <link rel="icon" href="./logo_openclaw_web.png" type="image/png"/>
+    <link rel="apple-touch-icon" href="./logo_openclaw_web.png"/>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "SoftwareApplication",
+            "name": "OdooClaw",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Self-hosted",
+            "url": "https://odooclaw.dev/",
+            "codeRepository": "https://github.com/nicolasramos/odooclaw",
+            "license": "https://github.com/nicolasramos/odooclaw/blob/main/LICENSE",
+            "description": "Open source AI assistant for Odoo ERP workflows with OCR, voice, memory, MCP tools, and Browser Copilot."
+        }
+    </script>
     <link href="https://fonts.googleapis.com" rel="preconnect"/>
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet"/>
@@ -80,9 +112,27 @@
         }
     </script>
     <style>
+        :root {
+            color-scheme: light;
+            scroll-behavior: smooth;
+        }
+        * {
+            box-sizing: border-box;
+        }
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
             vertical-align: middle;
+        }
+        .skip-link {
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 9999;
+            transform: translateY(-150%);
+            transition: transform 180ms ease;
+        }
+        .skip-link:focus {
+            transform: translateY(0);
         }
         .glass-nav {
             backdrop-filter: blur(20px);
@@ -90,14 +140,138 @@
         }
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #edf8ff;
+            background:
+                radial-gradient(circle at top left, rgba(150, 34, 170, 0.10), transparent 32rem),
+                radial-gradient(circle at bottom right, rgba(255, 147, 126, 0.13), transparent 30rem),
+                #edf8ff;
             color: #213138;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.30;
+            background-image: linear-gradient(rgba(33,49,56,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(33,49,56,0.035) 1px, transparent 1px);
+            background-size: 48px 48px;
+        }
+        a, button {
+            transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+        }
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid rgba(150, 34, 170, 0.45);
+            outline-offset: 3px;
+        }
+        a:hover, button:hover {
+            transform: translateY(-1px);
+        }
+        a:active, button:active {
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
         }
         h1, h2, h3, h4, h5 {
             font-family: 'Manrope', sans-serif;
         }
         .logic-node {
             border-left: 4px solid #9622aa;
+        }
+        .ambient-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(24px);
+            opacity: 0.45;
+            animation: float-orb 12s cubic-bezier(0.32, 0.72, 0, 1) infinite alternate;
+            pointer-events: none;
+        }
+        .ambient-orb.one {
+            width: 18rem;
+            height: 18rem;
+            right: 8%;
+            top: 8rem;
+            background: radial-gradient(circle, rgba(150, 34, 170, 0.35), transparent 68%);
+        }
+        .ambient-orb.two {
+            width: 15rem;
+            height: 15rem;
+            left: 6%;
+            bottom: 6rem;
+            background: radial-gradient(circle, rgba(255, 147, 126, 0.28), transparent 70%);
+            animation-delay: -4s;
+        }
+        .premium-shell {
+            position: relative;
+            border: 1px solid rgba(150, 34, 170, 0.13);
+            background: linear-gradient(145deg, rgba(255,255,255,0.82), rgba(255,255,255,0.42));
+            box-shadow: 0 24px 80px rgba(33, 49, 56, 0.08), inset 0 1px 0 rgba(255,255,255,0.65);
+        }
+        .premium-shell::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(150,34,170,0.32), rgba(255,147,126,0.18), rgba(255,255,255,0.6));
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+        .magnetic-cta .cta-icon {
+            transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1), background-color 320ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .magnetic-cta:hover .cta-icon {
+            transform: translate3d(4px, -2px, 0) scale(1.06);
+        }
+        .feature-bento-card {
+            transform: translateZ(0);
+            transition: transform 520ms cubic-bezier(0.32, 0.72, 0, 1), box-shadow 520ms cubic-bezier(0.32, 0.72, 0, 1), border-color 520ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .feature-bento-card:hover {
+            transform: translate3d(0, -8px, 0);
+            box-shadow: 0 28px 90px rgba(150, 34, 170, 0.13);
+            border-color: rgba(150, 34, 170, 0.28);
+        }
+        .feature-bento-card:hover .feature-index {
+            transform: rotate(-8deg) scale(1.08);
+            background: #9622aa;
+            color: #ffeefb;
+        }
+        .feature-index {
+            transition: transform 420ms cubic-bezier(0.32, 0.72, 0, 1), background-color 420ms cubic-bezier(0.32, 0.72, 0, 1), color 420ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .terminal-line {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: terminal-rise 700ms cubic-bezier(0.32, 0.72, 0, 1) forwards;
+        }
+        .terminal-line:nth-child(2) { animation-delay: 120ms; }
+        .terminal-line:nth-child(3) { animation-delay: 240ms; }
+        .terminal-line:nth-child(4) { animation-delay: 360ms; }
+        .terminal-line:nth-child(5) { animation-delay: 480ms; }
+        .reveal {
+            opacity: 0;
+            transform: translate3d(0, 34px, 0);
+            transition: opacity 800ms cubic-bezier(0.32, 0.72, 0, 1), transform 800ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        @keyframes float-orb {
+            from { transform: translate3d(0, 0, 0) scale(1); }
+            to { transform: translate3d(18px, -24px, 0) scale(1.08); }
+        }
+        @keyframes terminal-rise {
+            to { opacity: 1; transform: translateY(0); }
         }
         .diagram-arrow {
             position: relative;
@@ -120,6 +294,7 @@
     </style>
 </head>
 <body class="selection:bg-primary-container/30">
+    <a href="#main-content" class="skip-link bg-primary text-on-primary px-4 py-3 rounded-full font-bold shadow-xl">Skip to content</a>
     
     <!-- TopNavBar -->
     <nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-xl shadow-purple-900/5 transition-all duration-300">
@@ -133,54 +308,59 @@
                 <a class="text-slate-600 hover:text-purple-600 transition-all duration-300" href="#architecture" data-i18n="nav-architecture">Architecture</a>
                 <a class="text-slate-600 hover:text-purple-600 transition-all duration-300" href="#security" data-i18n="nav-security">Security</a>
                 <a class="text-slate-600 hover:text-purple-600 transition-all duration-300" href="#changelog" data-i18n="nav-changelog">Changelog</a>
-                <a class="text-slate-600 hover:text-purple-600 transition-all duration-300" href="https://github.com/nicolasramos/odooclaw#readme" target="_blank" data-i18n="nav-docs">Docs</a>
+                <a class="text-slate-600 hover:text-purple-600 transition-all duration-300" href="https://github.com/nicolasramos/odooclaw#readme" target="_blank" rel="noopener noreferrer" data-i18n="nav-docs">Docs</a>
             </div>
             <div class="flex items-center gap-4">
                 <div class="hidden sm:flex items-center rounded-full border border-outline-variant/40 bg-surface-container-lowest p-1 text-xs font-bold">
                     <button id="lang-en" type="button" class="px-3 py-1 rounded-full bg-primary text-on-primary" onclick="setLanguage('en')">EN</button>
                     <button id="lang-es" type="button" class="px-3 py-1 rounded-full text-on-surface-variant" onclick="setLanguage('es')">ES</button>
                 </div>
-                <a href="https://github.com/nicolasramos/odooclaw" target="_blank" class="hidden lg:flex items-center gap-2 text-slate-600 font-semibold hover:text-purple-600 px-4 py-2 transition-all">
-                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                    GitHub
+                <a href="https://github.com/nicolasramos/odooclaw" target="_blank" rel="noopener noreferrer" class="hidden lg:flex items-center gap-2 text-slate-600 font-semibold hover:text-purple-600 px-4 py-2 transition-all">
+                    <span class="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-primary">★</span>
+                    <span data-i18n="star-github-short">Star on GitHub</span>
                 </a>
             </div>
         </div>
     </nav>
 
-    <main class="pt-20">
+    <main id="main-content" class="pt-20">
         <!-- Hero Section -->
-        <section class="relative overflow-hidden pt-24 pb-16 px-6">
+        <section class="relative overflow-hidden pt-28 pb-20 px-6">
+            <div class="ambient-orb one"></div>
+            <div class="ambient-orb two"></div>
             <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
                 <div class="flex-1 text-center lg:text-left">
-                    <a href="https://github.com/nicolasramos/odooclaw/releases/tag/v0.3.0" target="_blank" class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-bold font-mono border border-primary/20 mb-6 hover:bg-primary/15 transition-colors">
+                    <a href="https://github.com/nicolasramos/odooclaw/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full text-sm font-bold font-mono border border-primary/20 mb-6 hover:bg-primary/15 transition-colors premium-shell">
                         <span class="material-symbols-outlined text-base" data-icon="new_releases">new_releases</span>
                         <span data-i18n="release-badge">v0.3.0 is available</span>
                     </a>
-                    <h1 id="hero-title" data-i18n-html="hero-title" class="text-5xl lg:text-6xl font-extrabold text-on-background tracking-tighter leading-[1.1] mb-6">
+                    <h1 id="hero-title" data-i18n-html="hero-title" class="text-5xl lg:text-7xl font-extrabold text-on-background tracking-[-0.055em] leading-[0.98] mb-7 text-balance">
                         AI assistant for Odoo, <br/>built to run where <br/><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-primary-container">your ERP lives.</span>
                     </h1>
                     <p id="hero-subtitle" data-i18n="hero-subtitle" class="text-xl text-on-surface-variant max-w-2xl mx-auto lg:mx-0 mb-10 leading-relaxed">
                         Odooclaw brings AI assistance, OCR, voice interactions, and dual-layer memory directly into Odoo. Lightweight, asynchronous, and designed for real production environments with scoped and explainable recall.
                     </p>
                     <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
-                        <a href="https://github.com/nicolasramos/odooclaw" target="_blank" class="w-full sm:w-auto bg-gradient-to-br from-primary to-primary-container text-on-primary px-8 py-4 rounded-full font-bold text-lg flex items-center justify-center gap-2 shadow-xl shadow-primary/20 hover:opacity-90 transition-opacity">
-                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                            <span data-i18n="view-github">View on GitHub</span>
+                        <a href="https://github.com/nicolasramos/odooclaw" target="_blank" rel="noopener noreferrer" class="magnetic-cta group w-full sm:w-auto bg-gradient-to-br from-primary to-primary-container text-on-primary pl-8 pr-3 py-3 rounded-full font-bold text-lg flex items-center justify-center gap-3 shadow-xl shadow-primary/20 hover:opacity-95 transition-all active:scale-[0.98]">
+                            <span class="cta-icon grid h-9 w-9 place-items-center rounded-full bg-white/15">★</span>
+                            <span data-i18n="star-github">Star OdooClaw on GitHub</span>
                         </a>
-                        <a href="https://github.com/nicolasramos/odooclaw#readme" target="_blank" class="w-full sm:w-auto bg-surface-container-highest text-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-surface-container-high transition-colors text-center">
+                        <a href="https://github.com/nicolasramos/odooclaw#readme" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-surface-container-highest text-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-surface-container-high transition-colors text-center">
                             <span data-i18n="read-docs">Read the Docs</span>
                         </a>
-                        <a href="https://chromewebstore.google.com/detail/odooclaw-browser-copilot/lnmdgafmodbhnaijnllfcoabfofdffkc" target="_blank" class="w-full sm:w-auto bg-surface-container-lowest text-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-surface-container-high transition-colors text-center border border-primary/20">
+                        <a href="https://chromewebstore.google.com/detail/odooclaw-browser-copilot/lnmdgafmodbhnaijnllfcoabfofdffkc" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto bg-surface-container-lowest text-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-surface-container-high transition-colors text-center border border-primary/20">
                             <span data-i18n="chrome-extension">Chrome Extension</span>
                         </a>
+                    </div>
+                    <div class="mt-8 max-w-2xl mx-auto lg:mx-0 rounded-2xl border border-primary/15 bg-white/70 p-4 shadow-sm backdrop-blur-sm">
+                        <p class="text-sm font-semibold text-on-background" data-i18n="github-star-note">If OdooClaw helps your Odoo work, a GitHub star helps more people find it.</p>
                     </div>
                 </div>
                 
                 <div class="flex-1 w-full relative">
                     <div class="absolute -top-12 -left-12 w-64 h-64 bg-primary-container/20 blur-3xl rounded-full"></div>
-                    <div class="relative bg-surface-container-lowest p-4 rounded-xl shadow-2xl shadow-on-surface/5 border border-outline-variant/10">
-                        <div class="bg-inverse-surface rounded-lg overflow-hidden aspect-video relative flex flex-col">
+                    <div class="relative premium-shell p-2 rounded-[2rem]">
+                        <div class="bg-inverse-surface rounded-[calc(2rem-0.5rem)] overflow-hidden aspect-video relative flex flex-col shadow-[inset_0_1px_1px_rgba(255,255,255,0.12)]">
                             <div class="h-8 bg-on-surface-variant/20 flex items-center px-4 gap-1.5 z-10">
                                 <div class="w-2.5 h-2.5 rounded-full bg-error-container"></div>
                                 <div class="w-2.5 h-2.5 rounded-full bg-tertiary-container"></div>
@@ -188,11 +368,11 @@
                                 <span class="ml-4 text-[10px] text-on-surface-variant/50 font-mono">odooclaw --serve</span>
                             </div>
                             <div class="p-6 font-mono text-sm leading-relaxed overflow-hidden z-10 relative">
-                                <p class="text-surface-container-high mb-2 tracking-tight">$ ./odooclaw serve --port 8080</p>
-                                <p class="text-secondary-fixed">INFO: Starting Odooclaw lightweight engine (Go runtime)...</p>
-                                <p class="text-secondary-fixed">INFO: Successfully connected to Odoo instance</p>
-                                <p class="text-primary-fixed-dim">→ Establishing async webhook listener on /api/discuss</p>
-                                <p class="text-primary-fixed-dim">→ Loading MCP tools and permission guards</p>
+                                <p class="terminal-line text-surface-container-high mb-2 tracking-tight">$ ./odooclaw serve --port 8080</p>
+                                <p class="terminal-line text-secondary-fixed">INFO: Starting Odooclaw lightweight engine (Go runtime)...</p>
+                                <p class="terminal-line text-secondary-fixed">INFO: Successfully connected to Odoo instance</p>
+                                <p class="terminal-line text-primary-fixed-dim">→ Establishing async webhook listener on /api/discuss</p>
+                                <p class="terminal-line text-primary-fixed-dim">→ Loading MCP tools and permission guards</p>
                                 <div class="mt-4 bg-primary/10 border border-primary/20 p-3 rounded backdrop-blur-sm">
                                     <p class="text-primary-container">READY: Listening for Odoo Discuss events.</p>
                                 </div>
@@ -213,6 +393,53 @@
                 <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary" data-icon="lock">lock</span> <span data-i18n="trust-private">Private Odoo reply routing (1:1 default)</span></div>
                 <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary" data-icon="extension">extension</span> <span data-i18n="trust-extensions">Browser extensions available</span></div>
                 <div class="flex items-center gap-2"><span class="material-symbols-outlined text-primary" data-icon="encrypted">encrypted</span> <span data-i18n="trust-tls">TLS-ready gateway</span></div>
+            </div>
+        </section>
+
+        <!-- Section: Feature Magnet -->
+        <section id="feature-magnet" class="py-24 px-6">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-[0.82fr_1.18fr] gap-10 items-start">
+                    <div class="lg:sticky lg:top-28">
+                        <span class="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold font-mono border border-primary/20" data-i18n="magnet-kicker">Explore the engine</span>
+                        <h2 class="text-4xl md:text-6xl font-extrabold tracking-[-0.045em] leading-[1.02] text-on-background mt-5 mb-6" data-i18n="magnet-title">Pick a capability. See why it matters.</h2>
+                        <p class="text-on-surface-variant text-lg leading-relaxed" data-i18n="magnet-desc">OdooClaw is not another chatbot wrapper. It combines Odoo security, operational context, browser execution, OCR, voice, and memory so teams can automate real work without losing control.</p>
+                        <a href="https://github.com/nicolasramos/odooclaw" target="_blank" rel="noopener noreferrer" class="magnetic-cta group mt-8 inline-flex items-center gap-3 bg-primary text-on-primary pl-7 pr-3 py-3 rounded-full font-bold shadow-xl shadow-primary/20 active:scale-[0.98]">
+                            <span data-i18n="star-github">Star OdooClaw on GitHub</span>
+                            <span class="cta-icon grid h-9 w-9 place-items-center rounded-full bg-white/15">★</span>
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-6 gap-5">
+                        <a href="#capabilities" class="feature-bento-card premium-shell md:col-span-3 rounded-[2rem] p-6 min-h-[220px] flex flex-col justify-between">
+                            <span class="feature-index grid h-11 w-11 place-items-center rounded-2xl bg-primary/10 text-primary font-black">01</span>
+                            <div>
+                                <h3 class="text-2xl font-extrabold tracking-tight text-on-background mb-3" data-i18n="magnet-card1-title">Business tools</h3>
+                                <p class="text-on-surface-variant leading-relaxed" data-i18n="magnet-card1-desc">Purchases, inventory, accounting and warehouse flows backed by Odoo permissions.</p>
+                            </div>
+                        </a>
+                        <a href="#copilot-flow" class="feature-bento-card premium-shell md:col-span-3 rounded-[2rem] p-6 min-h-[220px] flex flex-col justify-between">
+                            <span class="feature-index grid h-11 w-11 place-items-center rounded-2xl bg-primary/10 text-primary font-black">02</span>
+                            <div>
+                                <h3 class="text-2xl font-extrabold tracking-tight text-on-background mb-3" data-i18n="magnet-card2-title">Browser Copilot</h3>
+                                <p class="text-on-surface-variant leading-relaxed" data-i18n="magnet-card2-desc">Guided web actions with read-first defaults, allowlists, and explicit confirmation before writes.</p>
+                            </div>
+                        </a>
+                        <a href="#security" class="feature-bento-card premium-shell md:col-span-2 rounded-[2rem] p-6 min-h-[240px] flex flex-col justify-between">
+                            <span class="feature-index grid h-11 w-11 place-items-center rounded-2xl bg-primary/10 text-primary font-black">03</span>
+                            <div>
+                                <h3 class="text-xl font-extrabold tracking-tight text-on-background mb-3" data-i18n="magnet-card3-title">Permission aware</h3>
+                                <p class="text-on-surface-variant text-sm leading-relaxed" data-i18n="magnet-card3-desc">No invisible privilege escalation. The ERP remains the authority.</p>
+                            </div>
+                        </a>
+                        <a href="#architecture" class="feature-bento-card premium-shell md:col-span-4 rounded-[2rem] p-6 min-h-[240px] flex flex-col justify-between bg-inverse-surface text-white">
+                            <span class="feature-index grid h-11 w-11 place-items-center rounded-2xl bg-white/10 text-white font-black">04</span>
+                            <div>
+                                <h3 class="text-3xl font-extrabold tracking-tight text-white mb-3" data-i18n="magnet-card4-title">Async gateway architecture</h3>
+                                <p class="text-surface-container-high leading-relaxed" data-i18n="magnet-card4-desc">Keep Odoo workers responsive while AI, MCP tools, OCR and external services do heavier work outside the critical path.</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -259,7 +486,7 @@
                         <h2 class="text-4xl lg:text-5xl font-extrabold tracking-tight mt-5 mb-5" data-i18n="release-title">v0.3.0: safer day-to-day Odoo operations</h2>
                         <p class="text-surface-container-high text-lg leading-relaxed" data-i18n="release-desc">OdooClaw now covers practical purchase, vendor-bill, inventory, and warehouse workflows while executing under each authenticated user's native Odoo permissions.</p>
                     </div>
-                    <a href="https://github.com/nicolasramos/odooclaw/releases/tag/v0.3.0" target="_blank" class="shrink-0 inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-7 py-3 rounded-full font-bold hover:bg-primary-container hover:text-on-primary-container transition-all">
+                    <a href="https://github.com/nicolasramos/odooclaw/releases/tag/v0.3.0" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-2 bg-primary text-on-primary px-7 py-3 rounded-full font-bold hover:bg-primary-container hover:text-on-primary-container transition-all">
                         <span data-i18n="release-cta">Read v0.3.0 release notes</span>
                         <span class="material-symbols-outlined text-base" data-icon="arrow_outward">arrow_outward</span>
                     </a>
@@ -456,8 +683,8 @@
                             <p class="text-on-surface-variant text-base md:text-lg leading-relaxed" data-i18n="copilot-desc">Copilot extends OdooClaw with controlled web interaction for scenarios where data lives in portals or external back offices. Teams keep Odoo as the decision center while Copilot executes browser steps with security guardrails.</p>
                             <div class="mt-6 flex flex-wrap gap-3">
                                 <a href="#security" class="inline-flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-full font-bold text-sm hover:bg-primary-container hover:text-on-primary-container transition-all" data-i18n="copilot-cta-security">See security model</a>
-                                <a href="https://chromewebstore.google.com/detail/odooclaw-browser-copilot/lnmdgafmodbhnaijnllfcoabfofdffkc" target="_blank" class="inline-flex items-center gap-2 bg-surface-container-highest text-primary px-6 py-3 rounded-full font-bold text-sm hover:bg-surface-container-high transition-colors" data-i18n="chrome-web-store">Chrome Web Store</a>
-                                <a href="https://addons.mozilla.org/addon/odooclaw-browser-copilot/" target="_blank" class="inline-flex items-center gap-2 bg-surface text-primary px-6 py-3 rounded-full font-bold text-sm border border-outline-variant/20 hover:bg-surface-container-high transition-colors" data-i18n="firefox-add-on">Firefox Add-on</a>
+                                <a href="https://chromewebstore.google.com/detail/odooclaw-browser-copilot/lnmdgafmodbhnaijnllfcoabfofdffkc" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-surface-container-highest text-primary px-6 py-3 rounded-full font-bold text-sm hover:bg-surface-container-high transition-colors" data-i18n="chrome-web-store">Chrome Web Store</a>
+                                <a href="https://addons.mozilla.org/addon/odooclaw-browser-copilot/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-surface text-primary px-6 py-3 rounded-full font-bold text-sm border border-outline-variant/20 hover:bg-surface-container-high transition-colors" data-i18n="firefox-add-on">Firefox Add-on</a>
                             </div>
                         </div>
                         <div class="w-full lg:w-7/12">
@@ -664,7 +891,7 @@
                     <div class="bg-primary/5 p-8 rounded-2xl border border-primary/10">
                         <h3 class="text-2xl font-bold font-manrope text-on-background mb-3" data-i18n="deploy-cta-title">Start building with OdooClaw</h3>
                         <p class="text-on-surface-variant mb-6" data-i18n="deploy-cta-desc">Read the installation guides, configure providers, tools, and Browser Copilot, and deploy OdooClaw into your Odoo environment step by step.</p>
-                        <a href="https://github.com/nicolasramos/odooclaw#readme" target="_blank" class="inline-flex bg-primary text-on-primary px-8 py-3 rounded-full font-bold text-sm hover:bg-primary-container hover:text-on-primary-container transition-all items-center gap-2">
+                        <a href="https://github.com/nicolasramos/odooclaw#readme" target="_blank" rel="noopener noreferrer" class="inline-flex bg-primary text-on-primary px-8 py-3 rounded-full font-bold text-sm hover:bg-primary-container hover:text-on-primary-container transition-all items-center gap-2">
                             <span data-i18n="read-docs">Read the Docs</span>
                         </a>
                     </div>
@@ -680,7 +907,7 @@
                         <h2 class="text-4xl font-extrabold tracking-tight text-on-background mb-4" data-i18n="changelog-title">Latest Updates</h2>
                         <p class="text-on-surface-variant text-lg" data-i18n="changelog-subtitle">Follow the evolution of OdooClaw. Real updates directly from our repository.</p>
                     </div>
-                    <a href="https://github.com/nicolasramos/odooclaw/commits/main/" target="_blank" class="shrink-0 inline-flex items-center gap-2 bg-surface-container-highest text-primary px-6 py-3 rounded-full font-bold text-sm hover:bg-surface-container-high transition-colors">
+                    <a href="https://github.com/nicolasramos/odooclaw/commits/main/" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-2 bg-surface-container-highest text-primary px-6 py-3 rounded-full font-bold text-sm hover:bg-surface-container-high transition-colors">
                         <span class="material-symbols-outlined" data-icon="update">update</span>
                         <span data-i18n="view-all-commits">View all commits</span>
                     </a>
@@ -740,6 +967,36 @@
             </div>
         </section>
 
+        <!-- GitHub Community CTA -->
+        <section id="github-stars" class="py-20 px-6 bg-surface-container-low/30">
+            <div class="max-w-7xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-[1.15fr_0.85fr] gap-8 items-stretch">
+                    <div class="bg-surface-container-lowest border border-outline-variant/15 rounded-[2rem] p-8 md:p-12 shadow-sm">
+                        <span class="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold font-mono border border-primary/20" data-i18n="github-kicker">Open source project</span>
+                        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight text-on-background mt-5 mb-5" data-i18n="github-title">Help OdooClaw reach more Odoo teams.</h2>
+                        <p class="text-on-surface-variant text-lg leading-relaxed max-w-3xl" data-i18n="github-desc">A star is small, but it gives maintainers signal, helps other implementers discover the project, and makes the roadmap easier to justify.</p>
+                        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                            <a href="https://github.com/nicolasramos/odooclaw" target="_blank" rel="noopener noreferrer" class="bg-primary text-on-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-primary-container hover:text-on-primary-container transition-all flex items-center justify-center gap-2">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
+                                <span data-i18n="star-github">Star OdooClaw on GitHub</span>
+                            </a>
+                            <a href="https://github.com/nicolasramos/odooclaw/issues" target="_blank" rel="noopener noreferrer" class="bg-surface-container-highest text-primary px-8 py-4 rounded-full font-bold text-lg hover:bg-surface-container-high transition-colors text-center" data-i18n="github-issues">Report an issue</a>
+                        </div>
+                    </div>
+                    <aside class="bg-inverse-surface text-white rounded-[2rem] p-8 md:p-10 relative overflow-hidden">
+                        <div class="absolute -right-20 -top-20 w-64 h-64 rounded-full bg-primary/30 blur-3xl"></div>
+                        <div class="relative z-10 space-y-6">
+                            <div>
+                                <p class="text-sm uppercase tracking-[0.24em] text-surface-container-high font-bold" data-i18n="github-card-label">Community signal</p>
+                                <p class="text-5xl font-extrabold mt-3">★</p>
+                            </div>
+                            <p class="text-surface-container-high leading-relaxed" data-i18n="github-card-desc">Stars do not replace tests, docs, or real users. They simply make useful open source easier to find. That is the correct tradeoff.</p>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
         <!-- Final CTA Section -->
         <section class="py-24 px-6">
             <div class="max-w-5xl mx-auto bg-inverse-surface rounded-[2rem] p-12 lg:p-20 text-center relative overflow-hidden">
@@ -748,11 +1005,11 @@
                     <h2 id="cta-title" data-i18n-html="cta-title" class="text-4xl lg:text-5xl font-extrabold text-white tracking-tight mb-8">Bring AI into Odoo without turning your ERP into a science project.</h2>
                     <p class="text-surface-container-high text-lg mb-12 max-w-2xl mx-auto opacity-80" data-i18n="cta-desc">OdooClaw helps teams add practical AI, OCR, voice, and dual-layer memory to Odoo while keeping architecture lean, recall traceable, and security grounded.</p>
                     <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                        <a href="https://github.com/nicolasramos/odooclaw" target="_blank" class="bg-primary text-on-primary px-10 py-4 rounded-full font-bold text-lg hover:bg-primary-container hover:text-on-primary-container transition-all flex items-center justify-center gap-2">
+                        <a href="https://github.com/nicolasramos/odooclaw" target="_blank" rel="noopener noreferrer" class="bg-primary text-on-primary px-10 py-4 rounded-full font-bold text-lg hover:bg-primary-container hover:text-on-primary-container transition-all flex items-center justify-center gap-2">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"></path></svg>
-                            <span data-i18n="view-github">View on GitHub</span>
+                            <span data-i18n="star-github">Star OdooClaw on GitHub</span>
                         </a>
-                        <a href="https://github.com/nicolasramos/odooclaw#readme" target="_blank" class="bg-white/10 text-white backdrop-blur-md px-10 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all border border-white/10 flex items-center justify-center gap-2">
+                        <a href="https://github.com/nicolasramos/odooclaw#readme" target="_blank" rel="noopener noreferrer" class="bg-white/10 text-white backdrop-blur-md px-10 py-4 rounded-full font-bold text-lg hover:bg-white/20 transition-all border border-white/10 flex items-center justify-center gap-2">
                             <span data-i18n="read-docs">Read the Docs</span>
                         </a>
                     </div>
@@ -774,7 +1031,7 @@
                     <p class="text-sm font-semibold text-slate-800" data-i18n="footer-author">Created by Nicolás Ramos</p>
                     <p class="text-xs text-slate-500 mb-3" data-i18n="footer-author-role">Odoo Development Expert & AI Specialist</p>
                     <div class="flex gap-4">
-                        <a href="https://www.linkedin.com/in/nramosdev/" target="_blank" class="text-slate-500 hover:text-blue-600 transition-colors" title="LinkedIn" aria-label="LinkedIn Profile">
+                        <a href="https://www.linkedin.com/in/nramosdev/" target="_blank" rel="noopener noreferrer" class="text-slate-500 hover:text-blue-600 transition-colors" title="LinkedIn" aria-label="LinkedIn Profile">
                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
                         </a>
                         <a href="mailto:hola@nicolasramos.es" class="text-slate-500 hover:text-primary transition-colors" title="Email" aria-label="Send Email">
@@ -792,8 +1049,9 @@
                 <div>
                     <h5 class="text-slate-900 font-bold mb-4" data-i18n="footer-resources">Resources</h5>
                     <ul class="space-y-3">
-                        <li><a class="text-slate-600 hover:text-purple-600 transition-colors hover:underline decoration-purple-500/30 underline-offset-4" href="https://github.com/nicolasramos/odooclaw" target="_blank" data-i18n="footer-github">GitHub Repository</a></li>
-                        <li><a class="text-slate-600 hover:text-purple-600 transition-colors hover:underline decoration-purple-500/30 underline-offset-4" href="https://github.com/nicolasramos/odooclaw#readme" target="_blank" data-i18n="footer-docs">Documentation</a></li>
+                        <li><a class="text-slate-600 hover:text-purple-600 transition-colors hover:underline decoration-purple-500/30 underline-offset-4" href="https://github.com/nicolasramos/odooclaw" target="_blank" rel="noopener noreferrer" data-i18n="footer-github">GitHub Repository</a></li>
+                        <li><a class="text-slate-600 hover:text-purple-600 transition-colors hover:underline decoration-purple-500/30 underline-offset-4" href="https://github.com/nicolasramos/odooclaw" target="_blank" rel="noopener noreferrer" data-i18n="footer-star">Star the project</a></li>
+                        <li><a class="text-slate-600 hover:text-purple-600 transition-colors hover:underline decoration-purple-500/30 underline-offset-4" href="https://github.com/nicolasramos/odooclaw#readme" target="_blank" rel="noopener noreferrer" data-i18n="footer-docs">Documentation</a></li>
                     </ul>
                 </div>
                 <div>
@@ -872,7 +1130,7 @@
     <script>
         const I18N = {
             en: {
-                "meta-description": "Odooclaw v0.3.0 brings secure business operations, strategic Engram memory, OCR, voice, and Browser Copilot into real Odoo workflows.",
+                "meta-description": "OdooClaw brings secure AI assistance, OCR, voice, memory, MCP tools, and Browser Copilot into real Odoo ERP workflows.",
                 "nav-features": "Features",
                 "nav-copilot": "Copilot",
                 "nav-architecture": "Architecture",
@@ -883,6 +1141,20 @@
                 "hero-subtitle": "Odooclaw v0.3.0 adds secure purchases, vendor bills, inventory, and warehouse operations to its AI, OCR, voice, memory, and Browser Copilot foundation. Lightweight, asynchronous, and validated for real production environments.",
                 "read-docs": "Read the Docs",
                 "view-github": "View on GitHub",
+                "star-github": "Star OdooClaw on GitHub",
+                "star-github-short": "Star on GitHub",
+                "github-star-note": "If OdooClaw helps your Odoo work, a GitHub star helps more people find it.",
+                "magnet-kicker": "Explore the engine",
+                "magnet-title": "Pick a capability. See why it matters.",
+                "magnet-desc": "OdooClaw is not another chatbot wrapper. It combines Odoo security, operational context, browser execution, OCR, voice, and memory so teams can automate real work without losing control.",
+                "magnet-card1-title": "Business tools",
+                "magnet-card1-desc": "Purchases, inventory, accounting and warehouse flows backed by Odoo permissions.",
+                "magnet-card2-title": "Browser Copilot",
+                "magnet-card2-desc": "Guided web actions with read-first defaults, allowlists, and explicit confirmation before writes.",
+                "magnet-card3-title": "Permission aware",
+                "magnet-card3-desc": "No invisible privilege escalation. The ERP remains the authority.",
+                "magnet-card4-title": "Async gateway architecture",
+                "magnet-card4-desc": "Keep Odoo workers responsive while AI, MCP tools, OCR and external services do heavier work outside the critical path.",
                 "release-badge": "v0.3.0 is available",
                 "release-kicker": "Latest release · June 8, 2026",
                 "release-title": "v0.3.0: safer day-to-day Odoo operations",
@@ -1027,6 +1299,12 @@
                 "update3-desc": "The Browser Copilot backend and extension workflow were added, alongside native Odoo modules adapted for versions 16, 17, and 18.",
                 "update3-commit1": "Add browser extension and Odoo modules for v16/v17/v18.",
                 "update3-commit2": "Add Browser Copilot backend and markdown sanitizer.",
+                "github-kicker": "Open source project",
+                "github-title": "Help OdooClaw reach more Odoo teams.",
+                "github-desc": "A star is small, but it gives maintainers signal, helps other implementers discover the project, and makes the roadmap easier to justify.",
+                "github-issues": "Report an issue",
+                "github-card-label": "Community signal",
+                "github-card-desc": "Stars do not replace tests, docs, or real users. They simply make useful open source easier to find. That is the correct tradeoff.",
                 "cta-title": "Bring AI into Odoo without turning your ERP into a science project.",
                 "cta-desc": "OdooClaw helps teams add practical AI, OCR, voice, and dual-layer memory to Odoo while keeping architecture lean, recall traceable, and security grounded.",
                 "footer-tagline": "The lightweight AI assistant for Odoo. Open source architecture built for performance and security.",
@@ -1035,6 +1313,7 @@
                 "footer-copyright": "© <span id=\"year\"></span> Odooclaw Project. Released under Open Source License.",
                 "footer-resources": "Resources",
                 "footer-github": "GitHub Repository",
+                "footer-star": "Star the project",
                 "footer-docs": "Documentation",
                 "footer-legal": "Legal",
                 "privacy-policy": "Privacy Policy",
@@ -1060,7 +1339,7 @@
                 "i-accept": "I Accept"
             },
             es: {
-                "meta-description": "Odooclaw v0.3.0 integra operaciones de negocio seguras, memoria estratégica con Engram, OCR, voz y Browser Copilot en flujos reales de Odoo.",
+                "meta-description": "OdooClaw integra asistencia con IA, OCR, voz, memoria, tools MCP y Browser Copilot en flujos reales de Odoo ERP.",
                 "nav-features": "Características",
                 "nav-copilot": "Copiloto",
                 "nav-architecture": "Arquitectura",
@@ -1071,6 +1350,20 @@
                 "hero-subtitle": "Odooclaw v0.3.0 añade compras, facturas de proveedor, inventario y almacén seguros sobre su base de IA, OCR, voz, memoria y Browser Copilot. Ligero, asíncrono y validado para entornos reales de producción.",
                 "read-docs": "Leer documentación",
                 "view-github": "Ver en GitHub",
+                "star-github": "Dale una estrella a OdooClaw en GitHub",
+                "star-github-short": "Estrella en GitHub",
+                "github-star-note": "Si OdooClaw te ayuda en Odoo, una estrella en GitHub ayuda a que más gente lo encuentre.",
+                "magnet-kicker": "Explorá el motor",
+                "magnet-title": "Elegí una capacidad. Entendé por qué importa.",
+                "magnet-desc": "OdooClaw no es otro wrapper de chatbot. Combina seguridad de Odoo, contexto operativo, ejecución en navegador, OCR, voz y memoria para automatizar trabajo real sin perder control.",
+                "magnet-card1-title": "Tools de negocio",
+                "magnet-card1-desc": "Compras, inventario, contabilidad y almacén respaldados por permisos de Odoo.",
+                "magnet-card2-title": "Browser Copilot",
+                "magnet-card2-desc": "Acciones web guiadas con lectura por defecto, allowlists y confirmación explícita antes de escribir.",
+                "magnet-card3-title": "Consciente de permisos",
+                "magnet-card3-desc": "Sin escalado invisible de privilegios. El ERP sigue siendo la autoridad.",
+                "magnet-card4-title": "Arquitectura gateway asíncrona",
+                "magnet-card4-desc": "Mantiene los workers de Odoo respondiendo mientras IA, tools MCP, OCR y servicios externos hacen el trabajo pesado fuera de la ruta crítica.",
                 "release-badge": "v0.3.0 ya está disponible",
                 "release-kicker": "Última release · 8 de junio de 2026",
                 "release-title": "v0.3.0: operaciones diarias de Odoo más seguras",
@@ -1215,6 +1508,12 @@
                 "update3-desc": "Se añadió el backend de Browser Copilot y el flujo de extensión, junto con módulos nativos de Odoo adaptados para las versiones 16, 17 y 18.",
                 "update3-commit1": "Añade extensión de navegador y módulos Odoo para v16/v17/v18.",
                 "update3-commit2": "Añade backend de Browser Copilot y sanitizador de markdown.",
+                "github-kicker": "Proyecto open source",
+                "github-title": "Ayudá a que OdooClaw llegue a más equipos Odoo.",
+                "github-desc": "Una estrella es pequeña, pero da señal a los mantenedores, ayuda a otros implementadores a descubrir el proyecto y hace más fácil justificar el roadmap.",
+                "github-issues": "Reportar un issue",
+                "github-card-label": "Señal de comunidad",
+                "github-card-desc": "Las estrellas no reemplazan tests, documentación ni usuarios reales. Solo hacen que el open source útil sea más fácil de encontrar. Ese es el tradeoff correcto.",
                 "cta-title": "Lleva IA a Odoo sin convertir tu ERP en un experimento.",
                 "cta-desc": "OdooClaw ayuda a los equipos a incorporar IA práctica, OCR, voz y memoria en dos capas en Odoo, manteniendo una arquitectura ligera, trazable y segura.",
                 "footer-tagline": "El asistente de IA ligero para Odoo. Arquitectura open source diseñada para rendimiento y seguridad.",
@@ -1223,6 +1522,7 @@
                 "footer-copyright": "© <span id=\"year\"></span> Proyecto Odooclaw. Publicado bajo licencia Open Source.",
                 "footer-resources": "Recursos",
                 "footer-github": "Repositorio en GitHub",
+                "footer-star": "Dar una estrella",
                 "footer-docs": "Documentación",
                 "footer-legal": "Legal",
                 "privacy-policy": "Política de privacidad",
@@ -1271,8 +1571,12 @@
             });
 
             const metaDescription = document.getElementById('meta-description');
+            const ogDescription = document.getElementById('og-description');
+            const twitterDescription = document.getElementById('twitter-description');
             if (metaDescription && I18N[selected]['meta-description']) {
                 metaDescription.setAttribute('content', I18N[selected]['meta-description']);
+                ogDescription?.setAttribute('content', I18N[selected]['meta-description']);
+                twitterDescription?.setAttribute('content', I18N[selected]['meta-description']);
             }
 
             const locale = selected === 'es' ? 'es-ES' : 'en-US';
@@ -1300,6 +1604,19 @@
         const storedLanguage = localStorage.getItem('odooclaw-web-lang');
         const browserLanguage = navigator.language && navigator.language.toLowerCase().startsWith('es') ? 'es' : 'en';
         setLanguage(storedLanguage || browserLanguage);
+
+        // Scroll reveal animation
+        const revealElements = document.querySelectorAll('main section, footer');
+        revealElements.forEach((element) => element.classList.add('reveal'));
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealElements.forEach((element) => revealObserver.observe(element));
 
         // Modal functionality
         function openModal(id) {
