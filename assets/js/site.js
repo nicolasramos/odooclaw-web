@@ -260,7 +260,12 @@
         }
         function done(via) {
           track("subscribe_submit", { via: via });
-          if (status) { status.hidden = false; status.className = "form-status form-status--ok"; status.textContent = L ? "Listo. Un correo por versión, nada más." : "Done. One email per release, nothing else."; }
+          if (status) {
+            status.hidden = false; status.className = "form-status form-status--ok";
+            status.textContent = via === "mailto"
+              ? (L ? "Tu cliente de correo está abierto con la solicitud lista. Un correo por versión, nada más." : "Your email client is open with the request ready to send. One email per release, nothing else.")
+              : (L ? "Listo. Un correo por versión, nada más." : "Done. One email per release, nothing else.");
+          }
           sub.reset();
         }
         if (SUBSCRIBE_ENDPOINT) {
