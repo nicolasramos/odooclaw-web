@@ -1,0 +1,255 @@
+/* ==========================================================================
+   OdooClaw design tokens
+   v1.0, 2026-11-30
+   Single source of truth for colour, type, space, radius, elevation, motion.
+   No component styles here: import components.css after this file.
+   ========================================================================== */
+
+:root {
+  /* ---- Colour: ink (neutral, cool violet cast) ------------------------- */
+  --ink-950: #0A0A0C;   /* dark band background, footer */
+  --ink-900: #121216;   /* raised surface on dark */
+  --ink-800: #1C1C22;   /* hairlines on dark, dark card */
+  --ink-700: #2A2A33;   /* primary text on light, dark borders hover */
+  --ink-600: #44444F;   /* secondary heading */
+  --ink-500: #62626E;   /* body secondary, minimum for text on paper (5.87:1) */
+  --ink-400: #8A8A96;   /* icons, borders, disabled text (3.33:1, non-text only) */
+  --ink-300: #B4B4BE;   /* strong borders, dark body text (5.80:1 on ink-950) */
+  --ink-200: #D8D8DF;   /* default border on light */
+  --ink-150: #E4E4E9;   /* inner dividers */
+  --ink-100: #ECECF0;   /* tinted band */
+  --ink-50:  #F6F6F8;   /* subtle band, code background */
+  --paper:   #FCFCFD;   /* page background */
+  --white:   #FFFFFF;   /* card surface */
+
+  /* ---- Colour: claw violet (brand, from the logo mark) ----------------- */
+  --violet-950: #2A0533;
+  --violet-900: #3B0A45;
+  --violet-800: #521060;
+  --violet-700: #6D1A80;   /* text on paper (9.71:1), primary pressed */
+  --violet-600: #8520A0;   /* link hover */
+  --violet-500: #9622AA;   /* brand, focus ring, filled accent */
+  --violet-400: #B44FD0;   /* accent on dark surfaces */
+  --violet-300: #D08CE4;
+  --violet-200: #E9C7F2;   /* hairline on dark violet blocks */
+  --violet-100: #F3E3F8;
+  --violet-50:  #F9F1FC;
+
+  /* ---- Colour: semantic ------------------------------------------------ */
+  --amber-700: #6E3B00;
+  --amber-600: #8A4B00;    /* review / needs attention, text (6.34:1 on amber-50) */
+  --amber-500: #B46100;
+  --amber-100: #FDE9C8;
+  --amber-50:  #FFF6E5;
+
+  --green-700: #05603A;
+  --green-600: #0A7A4A;    /* pass / posted (4.87:1 on green-50) */
+  --green-100: #C9EFDC;
+  --green-50:  #E8F7EF;
+
+  --red-600: #A31621;      /* destructive, errors */
+  --red-50:  #FDECEC;
+
+  /* ---- Colour: roles (light surfaces) --------------------------------- */
+  --bg: var(--paper);
+  --bg-tint: var(--ink-50);
+  --bg-dark: var(--ink-950);
+  --surface: var(--white);
+  --surface-dark: var(--ink-900);
+  --border: var(--ink-200);
+  --border-subtle: var(--ink-150);
+  --border-strong: var(--ink-300);
+  --border-dark: var(--ink-800);
+  --text: var(--ink-700);
+  --text-strong: var(--ink-950);
+  --text-muted: var(--ink-500);
+  --text-inverse: var(--paper);
+  --text-inverse-muted: var(--ink-300);
+  --text-inverse-faint: var(--ink-400);   /* non-text or large only on dark */
+
+  --accent: var(--violet-700);
+  --accent-hover: var(--violet-600);
+  --accent-strong: var(--violet-500);
+  --accent-on-dark: #C06ADE;   /* links on ink-950 (5.99:1) and ink-900 (5.66:1) */
+  --accent-soft: var(--violet-50);
+  --accent-border: var(--violet-200);
+
+  --focus-ring: var(--violet-500);
+  --focus-ring-offset: var(--paper);
+
+  /* ---- Typography ------------------------------------------------------ */
+  --font-sans: "Inter Tight", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-text: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo,
+    Consolas, "Liberation Mono", monospace;
+
+  /* Role named scale. Fluid between 360px and 1440px viewport. */
+  --text-display: clamp(2.125rem, 1.1rem + 5.2vw, 4.5rem);   /* 34 -> 72 */
+  --text-h1: clamp(1.875rem, 1.3rem + 2.3vw, 3.25rem);       /* 30 -> 52 */
+  --text-h2: clamp(1.625rem, 1.25rem + 1.4vw, 2.375rem);     /* 26 -> 38 */
+  --text-h3: clamp(1.25rem, 1.12rem + 0.45vw, 1.4375rem);    /* 20 -> 23 */
+  --text-h4: 1.0625rem;                                      /* 17 */
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);    /* 17 -> 19 */
+  --text-body: 1rem;                                         /* 16 */
+  --text-small: 0.875rem;                                    /* 14 */
+  --text-micro: 0.75rem;                                     /* 12 */
+
+  --leading-display: 1.03;
+  --leading-heading: 1.12;
+  --leading-body: 1.65;
+  --leading-tight: 1.4;
+
+  --tracking-display: -0.032em;
+  --tracking-heading: -0.02em;
+  --tracking-body: 0;
+  --tracking-eyebrow: 0.09em;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 680;
+
+  --measure-display: 17ch;
+  --measure-lead: 58ch;
+  --measure-body: 68ch;
+  --measure-small: 80ch;
+
+  /* ---- Space (4px base) ------------------------------------------------ */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+  --s-30: 120px;
+  --s-40: 160px;
+
+  /* Section rhythm */
+  --section-y: clamp(56px, 5.2vw, 88px);
+  --section-y-lg: clamp(72px, 6.4vw, 120px);
+  --block-gap: clamp(32px, 3.4vw, 56px);
+
+  /* ---- Layout ---------------------------------------------------------- */
+  --container: 1200px;
+  --container-narrow: 820px;
+  --container-wide: 1360px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --header-h: 64px;
+  --sidebar-w: 264px;
+  --toc-w: 220px;
+
+  /* ---- Radius ---------------------------------------------------------- */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  /* ---- Elevation (violet tinted, never grey-blue) ---------------------- */
+  --shadow-xs: 0 1px 2px rgba(18, 10, 26, 0.05);
+  --shadow-sm: 0 1px 2px rgba(18, 10, 26, 0.05), 0 4px 12px -6px rgba(18, 10, 26, 0.10);
+  --shadow-md: 0 2px 4px rgba(18, 10, 26, 0.04), 0 14px 34px -14px rgba(18, 10, 26, 0.18);
+  --shadow-lg: 0 3px 6px rgba(18, 10, 26, 0.05), 0 30px 60px -24px rgba(18, 10, 26, 0.26);
+  --glow-accent: 0 24px 90px -40px rgba(150, 34, 170, 0.55);
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.45, 0, 0.25, 1);
+  --dur-1: 120ms;
+  --dur-2: 180ms;
+  --dur-3: 260ms;
+  --dur-4: 420ms;
+
+  /* ---- Focus ----------------------------------------------------------- */
+  --ring: 0 0 0 2px var(--focus-ring-offset), 0 0 0 4px var(--focus-ring);
+}
+
+/* ==========================================================================
+   Reset and base
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 24px);
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv11" 1, "ss01" 1;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-strong);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); }
+h4 { font-size: var(--text-h4); font-weight: var(--weight-semibold); }
+
+p { margin: 0; }
+p + p { margin-top: var(--s-4); }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-hover); }
+
+ul, ol { margin: 0; padding: 0; }
+
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+
+code, pre, kbd, samp { font-family: var(--font-mono); font-size: 0.9em; }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--border-subtle);
+  margin: var(--s-8) 0;
+}
+
+::selection { background: var(--violet-100); color: var(--ink-950); }
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: var(--r-xs);
+}
+
+/* Dark surfaces invert the focus offset so the ring stays visible. */
+.on-dark :focus-visible { outline-color: var(--accent-on-dark); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

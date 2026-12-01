@@ -1,0 +1,27 @@
+/* Self-hosted fonts, subset to U+0020-00FF (latin + Spanish: á é í ó ú ü ñ ¿ ¡ · « » ‹ ›).
+   Variable families; font-display: swap so first paint is never blocked.
+   Budget: 3 files, 93.7 KB total. */
+@font-face {
+  font-family: 'Inter Tight';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/inter-tight-400700.woff2') format('woff2');
+  unicode-range: U+0020-00FF;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/assets/fonts/inter-400700.woff2') format('woff2');
+  unicode-range: U+0020-00FF;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('/assets/fonts/jetbrains-mono-400.woff2') format('woff2');
+  unicode-range: U+0020-00FF;
+}
