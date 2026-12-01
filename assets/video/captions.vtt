@@ -1,0 +1,22 @@
+WEBVTT
+
+00:04.000 --> 00:09.000
+A PDF arrives in Odoo Discuss.
+
+00:09.000 --> 00:14.000
+Ask OdooClaw to create a vendor bill.
+
+00:14.000 --> 00:19.000
+It reads the PDF from its document layer.
+
+00:19.000 --> 00:24.000
+It extracts supplier, reference and totals.
+
+00:24.000 --> 00:30.000
+When unsure, it sends the invoice to review.
+
+00:30.000 --> 00:36.000
+Creates the vendor bill as a draft.
+
+00:36.000 --> 00:44.000
+Draft vendor bill BI/2026/0047, left for validation.

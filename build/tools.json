@@ -1,0 +1,593 @@
+{
+ "count": 134,
+ "domains": [
+  {
+   "key": "inventory",
+   "label": "Inventory and logistics",
+   "count": 36,
+   "tools": [
+    {
+     "name": "odoo_apply_inventory_adjustment",
+     "desc": ""
+    },
+    {
+     "name": "odoo_check_lot_requirements",
+     "desc": ""
+    },
+    {
+     "name": "odoo_create_internal_transfer",
+     "desc": ""
+    },
+    {
+     "name": "odoo_explain_stock_forecast",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_internal_transfers",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_inventory_discrepancies",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_lot_serial",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_product",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_purchase_receipts",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_reordering_rules",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_sale_deliveries",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_stock_locations",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_delivery_summary",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_location_stock_summary",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_logistics_capabilities",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_lot_traceability",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_product_stock",
+     "desc": "Returns stock quantities (on hand, reserved) for a given product."
+    },
+    {
+     "name": "odoo_get_product_stock_context",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_product_summary",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_product_supplier_info",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_receipt_summary",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_replenishment_suggestions",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_stock_availability",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_stock_moves",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_transfer_summary",
+     "desc": ""
+    },
+    {
+     "name": "odoo_match_delivery_to_sale_order",
+     "desc": ""
+    },
+    {
+     "name": "odoo_match_receipt_to_purchase_order",
+     "desc": ""
+    },
+    {
+     "name": "odoo_match_vendor_bill_to_purchase_order",
+     "desc": ""
+    },
+    {
+     "name": "odoo_prepare_delivery_validation",
+     "desc": ""
+    },
+    {
+     "name": "odoo_prepare_internal_transfer",
+     "desc": ""
+    },
+    {
+     "name": "odoo_prepare_inventory_adjustment",
+     "desc": ""
+    },
+    {
+     "name": "odoo_prepare_receipt_validation",
+     "desc": ""
+    },
+    {
+     "name": "odoo_prepare_transfer_validation",
+     "desc": ""
+    },
+    {
+     "name": "odoo_validate_delivery",
+     "desc": ""
+    },
+    {
+     "name": "odoo_validate_receipt",
+     "desc": ""
+    },
+    {
+     "name": "odoo_validate_transfer",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "key": "views",
+   "label": "Views, reports and migrations",
+   "count": 21,
+   "tools": [
+    {
+     "name": "odoo_apply_report_patch_safe",
+     "desc": ""
+    },
+    {
+     "name": "odoo_apply_view_patch_safe",
+     "desc": ""
+    },
+    {
+     "name": "odoo_assist_report_migration",
+     "desc": ""
+    },
+    {
+     "name": "odoo_assist_view_migration",
+     "desc": ""
+    },
+    {
+     "name": "odoo_batch_assist_report_migration",
+     "desc": ""
+    },
+    {
+     "name": "odoo_batch_assist_view_migration",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_views_by_model",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_report_template",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_view_by_xmlid",
+     "desc": ""
+    },
+    {
+     "name": "odoo_preview_report_patch",
+     "desc": ""
+    },
+    {
+     "name": "odoo_preview_view_patch",
+     "desc": ""
+    },
+    {
+     "name": "odoo_propose_report_patch",
+     "desc": ""
+    },
+    {
+     "name": "odoo_propose_view_patch",
+     "desc": ""
+    },
+    {
+     "name": "odoo_rollback_patch_safe",
+     "desc": ""
+    },
+    {
+     "name": "odoo_scan_report_migration_issues",
+     "desc": ""
+    },
+    {
+     "name": "odoo_scan_view_migration_issues",
+     "desc": ""
+    },
+    {
+     "name": "odoo_test_view_compilation",
+     "desc": ""
+    },
+    {
+     "name": "odoo_validate_report_patch",
+     "desc": ""
+    },
+    {
+     "name": "odoo_validate_view_patch",
+     "desc": ""
+    },
+    {
+     "name": "odoo_visualize_report_patch",
+     "desc": ""
+    },
+    {
+     "name": "odoo_visualize_view_patch",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "key": "accounting",
+   "label": "Accounting",
+   "count": 21,
+   "tools": [
+    {
+     "name": "odoo_approve_expense",
+     "desc": ""
+    },
+    {
+     "name": "odoo_create_expense_report",
+     "desc": ""
+    },
+    {
+     "name": "odoo_create_invoice_from_sale_order",
+     "desc": "Creates the customer invoice (factura de cliente) for a confirmed sale order."
+    },
+    {
+     "name": "odoo_create_journal_entry",
+     "desc": ""
+    },
+    {
+     "name": "odoo_create_vendor_bill_from_ocr_validated",
+     "desc": ""
+    },
+    {
+     "name": "odoo_create_vendor_invoice",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_pending_invoices",
+     "desc": "Find invoices/bills pending payment for a partner."
+    },
+    {
+     "name": "odoo_find_unreconciled_bank_lines",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_ar_ap_aging",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_financial_snapshot",
+     "desc": "Financial situation snapshot: month sales/purchases + AR/AP aging + pending invoices. Use for \"situación financiera del mes\", \"como estamos de dinero\", \"que me deben los clientes\"."
+    },
+    {
+     "name": "odoo_get_invoice_summary",
+     "desc": "Get complete details of a specific invoice (account.move), including lines."
+    },
+    {
+     "name": "odoo_get_tax_summary",
+     "desc": ""
+    },
+    {
+     "name": "odoo_post_journal_entry",
+     "desc": ""
+    },
+    {
+     "name": "odoo_reconcile_bank_line",
+     "desc": ""
+    },
+    {
+     "name": "odoo_register_invoice_payment",
+     "desc": ""
+    },
+    {
+     "name": "odoo_register_payment",
+     "desc": "Registers a payment for a specific customer or vendor invoice."
+    },
+    {
+     "name": "odoo_run_period_close_checks",
+     "desc": ""
+    },
+    {
+     "name": "odoo_submit_expense_report",
+     "desc": ""
+    },
+    {
+     "name": "odoo_suggest_bank_reconciliation",
+     "desc": ""
+    },
+    {
+     "name": "odoo_suggest_expense_account_and_taxes",
+     "desc": ""
+    },
+    {
+     "name": "odoo_validate_vendor_bill_duplicate",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "key": "core",
+   "label": "Core records",
+   "count": 16,
+   "tools": [
+    {
+     "name": "odoo_attach_file_to_chat",
+     "desc": "Deliver a generated file to the user as a real chatter attachment."
+    },
+    {
+     "name": "odoo_create",
+     "desc": ""
+    },
+    {
+     "name": "odoo_create_record",
+     "desc": "Create a record of any model with human values."
+    },
+    {
+     "name": "odoo_find_partner",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_capabilities",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_model_schema",
+     "desc": "Retrieve the fields and schema for a given Odoo model"
+    },
+    {
+     "name": "odoo_get_partner_summary",
+     "desc": "Summary of one partner: every field this instance fills in, plus open documents."
+    },
+    {
+     "name": "odoo_get_record_summary",
+     "desc": "Summary of one record of any model: the non-empty fields this instance exposes."
+    },
+    {
+     "name": "odoo_invoke_action",
+     "desc": ""
+    },
+    {
+     "name": "odoo_post_chatter_message",
+     "desc": ""
+    },
+    {
+     "name": "odoo_read",
+     "desc": ""
+    },
+    {
+     "name": "odoo_run_action",
+     "desc": "Run a workflow action on exactly one record found by its name."
+    },
+    {
+     "name": "odoo_search",
+     "desc": ""
+    },
+    {
+     "name": "odoo_search_read",
+     "desc": ""
+    },
+    {
+     "name": "odoo_update_by",
+     "desc": "Change fields of exactly one record found by simple field/value pairs."
+    },
+    {
+     "name": "odoo_write",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "key": "projects",
+   "label": "Projects and tasks",
+   "count": 15,
+   "tools": [
+    {
+     "name": "odoo_check_in",
+     "desc": "Registers attendance check-in for current user or selected employee."
+    },
+    {
+     "name": "odoo_check_out",
+     "desc": "Registers attendance check-out for current user or selected employee."
+    },
+    {
+     "name": "odoo_create_task",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_attendance",
+     "desc": "Lists attendance entries (hr.attendance) for a user/employee and date range."
+    },
+    {
+     "name": "odoo_find_missing_timesheets",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_my_tasks",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_task",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_tasks_for_user",
+     "desc": "Find tasks assigned to a user by name (e.g. \"tareas de Juan Pérez\"). Resolves the user and returns their tasks."
+    },
+    {
+     "name": "odoo_get_my_today_summary",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_task_stats",
+     "desc": "Get task statistics (open/closed, by stage). Use for \"cuántas tareas pendientes/abiertas/cerradas\", optionally filtered by project or users."
+    },
+    {
+     "name": "odoo_log_task_timesheet",
+     "desc": "Logs timesheet hours directly to a task, resolving project_id automatically."
+    },
+    {
+     "name": "odoo_log_timesheet",
+     "desc": "Logs a timesheet entry for a project or task."
+    },
+    {
+     "name": "odoo_suggest_timesheet_from_attendance",
+     "desc": ""
+    },
+    {
+     "name": "odoo_update_task",
+     "desc": ""
+    },
+    {
+     "name": "odoo_update_task_status",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "key": "workforce",
+   "label": "Workforce and expenses",
+   "count": 6,
+   "tools": [
+    {
+     "name": "odoo_close_activity_with_reason",
+     "desc": ""
+    },
+    {
+     "name": "odoo_create_activity",
+     "desc": ""
+    },
+    {
+     "name": "odoo_create_activity_summary",
+     "desc": ""
+    },
+    {
+     "name": "odoo_list_pending_activities",
+     "desc": ""
+    },
+    {
+     "name": "odoo_mark_activity_done",
+     "desc": ""
+    },
+    {
+     "name": "odoo_notify_pending_actions",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "key": "purchasing",
+   "label": "Purchasing",
+   "count": 9,
+   "tools": [
+    {
+     "name": "odoo_close_contract_line",
+     "desc": ""
+    },
+    {
+     "name": "odoo_create_contract_line",
+     "desc": ""
+    },
+    {
+     "name": "odoo_create_purchase_order",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_purchase_order",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_purchase_invoice_status",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_purchase_order_summary",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_purchase_receipt_status",
+     "desc": ""
+    },
+    {
+     "name": "odoo_replace_contract_line",
+     "desc": ""
+    },
+    {
+     "name": "odoo_suggest_vendor_products",
+     "desc": ""
+    }
+   ]
+  },
+  {
+   "key": "sales",
+   "label": "Sales and CRM",
+   "count": 9,
+   "tools": [
+    {
+     "name": "odoo_confirm_sale_order",
+     "desc": "Confirms a sale order, moving it from draft/sent to 'sale' status."
+    },
+    {
+     "name": "odoo_create_calendar_event",
+     "desc": "Creates a calendar event (appointment or meeting)"
+    },
+    {
+     "name": "odoo_create_helpdesk_ticket",
+     "desc": ""
+    },
+    {
+     "name": "odoo_create_helpdesk_ticket_from_partner",
+     "desc": ""
+    },
+    {
+     "name": "odoo_create_lead",
+     "desc": "Creates a new CRM Lead / Opportunity."
+    },
+    {
+     "name": "odoo_create_sale_order",
+     "desc": "Creates a sale order (presupuesto) for a customer with product lines."
+    },
+    {
+     "name": "odoo_draft_ticket_email",
+     "desc": ""
+    },
+    {
+     "name": "odoo_find_sale_order",
+     "desc": ""
+    },
+    {
+     "name": "odoo_get_sale_order_summary",
+     "desc": ""
+    }
+   ]
+  }
+ ]
+}
