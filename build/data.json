@@ -1,0 +1,15 @@
+{
+  "version": "v1.2.2",
+  "tool_count": "134",
+  "server_count": "6",
+  "stars": "74",
+  "year": "2026",
+  "training_examples": "26,968",
+  "accuracy": "95%",
+  "creations": "600/600",
+  "fields": "794/800",
+  "ocr_pass": "15 of 31",
+  "github_repo": "https://github.com/nicolasramos/odooclaw",
+  "github_mcp": "https://github.com/nicolasramos/odooclaw-mcp",
+  "huggingface": "https://huggingface.co/nicolasramos"
+}

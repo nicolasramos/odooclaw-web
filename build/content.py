@@ -1,0 +1,842 @@
+#!/usr/bin/env python3
+"""Page bodies for the pages that have no mockup.
+
+Copy comes from the approved copy deck (t_1c0edc6b) and the IA outlines.
+Build variables use {{name}} and are resolved from build/data.json.
+No em dashes. No banned words. Numbers only from the verified table.
+"""
+
+S = 'style="margin-top:var(--s-5)"'
+
+# ---------------------------------------------------------------- quickstart
+QS = {
+"en": dict(
+title="Quickstart: your first OdooClaw conversation",
+desc="From a fresh install to a real answer in Odoo Discuss in six steps, including a write operation with confirmation.",
+body=f'''
+<section class="section" style="padding-top:40px">
+  <div class="container container--narrow">
+    <p class="breadcrumb"><a href="/docs/">Docs</a> <span>/</span> Quickstart</p>
+    <h1 style="margin-top:var(--s-4)">Your first conversation</h1>
+    <p class="lead" {S}>You have installed the runtime and the module. Six steps to a real answer, including one that writes.</p>
+    <div class="steps" {S}>
+      <div class="step"><div class="step__num">1</div><div class="step__body">
+        <h3 class="step__title">Find the bot in Discuss</h3>
+        <p>Log in as a normal user and open Discuss. The OdooClaw bot appears in the direct messages list. If it is not there, the module is installed but the bot user is archived: unarchive it in Settings, Users.</p>
+      </div></div>
+      <div class="step"><div class="step__num">2</div><div class="step__body">
+        <h3 class="step__title">Ask a read-only question</h3>
+        <p>Open a direct message and ask: <em>how many draft vendor bills do I have?</em> The answer comes from your database, with the permissions of your own user.</p>
+      </div></div>
+      <div class="step"><div class="step__num">3</div><div class="step__body">
+        <h3 class="step__title">Watch the tool call</h3>
+        <p>While it works, the chat shows the tool call and its duration. That line is the whole product in one view: a named tool, a real query, a real answer.</p>
+      </div></div>
+      <div class="step"><div class="step__num">4</div><div class="step__body">
+        <h3 class="step__title">Ask for a write, and confirm</h3>
+        <p>Drop a supplier invoice PDF into the chat and ask it to create the vendor bill. OdooClaw reads the PDF, shows what it understood, and creates the bill as a draft. Destructive operations stop until someone confirms; drafts do not.</p>
+      </div></div>
+      <div class="step"><div class="step__num">5</div><div class="step__body">
+        <h3 class="step__title">Check the result in Odoo</h3>
+        <p>Open the vendor bill it created. It is a normal draft bill: same form, same workflow, same accounting. The assistant adds nothing Odoo cannot do by hand.</p>
+      </div></div>
+      <div class="step"><div class="step__num">6</div><div class="step__body">
+        <h3 class="step__title">Where the logs are</h3>
+        <p>The gateway logs every turn: the tools chosen, the calls made, the time each took. When an answer looks wrong, the log tells you whether the model, the tool or the data is the one to talk to.</p>
+      </div></div>
+    </div>
+    <h2 {S}>What to try next</h2>
+    <ul>
+      <li><a class="link-arrow" href="/docs/ocr/">The invoice OCR path, end to end</a></li>
+      <li><a class="link-arrow" href="/docs/tools/">The tool catalogue by domain</a></li>
+      <li><a class="link-arrow" href="/docs/architecture/">How the pieces connect</a></li>
+    </ul>
+  </div>
+</section>'''),
+"es": dict(
+title="Primeros pasos: tu primera conversación con OdooClaw",
+desc="De una instalación nueva a una respuesta real en el chat de Odoo en seis pasos, incluida una escritura con confirmación.",
+body=f'''
+<section class="section" style="padding-top:40px">
+  <div class="container container--narrow">
+    <p class="breadcrumb"><a href="/es/docs/">Docs</a> <span>/</span> Primeros pasos</p>
+    <h1 style="margin-top:var(--s-4)">Tu primera conversación</h1>
+    <p class="lead" {S}>Ya tienes el entorno y el módulo instalados. Seis pasos hasta una respuesta real, incluida una que escribe.</p>
+    <div class="steps" {S}>
+      <div class="step"><div class="step__num">1</div><div class="step__body">
+        <h3 class="step__title">Busca el bot en el chat</h3>
+        <p>Entra como un usuario normal y abre el chat de Odoo. El bot de OdooClaw aparece en los mensajes directos. Si no está, el módulo está instalado pero el usuario del bot está archivado: desarchívalo en Ajustes, Usuarios.</p>
+      </div></div>
+      <div class="step"><div class="step__num">2</div><div class="step__body">
+        <h3 class="step__title">Haz una pregunta de solo lectura</h3>
+        <p>Abre un mensaje directo y pregunta: <em>¿cuántas facturas de proveedor en borrador tengo?</em> La respuesta sale de tu base de datos, con los permisos de tu propio usuario.</p>
+      </div></div>
+      <div class="step"><div class="step__num">3</div><div class="step__body">
+        <h3 class="step__title">Mira la llamada a la herramienta</h3>
+        <p>Mientras trabaja, el chat muestra la llamada a la herramienta y su duración. Esa línea es el producto entero en una vista: una herramienta con nombre, una consulta real, una respuesta real.</p>
+      </div></div>
+      <div class="step"><div class="step__num">4</div><div class="step__body">
+        <h3 class="step__title">Pide una escritura y confirma</h3>
+        <p>Suelta un PDF de una factura de proveedor en el chat y pide que cree la factura. OdooClaw lee el PDF, muestra lo que ha entendido y crea la factura en borrador. Las operaciones destructivas se detienen hasta que alguien confirma; los borradores no.</p>
+      </div></div>
+      <div class="step"><div class="step__num">5</div><div class="step__body">
+        <h3 class="step__title">Comprueba el resultado en Odoo</h3>
+        <p>Abre la factura de proveedor creada. Es una factura en borrador normal: el mismo formulario, el mismo flujo, la misma contabilidad. El asistente no añade nada que Odoo no pueda hacer a mano.</p>
+      </div></div>
+      <div class="step"><div class="step__num">6</div><div class="step__body">
+        <h3 class="step__title">Dónde están los registros</h3>
+        <p>La pasarela registra cada turno: las herramientas elegidas, las llamadas hechas y el tiempo de cada una. Cuando una respuesta parece mala, el registro te dice si el problema está en el modelo, en la herramienta o en los datos.</p>
+      </div></div>
+    </div>
+    <h2 {S}>Qué probar después</h2>
+    <ul>
+      <li><a class="link-arrow" href="/es/docs/ocr/">El OCR de facturas de principio a fin</a></li>
+      <li><a class="link-arrow" href="/docs/tools/">El catálogo de herramientas por dominio</a></li>
+      <li><a class="link-arrow" href="/es/docs/architecture/">Cómo encajan las piezas</a></li>
+    </ul>
+  </div>
+</section>'''),
+}
+
+# -------------------------------------------------------------- architecture
+ARCH_SVG = '''<svg viewBox="0 0 880 300" role="img" aria-label="Diagram: Odoo Discuss sends a webhook to the gateway, the gateway calls the model and the MCP tools, and the answer is posted back in the chat" style="width:100%;height:auto;font-family:var(--font-mono);font-size:12px">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--ink-400)"/></marker></defs>
+  <g fill="none" stroke="var(--ink-300)" stroke-width="1.2">
+    <rect x="16" y="100" width="180" height="100" rx="10" fill="var(--paper)"/>
+    <rect x="350" y="60" width="180" height="180" rx="10" fill="var(--violet-50)" stroke="var(--violet-300)"/>
+    <rect x="684" y="20" width="180" height="96" rx="10" fill="var(--paper)"/>
+    <rect x="684" y="184" width="180" height="96" rx="10" fill="var(--paper)"/>
+  </g>
+  <g fill="var(--ink-900)">
+    <text x="106" y="140" text-anchor="middle" font-weight="600">Odoo</text>
+    <text x="106" y="160" text-anchor="middle" fill="var(--ink-500)">Discuss + module</text>
+    <text x="440" y="140" text-anchor="middle" font-weight="600" fill="var(--violet-700)">Gateway</text>
+    <text x="440" y="160" text-anchor="middle" fill="var(--ink-500)">tool selection</text>
+    <text x="440" y="176" text-anchor="middle" fill="var(--ink-500)">ToolGuard</text>
+    <text x="774" y="62" text-anchor="middle" font-weight="600">Your model</text>
+    <text x="774" y="82" text-anchor="middle" fill="var(--ink-500)">local or OpenAI API</text>
+    <text x="774" y="226" text-anchor="middle" font-weight="600">6 MCP servers</text>
+    <text x="774" y="246" text-anchor="middle" fill="var(--ink-500)">odoo-manager, ocr, stt, tts…</text>
+  </g>
+  <g stroke="var(--ink-400)" stroke-width="1.4" fill="none" marker-end="url(#ar)">
+    <path d="M196 150 H344"/>
+    <path d="M536 120 H678"/>
+    <path d="M536 180 H678"/>
+    <path d="M684 260 C 480 320, 220 260, 106 210 V206" stroke-dasharray="4 4"/>
+  </g>
+  <g fill="var(--ink-500)" font-size="11">
+    <text x="270" y="140" text-anchor="middle">webhook</text>
+    <text x="607" y="112" text-anchor="middle">chat</text>
+    <text x="607" y="172" text-anchor="middle">tools</text>
+    <text x="390" y="290" text-anchor="middle">the reply is posted back in the same chat, as the bot</text>
+  </g>
+</svg>'''
+
+def arch_body(loc):
+    en = loc == "en"
+    t = (dict if en else dict)(
+      h1="How OdooClaw works" if en else "Cómo funciona OdooClaw",
+      lead=("How the pieces connect, who the assistant acts as, and where your data stays." if en
+            else "Cómo encajan las piezas, a quién representa el asistente y dónde quedan tus datos."),
+    )
+    if en:
+      main = f'''
+    <h2 id="two-pieces">The two pieces</h2>
+    <p><b>The gateway</b> is a small server you run: it holds the model connection, chooses the tools each turn needs, validates every call through ToolGuard, and keeps the conversation state. <b>The Odoo module</b> (<code>mail_bot_odooclaw</code>) is deliberately thin: it catches messages that mention the bot, posts them to the gateway, and publishes the answer back in the same chat.</p>
+    <h2 id="path">The message path</h2>
+    <div {S}>{ARCH_SVG}</div>
+    <ol>
+      <li>A message in Discuss mentions the bot. Odoo posts a webhook to the gateway in the background.</li>
+      <li>The gateway picks the tools this turn needs, not all of them.</li>
+      <li>Your model calls those tools with the identity of the user who asked.</li>
+      <li>Odoo posts the answer in the same chat, as the bot.</li>
+    </ol>
+    <h2 id="servers">The six MCP servers enabled by default</h2>
+    <table class="table">
+      <thead><tr><th>Server</th><th>What it exposes</th></tr></thead>
+      <tbody>
+        <tr><td><code>odoo-manager</code></td><td>The 134 Odoo tools: records, accounting, stock, sales, projects, views.</td></tr>
+        <tr><td><code>ocr-invoice</code></td><td>Invoice reading and the document review path.</td></tr>
+        <tr><td><code>whisper-stt</code></td><td>Voice notes in: speech to text.</td></tr>
+        <tr><td><code>edge-tts</code></td><td>Voice notes out: text to speech.</td></tr>
+        <tr><td><code>rlm-utils</code></td><td>Utilities for long-context work.</td></tr>
+        <tr><td><code>rlm-kernel</code></td><td>A persistent Python kernel for data-heavy turns.</td></tr>
+      </tbody>
+    </table>
+    <h2 id="model">Where the model sits</h2>
+    <p>By default the gateway runs the two small OdooClaw models locally: Light 1.2B for chat and tool calls, Vision for documents. The gateway also speaks the OpenAI-compatible API, so you can point it at any model you already run, or at a cloud endpoint if you choose to. If you choose a cloud provider, your prompts go to that provider; with a local model nothing leaves the server.</p>
+    <h2 id="databases">Multi-database routing</h2>
+    <p>One gateway can serve several Odoo databases. Each request carries its database and user, and the tool calls run in that context. Nothing from one database is visible from another conversation.</p>
+    <h2 id="state">What is stateless and what persists</h2>
+    <p>The turn is stateless: each message is answered from the conversation and the data, not from hidden server state. What persists is explicit: the workspace on disk, the memory and knowledge base (see <a href="/docs/memory/">memory</a>), and the logs.</p>
+    <h2 id="limits">Limits, stated plainly</h2>
+    <ul>
+      <li>One turn at a time per conversation; long turns have a timeout.</li>
+      <li>Tool selection is per turn: the model sees the tools it asked for, not an unbounded list.</li>
+      <li>Throughput depends on your hardware. See <a href="/benchmarks/">the measured ladder</a>.</li>
+    </ul>'''
+    else:
+      main = f'''
+    <h2 id="two-pieces">Las dos piezas</h2>
+    <p><b>La pasarela</b> es un servidor pequeño que corres tú: guarda la conexión con el modelo, elige las herramientas que necesita cada turno, valida cada llamada con ToolGuard y mantiene el estado de la conversación. <b>El módulo de Odoo</b> (<code>mail_bot_odooclaw</code>) es a propósito muy fino: coge los mensajes que mencionan al bot, los manda a la pasarela y publica la respuesta en el mismo chat.</p>
+    <h2 id="path">El recorrido del mensaje</h2>
+    <div {S}>{ARCH_SVG}</div>
+    <ol>
+      <li>Un mensaje en el chat menciona al bot. Odoo lanza un webhook a la pasarela en segundo plano.</li>
+      <li>La pasarela elige las herramientas que necesita este turno, no todas.</li>
+      <li>Tu modelo llama a esas herramientas con la identidad del usuario que preguntó.</li>
+      <li>Odoo publica la respuesta en el mismo chat, como el bot.</li>
+    </ol>
+    <h2 id="servers">Los seis servidores MCP activados por defecto</h2>
+    <table class="table">
+      <thead><tr><th>Servidor</th><th>Qué expone</th></tr></thead>
+      <tbody>
+        <tr><td><code>odoo-manager</code></td><td>Las 134 herramientas de Odoo: registros, contabilidad, stock, ventas, proyectos, vistas.</td></tr>
+        <tr><td><code>ocr-invoice</code></td><td>Lectura de facturas y el flujo de revisión de documentos.</td></tr>
+        <tr><td><code>whisper-stt</code></td><td>Notas de voz de entrada: de audio a texto.</td></tr>
+        <tr><td><code>edge-tts</code></td><td>Notas de voz de salida: de texto a audio.</td></tr>
+        <tr><td><code>rlm-utils</code></td><td>Utilidades para trabajo con contexto largo.</td></tr>
+        <tr><td><code>rlm-kernel</code></td><td>Un kernel de Python persistente para turnos con muchos datos.</td></tr>
+      </tbody>
+    </table>
+    <h2 id="model">Dónde está el modelo</h2>
+    <p>Por defecto la pasarela usa los dos modelos pequeños de OdooClaw en local: Light 1.2B para chat y llamadas a herramientas, y Vision para documentos. La pasarela también habla la API compatible con OpenAI, así que puedes apuntarla al modelo que ya tengas, o a un endpoint de nube si lo eliges. Si eliges un proveedor de nube, tus mensajes van a ese proveedor; con un modelo local no sale nada del servidor.</p>
+    <h2 id="databases">Varias bases de datos</h2>
+    <p>Una pasarela puede atender varias bases de datos de Odoo. Cada petición lleva su base y su usuario, y las llamadas a herramientas se ejecutan en ese contexto. Nada de una base de datos es visible desde la conversación de otra.</p>
+    <h2 id="state">Qué no guarda y qué persiste</h2>
+    <p>El turno no guarda estado: cada mensaje se responde desde la conversación y los datos, no desde un estado oculto del servidor. Lo que persiste es explícito: el espacio de trabajo en disco, la memoria y la base de conocimiento (ver <a href="/docs/memory/">memoria</a>) y los registros.</p>
+    <h2 id="limits">Los límites, dichos claros</h2>
+    <ul>
+      <li>Un turno cada vez por conversación; los turnos largos tienen tiempo máximo.</li>
+      <li>La selección de herramientas es por turno: el modelo ve las herramientas que pidió, no una lista infinita.</li>
+      <li>El rendimiento depende de tu hardware. Mira <a href="/benchmarks/">la tabla medida</a>.</li>
+    </ul>'''
+    return main
+
+ARCH = {
+ "en": dict(title="OdooClaw architecture: gateway, model, MCP tools",
+            desc="How OdooClaw connects Odoo Discuss to a local model through six MCP servers, with a diagram and the message path step by step.",
+            h1="How OdooClaw works",
+            lead="How the pieces connect, who the assistant acts as, and where your data stays.",
+            main=arch_body("en")),
+ "es": dict(title="Arquitectura de OdooClaw: pasarela, modelo y herramientas MCP",
+            desc="Cómo conecta OdooClaw el chat de Odoo con un modelo local a través de seis servidores MCP, con diagrama y el recorrido del mensaje.",
+            h1="Cómo funciona OdooClaw",
+            lead="Cómo encajan las piezas, a quién representa el asistente y dónde quedan tus datos.",
+            main=arch_body("es")),
+}
+
+# ------------------------------------------------------------------ security
+def sec_body(en):
+    if en:
+      return '''
+    <h2 id="plain">In plain language</h2>
+    <ul>
+      <li>Your data stays on your server when you run a local model.</li>
+      <li>The assistant acts as the person who asked, never as a superuser.</li>
+      <li>Destructive calls stop until someone confirms.</li>
+      <li>Proactive messages fail closed: a user the system cannot classify never receives one.</li>
+      <li>The runtime sends no usage data to the maintainer. If you choose a cloud model provider, your prompts go to that provider instead.</li>
+    </ul>
+    <h2 id="permissions">Permission inheritance</h2>
+    <p>Odoo already has the model you need: access rights per model and per group, plus record rules that scope rows per user. The assistant runs its tool calls as the asking user, so those rules apply exactly as they do when that person opens the form. There is no second permission system to audit, and nothing the assistant can see that the user cannot.</p>
+    <h2 id="toolguard">ToolGuard</h2>
+    <p>Every tool call passes ToolGuard before it reaches Odoo:</p>
+    <ul>
+      <li><b>Schema validation.</b> Arguments are checked against the tool schema; a malformed call never reaches a record.</li>
+      <li><b>Model allowlist.</b> Tools may only touch models the deployment allows, from the Odoo model registry.</li>
+      <li><b>Destructive gating.</b> Calls that delete or irreversibly change records require an explicit confirmation in the chat.</li>
+    </ul>
+    <h2 id="destructive">What counts as destructive</h2>
+    <p>Deletions and irreversible state changes require confirmation. Creating a draft does not: a draft can be unchecked, corrected or discarded inside Odoo, and that is the shape most writes take.</p>
+    <h2 id="routing">Reply routing and privacy</h2>
+    <p>Answers go back to the channel the question came from. A direct message stays a direct message; the assistant never posts a user's data into a channel that user did not write from. A user the system cannot classify receives no proactive message at all.</p>
+    <h2 id="transport">Transport</h2>
+    <p>Between Odoo and the gateway: a shared reply token and, in production, TLS in front of both ends. Place the gateway on the same network as your Odoo; it needs no inbound port from the internet.</p>
+    <h2 id="logging">What is logged</h2>
+    <p>The gateway logs turns, tool calls and durations for debugging. Logs live on your server, under your retention policy. Nothing is shipped anywhere.</p>
+    <h2 id="report">Reporting a vulnerability</h2>
+    <p>Security issues go to the address on the <a href="/docs/security/disclosure/">disclosure page</a>, never to a public issue. Machine readable: <a href="/.well-known/security.txt">security.txt</a>.</p>'''
+    else:
+      return '''
+    <h2 id="plain">En lenguaje claro</h2>
+    <ul>
+      <li>Tus datos se quedan en tu servidor si usas un modelo local.</li>
+      <li>El asistente actúa como la persona que pregunta, nunca como superusuario.</li>
+      <li>Las llamadas destructivas se detienen hasta que alguien confirma.</li>
+      <li>Los mensajes proactivos fallan en cerrado: un usuario que el sistema no clasifica nunca recibe uno.</li>
+      <li>El entorno no manda datos de uso al mantenedor. Si eliges un proveedor de nube para el modelo, tus mensajes sí van a ese proveedor.</li>
+    </ul>
+    <h2 id="permissions">Herencia de permisos</h2>
+    <p>Odoo ya tiene el modelo que hace falta: derechos de acceso por modelo y por grupo, más reglas de registro que acotan las filas por usuario. El asistente ejecuta sus llamadas como el usuario que pregunta, así que esas reglas se aplican igual que cuando esa persona abre el formulario. No hay un segundo sistema de permisos que auditar, y el asistente no ve nada que esa persona no pueda ver.</p>
+    <h2 id="toolguard">ToolGuard</h2>
+    <p>Cada llamada a herramienta pasa por ToolGuard antes de llegar a Odoo:</p>
+    <ul>
+      <li><b>Validación de esquema.</b> Los argumentos se comprueban contra el esquema de la herramienta; una llamada malformada nunca llega a un registro.</li>
+      <li><b>Lista de modelos permitidos.</b> Las herramientas solo pueden tocar los modelos que el despliegue permita, desde el registro de modelos de Odoo.</li>
+      <li><b>Freno a lo destructivo.</b> Las llamadas que borran o cambian registros de forma irreversible piden una confirmación explícita en el chat.</li>
+    </ul>
+    <h2 id="destructive">Qué cuenta como destructivo</h2>
+    <p>Borrados y cambios de estado irreversibles requieren confirmación. Crear un borrador no: un borrador se puede desmarcar, corregir o descartar dentro de Odoo, y esa es la forma de la mayoría de las escrituras.</p>
+    <h2 id="routing">Respuestas y privacidad</h2>
+    <p>Las respuestas vuelven al canal del que vino la pregunta. Un mensaje directo se queda en mensaje directo; el asistente nunca publica los datos de un usuario en un canal desde el que ese usuario no escribió. Un usuario que el sistema no puede clasificar no recibe ningún mensaje proactivo.</p>
+    <h2 id="transport">Transporte</h2>
+    <p>Entre Odoo y la pasarela: un token de respuesta compartido y, en producción, TLS delante de los dos extremos. Pon la pasarela en la misma red que tu Odoo; no necesita ningún puerto abierto desde internet.</p>
+    <h2 id="logging">Qué se registra</h2>
+    <p>La pasarela registra turnos, llamadas a herramientas y duraciones para depurar. Los registros viven en tu servidor, bajo tu política de retención. No se envía nada a ningún sitio.</p>
+    <h2 id="report">Avisar de una vulnerabilidad</h2>
+    <p>Los fallos de seguridad van a la dirección de la <a href="/docs/security/disclosure/">página de divulgación</a>, nunca a un issue público. Legible por máquinas: <a href="/.well-known/security.txt">security.txt</a>.</p>'''
+
+SEC = {
+ "en": dict(title="OdooClaw security model and permissions",
+            desc="How OdooClaw inherits Odoo permissions, gates destructive operations with ToolGuard and keeps every record on your server.",
+            h1="Security and permissions",
+            lead="The page for the cautious buyer. Everything here is how the software behaves, not a promise.",
+            main=sec_body(True)),
+ "es": dict(title="Seguridad y permisos en OdooClaw",
+            desc="Cómo hereda OdooClaw los permisos de Odoo, frena las operaciones destructivas con ToolGuard y mantiene los registros en tu servidor.",
+            h1="Seguridad y permisos",
+            lead="La página para el comprador prudente. Todo lo de aquí es cómo se comporta el software, no una promesa.",
+            main=sec_body(False)),
+}
+
+# -------------------------------------------------------------- configuration
+CFG = dict(
+title="Configuring OdooClaw: models, ports and limits",
+desc="The decisions behind the OdooClaw config file: which model answers, which ports it listens on, which models tools may touch.",
+h1="Configuration",
+lead="Every option lives, documented, in <code>config.example.json</code> in the repository. This page covers the decisions, not every key.",
+main='''
+    <h2 id="model">Which model answers</h2>
+    <p>The default is the pair of small OdooClaw models (Light 1.2B for chat, Vision for documents), downloaded by the installer from Hugging Face. To use a model you already run, point the chat endpoint at any OpenAI-compatible server (llama.cpp, vLLM, Ollama, oMLX) and keep the vision endpoint on the Vision model or disable document reading. The tradeoff is on <a href="/benchmarks/">the benchmarks page</a>: smaller models answer faster with fewer tools in play.</p>
+    <h2 id="ports">Ports and network placement</h2>
+    <p>The installer prints the two ports it wrote: one for the chat model endpoint and one for vision. The gateway talks to Odoo over HTTP with a shared reply token. Keep both on the private network; nothing on the gateway needs to face the public internet.</p>
+    <h2 id="allowlist">What tools may touch</h2>
+    <p>The model allowlist decides which Odoo models the tools can read or write. Start from the defaults, which cover accounting, sales, stock, projects and HR, and widen deliberately. The <a href="/docs/security/">security page</a> explains how ToolGuard enforces it.</p>
+    <h2 id="features">Feature flags</h2>
+    <ul>
+      <li><a href="/docs/proactive/">Proactive assistance</a>: off by default.</li>
+      <li><a href="/docs/memory/">Memory and knowledge base</a>: per workspace, on disk.</li>
+      <li><a href="/docs/voice/">Voice</a>: speech in and out, via the two audio MCP servers.</li>
+    </ul>
+    <h2 id="limits">Limits worth knowing</h2>
+    <p>Turn timeouts, one active turn per conversation, and pagination defaults on list tools. If a deployment needs different numbers, they are configuration, not code.</p>
+    <div class="callout callout--neutral"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4M8 5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div>The installer writes the config and prints what it wrote. Re-running it after an upgrade keeps your edits: see <a href="/docs/upgrade/">upgrading</a>.</div></div>''',
+)
+
+# ------------------------------------------------------------ troubleshooting
+TRS = dict(
+title="OdooClaw troubleshooting",
+desc="The failures people actually hit after an install: no reply in Discuss, the module cannot reach the gateway, the model will not load, and slow answers.",
+h1="Troubleshooting",
+lead="Four situations cover most of the reports. Work them in order: gateway first, then the module, then the model.",
+main='''
+    <h2 id="no-reply">Odoo mentions the bot and nothing answers</h2>
+    <ol>
+      <li>Is the gateway up? <code>curl http://localhost:PORT/health</code> against the port the installer printed. A healthy answer lists the loaded models.</li>
+      <li>Is the bot user active in Odoo? An archived bot user silently swallows mentions.</li>
+      <li>Does the module point at the right gateway URL and token? The channel settings hold both; a typo there is the single most common cause.</li>
+      <li>Check the gateway log for the incoming webhook. If the request never arrives, the problem is the URL, the token or the network between the two.</li>
+    </ol>
+    <h2 id="unreachable">The module cannot reach the gateway</h2>
+    <p>From the Odoo server, curl the gateway health endpoint. If it fails: same host? same Docker network? firewall between them? TLS mixed with a plain http URL? The module logs the exact URL it tried, so compare it character by character.</p>
+    <h2 id="model-load">The model will not load</h2>
+    <ul>
+      <li><b>Out of memory.</b> The Light model runs in a couple of GB; if the box is tight, close what competes with it or move the gateway to its own machine. The log says which allocation failed.</li>
+      <li><b>Missing files.</b> The installer downloads the models once. If the download was interrupted, re-run the installer; it resumes and verifies.</li>
+      <li><b>Wrong endpoint.</b> If you pointed the config at your own model server, curl that endpoint directly with a tiny chat request before blaming OdooClaw.</li>
+    </ul>
+    <h2 id="slow">Answers are slow</h2>
+    <p>Compare against the measured ladder: 20 tok/s on a 1 vCPU VPS is normal, not broken. Slower than the table usually means CPU contention or a model larger than the hardware. <a href="/benchmarks/">The benchmarks page</a> shows what each class of machine should give you.</p>
+    <h2 id="wrong">The answer is wrong</h2>
+    <p>Read the tool-call line in the chat and the matching entry in the gateway log. Three suspects, and the log separates them: the model chose the wrong tool, the tool returned what the data really says, or the question needed permissions the user does not have. If the tool returned wrong data, that is an Odoo data question, and the assistant just held up a mirror.</p>
+    <h2 id="escalate">Still stuck</h2>
+    <p>Open a <a href="https://github.com/nicolasramos/odooclaw/issues" data-outbound>GitHub issue</a> with the gateway log lines for one failing turn and your Odoo version. Security issues go to the <a href="/docs/security/disclosure/">disclosure address</a> instead, never a public issue.</p>''',
+)
+
+# ------------------------------------------------------------------------ OCR
+def ocr_body(en):
+    imgs = '''
+    <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+      <figure class="card" style="margin:0"><img src="/assets/img/ocr-01-upload.webp" alt="A supplier invoice PDF dropped into the Odoo chat" loading="lazy" style="width:100%;border-radius:var(--r-md)"><figcaption class="small">1. The PDF arrives in the chat</figcaption></figure>
+      <figure class="card" style="margin:0"><img src="/assets/img/ocr-02-extract.webp" alt="The assistant reading the invoice fields" loading="lazy" style="width:100%;border-radius:var(--r-md)"><figcaption class="small">2. Fields are read from the PDF</figcaption></figure>
+      <figure class="card" style="margin:0"><img src="/assets/img/ocr-03-review.webp" alt="An invoice sent to review with the fields it could read" loading="lazy" style="width:100%;border-radius:var(--r-md)"><figcaption class="small">3. Unsure? It goes to review</figcaption></figure>
+      <figure class="card" style="margin:0"><img src="/assets/img/ocr-04-posted.webp" alt="The vendor bill created as a draft in Odoo" loading="lazy" style="width:100%;border-radius:var(--r-md)"><figcaption class="small">4. The draft bill in Odoo</figcaption></figure>
+    </div>'''
+    if en:
+      return f'''
+    <p>Drop a supplier invoice PDF into a Discuss chat and mention the bot. OdooClaw reads the document, matches the supplier, checks the totals against the lines, and creates the vendor bill as a draft.</p>
+    {imgs}
+    <h2 id="review">When it is not sure</h2>
+    <p>The honest number: in our benchmark, 15 of 31 real invoices went through end to end. The rest did not get a guessed total. They went to review carrying everything the reader did extract, and a person finished them in seconds. <b>When the OCR is not sure, the invoice goes to review. It does not invent a figure.</b></p>
+    <h2 id="path">The review path</h2>
+    <ul>
+      <li>The chat reply says which fields are uncertain and why.</li>
+      <li>The extracted values are kept, not thrown away.</li>
+      <li>You correct in the normal Odoo form; nothing is posted behind your back.</li>
+    </ul>
+    <h2 id="why">Why it works on real paper</h2>
+    <p>The reader works on the PDF's text layer first and falls back to the vision model only when there is none. Amounts are parsed with a fiscal parser, not pattern-matched, so "1.240,00" and "1,240.00" are the same number and a phone number is not an invoice total.</p>
+    <div class="callout callout--neutral"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4M8 5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div>The Vision model gets {{fields}} fields correct in the benchmark. Method and date on the <a href="/benchmarks/">benchmarks page</a>.</div></div>'''
+    return f'''
+    <p>Suelta un PDF de una factura de proveedor en un chat de Odoo y menciona al bot. OdooClaw lee el documento, empareja al proveedor, comprueba los totales contra las líneas y crea la factura de proveedor en borrador.</p>
+    {imgs}
+    <h2 id="review">Cuando no está seguro</h2>
+    <p>El número honesto: en nuestra prueba, 15 de 31 facturas reales pasaron de principio a fin. Las otras no recibieron un total adivinado. Fueron a revisión con todo lo que el lector sí había extraído, y una persona las terminó en segundos. <b>Cuando el OCR no está seguro, la factura va a revisión. No inventa cifras.</b></p>
+    <h2 id="path">El camino de revisión</h2>
+    <ul>
+      <li>La respuesta en el chat dice qué campos son dudosos y por qué.</li>
+      <li>Los valores extraídos se guardan, no se tiran.</li>
+      <li>Corriges en el formulario normal de Odoo; no se publica nada a tus espaldas.</li>
+    </ul>
+    <h2 id="why">Por qué funciona con papel real</h2>
+    <p>El lector usa primero la capa de texto del PDF y solo cae al modelo de visión cuando no la hay. Los importes se parsean con un parser fiscal, no con patrones, así que "1.240,00" y "1,240.00" son el mismo número y un teléfono no es el total de una factura.</p>
+    <div class="callout callout--neutral"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4M8 5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div>El modelo Vision acierta {{fields}} campos en la prueba. Método y fecha en la <a href="/benchmarks/">página de rendimiento</a>.</div></div>'''
+
+OCR = {
+ "en": dict(title="Invoice OCR in Odoo: PDF to vendor bill",
+            desc="How OdooClaw reads a PDF invoice, checks the totals and creates the vendor bill, with a review path when it is not sure.",
+            h1="Invoice OCR: PDF to vendor bill",
+            lead="The flow people actually install this for, and what happens when a scan is bad.",
+            main=ocr_body(True)),
+ "es": dict(title="OCR de facturas en Odoo: de PDF a factura de proveedor",
+            desc="Cómo OdooClaw lee una factura en PDF, comprueba los totales y crea la factura de proveedor, con revisión cuando no está seguro.",
+            h1="OCR de facturas: de PDF a factura",
+            lead="El flujo por el que la gente instala esto, y qué pasa cuando el escaneo es malo.",
+            main=ocr_body(False)),
+}
+
+# ------------------------------------------------------------- tier-1 short docs
+SHORT = {
+"/docs/upgrade/": dict(en=dict(
+  title="Upgrading OdooClaw without breaking your config",
+  desc="Pull the new tag, rebuild the runtime, restart the gateway. Your config and models survive; every release lists breaking changes.",
+  h1="Upgrading", lead="The runtime upgrade is three commands. The module upgrade is one button. Nothing else should change.",
+  main='''
+    <h2 id="runtime">The runtime</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> cd /path/to/odooclaw
+<span class="p">$</span> git fetch --tags && git checkout v{{version}}
+<span class="p">$</span> ./install.sh   # rebuilds, keeps your config and models</pre></div>
+    <p>Then restart the gateway service. The installer keeps the config you edited; it adds new keys with their defaults and prints what changed.</p>
+    <h2 id="module">The Odoo module</h2>
+    <p>Pull the module branch for your Odoo version and update the module in Odoo. The bot user and channel settings survive the update.</p>
+    <h2 id="before">Before you upgrade</h2>
+    <p>Read the release entry on the <a href="/changelog/">changelog</a>. Breaking changes are listed per release, with the rollback. If a release says "none", upgrading is boring, and boring is the point.</p>
+    <h2 id="rollback">Rollback</h2>
+    <p>Check out the previous tag and re-run the installer. Your config and downloaded models are untouched, so the rollback is as fast as the upgrade.</p>''')),
+"/docs/memory/": dict(en=dict(
+  title="Memory and the knowledge base",
+  desc="How OdooClaw remembers: a per-workspace memory layer and a knowledge base you can feed with your own documents.",
+  h1="Memory", lead="Two layers, both on your disk, both inspectable. Nothing hidden.",
+  main='''
+    <h2 id="layers">The two layers</h2>
+    <p><b>Conversation memory</b> keeps the thread of a chat so follow-up questions work. <b>The knowledge base</b> holds documents you add deliberately (procedures, price lists, policies) and retrieves from them when a turn needs them.</p>
+    <h2 id="where">Where it lives</h2>
+    <p>In the gateway workspace, on your server, as plain files and an index you can rebuild. Delete the directory and the memory is gone. There is no cloud side.</p>
+    <h2 id="scope">Scope</h2>
+    <p>Memory is per workspace and per database. A conversation in one database does not leak into another's answers.</p>''')),
+"/docs/proactive/": dict(en=dict(
+  title="Proactive assistance, off by default",
+  desc="When OdooClaw opens a conversation on its own, what it needs to be allowed to, and why it fails closed.",
+  h1="Proactive assistance", lead="The assistant can speak first. It is off by default, and it fails closed.",
+  main='''
+    <h2 id="what">What it does</h2>
+    <p>When a screen has something worth saying (a record stuck for days, a form about to lose work), the assistant can open a private chat with one concrete next step.</p>
+    <h2 id="off">Off by default</h2>
+    <p>Nothing messages anyone until you turn it on in the configuration, per database. The first question every cautious admin asks is "will it spam my users", and the default answers it.</p>
+    <h2 id="closed">Fails closed</h2>
+    <p>A user the system cannot classify never receives a proactive message. Silence, not a leak. Proactive messages go to the person whose record it is, in a private chat, never to a channel.</p>''')),
+"/docs/voice/": dict(en=dict(
+  title="Voice notes in and out",
+  desc="Send a voice note to the OdooClaw bot and get an answer; ask for a spoken reply and it uploads audio to the chat.",
+  h1="Voice", lead="Two MCP servers, both local: one listens, one speaks.",
+  main='''
+    <h2 id="in">Voice in</h2>
+    <p>Send a voice note in Discuss and mention the bot. The <code>whisper-stt</code> server transcribes it locally and the turn continues as if you had typed it.</p>
+    <h2 id="out">Voice out</h2>
+    <p>Ask for a spoken answer and the <code>edge-tts</code> server renders the reply as audio and uploads it to the same chat.</p>
+    <h2 id="note">A note on the servers</h2>
+    <p>These are two of the six MCP servers enabled by default. If you do not use voice, they cost you nothing at rest.</p>''')),
+"/docs/browser-copilot/": dict(en=dict(
+  title="Browser copilot",
+  desc="The OdooClaw browser extension: pair it with your gateway and get the assistant beside the Odoo tab.",
+  h1="Browser copilot", lead="An optional browser extension that pairs with your gateway.",
+  main='''
+    <h2 id="what">What it is</h2>
+    <p>A small extension that shows the assistant beside your Odoo tab and sends it the page context you approve. The assistant still runs on your gateway with your model; the extension is a window, not a brain.</p>
+    <h2 id="pair">Pairing</h2>
+    <p>The extension pairs with the gateway URL the installer printed, with the same token the Odoo module uses. Unpairing is deleting the stored token.</p>
+    <h2 id="honest">Honest status</h2>
+    <p>The copilot is the youngest piece of the project. If you deploy it for a client, pin the extension version with the gateway version.</p>''')),
+"/docs/mcp/": dict(en=dict(
+  title="The odooclaw_mcp module: Odoo as an MCP endpoint",
+  desc="The Odoo module that exposes server actions as an MCP endpoint, and how it differs from the odooclaw-mcp package.",
+  h1="MCP inside Odoo", lead="Three things carry the name MCP. This page is about the third one.",
+  main='''
+    <table class="table">
+      <thead><tr><th>Name</th><th>What it is</th></tr></thead>
+      <tbody>
+        <tr><td>The gateway's MCP config</td><td>The six servers the gateway enables by default (<a href="/docs/architecture/">architecture</a>).</td></tr>
+        <tr><td><code>odooclaw-mcp</code></td><td>The PyPI package with the 134 Odoo tools, for any MCP client (<a href="/mcp/">the product page</a>).</td></tr>
+        <tr><td><code>odooclaw_mcp</code></td><td>This: an Odoo module that exposes Odoo server actions as an MCP endpoint.</td></tr>
+      </tbody>
+    </table>
+    <h2 id="use">When you want this one</h2>
+    <p>When an MCP client should talk to Odoo directly, without the gateway: the endpoint lives inside your Odoo, inherits its permissions, and exposes exactly the server actions you mark as exposed. Read-only actions are the default; anything that writes is opt-in per action.</p>
+    <h2 id="licence">Licence</h2>
+    <p>The module is LGPL-3. See the <a href="/licence/">licence page</a> for the full picture across components.</p>''')),
+"/docs/security/disclosure/": dict(en=dict(
+  title="Security disclosure",
+  desc="How to report a security issue in OdooClaw privately, and what to expect back.",
+  h1="Reporting a security issue", lead="Please do not open a public issue for a vulnerability.",
+  main='''
+    <h2 id="how">How to report</h2>
+    <p>Email <a href="mailto:hola@nicolasramos.es">hola@nicolasramos.es</a> with the word "security" in the subject. Include the version (the gateway prints it, the module manifest holds it) and what an attacker would need already in place to exploit it.</p>
+    <h2 id="expect">What to expect</h2>
+    <p>An acknowledgement within two working days, a fix or a written position as fast as the work allows, and your name in the release notes if you want it. Machine readable contact: <a href="/.well-known/security.txt">security.txt</a>.</p>
+    <h2 id="scope">In scope</h2>
+    <p>The gateway, the three Odoo modules, and the MCP servers shipped enabled by default. Third-party MCP servers you add yourself are theirs to answer for.</p>''')),
+}
+
+# ------------------------------------------------------------------- about etc
+ABOUT = dict(
+title="About OdooClaw and its maintainer",
+desc="Who builds OdooClaw, why a local assistant for Odoo exists, and how to reach the maintainer.",
+body=f'''
+<section class="section" style="padding-top:40px">
+  <div class="container container--narrow">
+    <h1>Who builds OdooClaw</h1>
+    <p class="lead" {S}>OdooClaw is maintained by <b>Nicolás Ramos</b>, an Odoo architect based in Tenerife, Canary Islands.</p>
+    <h2>Why it exists</h2>
+    <p>Plenty of teams cannot send their ERP to a cloud vendor: public sector, clinics, law firms, cooperatives, or simply people who like owning their systems. Odoo already has world-class permissions and record rules; the assistant was built to inherit them, not to route around them. The result is an assistant that runs on the hardware you already bought, answers as the person who asked, and publishes every line of itself.</p>
+    <h2>What the project is not</h2>
+    <p>It is not a company with a sales team. It is open source with a maintainer, a paid deployment service for people who want it installed properly, and a public record: every release, every issue, every number on this site comes from a measurement or a repository.</p>
+    <h2>Reach him</h2>
+    <ul>
+      <li>Email: <a href="mailto:hola@nicolasramos.es">hola@nicolasramos.es</a></li>
+      <li>Code: <a href="https://github.com/nicolasramos/odooclaw" data-outbound>GitHub</a></li>
+      <li>Models: <a href="https://huggingface.co/nicolasramos" data-outbound>Hugging Face</a></li>
+      <li>Work: <a href="/services/">deployments and support</a></li>
+    </ul>
+  </div>
+</section>''',
+)
+
+def support_body(en):
+    if en:
+      return f'''
+<section class="section" style="padding-top:40px">
+  <div class="container container--narrow">
+    <h1>Where to get help</h1>
+    <div class="cards" {S} style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      <div class="card"><div class="card__body">
+        <h3 class="card__title">Free: GitHub issues</h3>
+        <p>Bugs and feature requests live at <a href="https://github.com/nicolasramos/odooclaw/issues" data-outbound>nicolasramos/odooclaw</a>. One failing turn, one log excerpt, your Odoo version: an issue like that gets answered.</p>
+        <p class="small">Response is honest, not guaranteed: weekday rhythm, slower in August, faster when a client is paying for the same fix.</p>
+      </div></div>
+      <div class="card"><div class="card__body">
+        <h3 class="card__title">Free: docs</h3>
+        <p>The <a href="/docs/troubleshooting/">troubleshooting page</a> covers the four failures that account for most reports. If your case is not there, that is itself useful information for the issue you file.</p>
+      </div></div>
+      <div class="card"><div class="card__body">
+        <h3 class="card__title">Paid: deployment and support</h3>
+        <p><a href="/services/">We install it on your server</a>, connect your database, train your team, and one month of support comes with the handover.</p>
+      </div></div>
+    </div>
+    <h2 {S}>Security issues</h2>
+    <p>Never a public issue. Use the <a href="/docs/security/disclosure/">disclosure address</a>.</p>
+  </div>
+</section>'''
+    return f'''
+<section class="section" style="padding-top:40px">
+  <div class="container container--narrow">
+    <h1>Dónde pedir ayuda</h1>
+    <div class="cards" {S} style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))">
+      <div class="card"><div class="card__body">
+        <h3 class="card__title">Gratis: issues de GitHub</h3>
+        <p>Fallos y peticiones viven en <a href="https://github.com/nicolasramos/odooclaw/issues" data-outbound>nicolasramos/odooclaw</a>. Un turno que falla, un trozo de log y tu versión de Odoo: un issue así recibe respuesta.</p>
+        <p class="small">La respuesta es honesta, no garantizada: ritmo de laborable, más lento en agosto, más rápido cuando un cliente paga por la misma corrección.</p>
+      </div></div>
+      <div class="card"><div class="card__body">
+        <h3 class="card__title">Gratis: documentación</h3>
+        <p>La <a href="/es/docs/troubleshooting/">página de problemas</a> cubre los cuatro fallos que explican la mayoría de los avisos. Si tu caso no está, eso ya es información útil para el issue que abras.</p>
+      </div></div>
+      <div class="card"><div class="card__body">
+        <h3 class="card__title">De pago: implantación y soporte</h3>
+        <p><a href="/es/services/">Lo instalamos en tu servidor</a>, conectamos tu base de datos, formamos a tu equipo y un mes de soporte va con la entrega.</p>
+      </div></div>
+    </div>
+    <h2 {S}>Fallos de seguridad</h2>
+    <p>Nunca en un issue público. Usa la dirección de <a href="/docs/security/disclosure/">divulgación</a>.</p>
+  </div>
+</section>'''
+
+SUPPORT = {
+ "en": dict(title="OdooClaw support and issue reporting",
+            desc="Where to get free help, how to report a bug that can be fixed, and what a paid engagement includes.",
+            body=support_body(True)),
+ "es": dict(title="Soporte de OdooClaw",
+            desc="Dónde obtener ayuda gratuita, cómo reportar un fallo y qué incluye un servicio de pago.",
+            body=support_body(False)),
+}
+
+# --------------------------------------------------------------------- legal
+def legal_body(en, which):
+    if which == "privacy":
+        h1, lead = ("Privacy policy", "Short, because there is little to say.") if en else ("Política de privacidad", "Corta, porque hay poco que contar.")
+        main = ('''
+    <h2>What the site does with data</h2>
+    <ul>
+      <li>The site is static files. It sets no first-party cookies and runs no third-party analytics.</li>
+      <li>The enquiry form on the services page sends what you type to the maintainer by email, and nowhere else. Until the form endpoint is live, it opens your own email client with the text prefilled.</li>
+      <li>The release-notes subscription stores the email you type for the purpose of sending release notes, and nothing else. One email per release.</li>
+      <li>Server logs (IP, user agent, path) exist at the hosting provider's default retention and are not used for profiling.</li>
+    </ul>
+    <h2>The software</h2>
+    <p>OdooClaw itself sends nothing anywhere when you run a local model. If you point it at a cloud model provider, your prompts go to that provider under their terms. See the <a href="/docs/security/">security page</a>.</p>
+    <h2>Who to write to</h2>
+    <p><a href="mailto:hola@nicolasramos.es">hola@nicolasramos.es</a>, and ask for deletion if we ever hold something of yours.</p>'''
+        if en else '''
+    <h2>Qué hace el sitio con los datos</h2>
+    <ul>
+      <li>El sitio son ficheros estáticos. No pone cookies propias ni usa analítica de terceros.</li>
+      <li>El formulario de la página de servicios manda lo que escribes al mantenedor por correo, y a ningún otro sitio. Mientras el endpoint del formulario no esté activo, abre tu propio cliente de correo con el texto rellenado.</li>
+      <li>La suscripción a novedades guarda el correo que escribes solo para mandar novedades. Un correo por versión.</li>
+      <li>Los registros del servidor (IP, user agent, ruta) existen con la retención por defecto del hosting y no se usan para perfiles.</li>
+    </ul>
+    <h2>El software</h2>
+    <p>OdooClaw en sí no manda nada a ningún sitio si usas un modelo local. Si apuntas a un proveedor de nube, tus mensajes van a ese proveedor con sus condiciones. Mira la <a href="/es/docs/security/">página de seguridad</a>.</p>
+    <h2>A quién escribir</h2>
+    <p><a href="mailto:hola@nicolasramos.es">hola@nicolasramos.es</a>, y pide el borrado si alguna vez guardamos algo tuyo.</p>''')
+    else:
+        h1, lead = ("Terms of use", "Plain terms, because the software is free.") if en else ("Términos de uso", "Términos simples, porque el software es libre.")
+        main = ('''
+    <h2>The software</h2>
+    <p>OdooClaw is open source under the licences listed on the <a href="/licence/">licence page</a>: MIT for the runtime and the MCP server package, AGPL-3 and LGPL-3 for the Odoo modules. Those licences, not this page, govern the software.</p>
+    <h2>This site</h2>
+    <p>Provided as is, with no warranty. The numbers published here are measurements with a method and a date; hardware varies. Nothing on this site is legal or accounting advice.</p>
+    <h2>The name</h2>
+    <p>Odoo is a trademark of Odoo S.A. This project is independent and not endorsed by or affiliated with Odoo S.A.</p>'''
+        if en else '''
+    <h2>El software</h2>
+    <p>OdooClaw es código abierto con las licencias de la <a href="/licence/">página de licencias</a>: MIT para el entorno y el paquete del servidor MCP, AGPL-3 y LGPL-3 para los módulos de Odoo. Esas licencias, no esta página, son las que mandan sobre el software.</p>
+    <h2>Este sitio</h2>
+    <p>Se ofrece tal cual, sin garantía. Los números publicados aquí son medidas con método y fecha; el hardware varía. Nada de este sitio es asesoría legal ni contable.</p>
+    <h2>El nombre</h2>
+    <p>Odoo es una marca de Odoo S.A. Este proyecto es independiente y no está avalado ni afiliado a Odoo S.A.</p>''')
+    return f'''
+<section class="section" style="padding-top:40px">
+  <div class="container container--narrow">
+    <h1>{h1}</h1>
+    <p class="lead" {S}>{lead}</p>
+    {main}
+  </div>
+</section>'''
+
+LEGAL = {
+ "/privacy/": dict(en=dict(title="Privacy policy", desc="What data odooclaw.dev handles, what the enquiry form does, and why there is no third-party analytics.", body=legal_body(True,"privacy"))),
+ "/es/privacy/": dict(es=dict(title="Política de privacidad", desc="Qué datos trata odooclaw.dev, qué ocurre con el formulario de contacto y por qué el sitio no usa analítica de terceros.", body=legal_body(False,"privacy"))),
+ "/terms/": dict(en=dict(title="Terms of use", desc="Terms of use for the odooclaw.dev site and the OdooClaw software, published as open source.", body=legal_body(True,"terms"))),
+ "/es/terms/": dict(es=dict(title="Términos de uso", desc="Condiciones de uso del sitio odooclaw.dev y del software OdooClaw, publicado como código abierto.", body=legal_body(False,"terms"))),
+}
+
+LICENCE = dict(
+title="Licence",
+desc="OdooClaw is open source in five pieces with three licences: MIT runtime and MCP server, AGPL-3 and LGPL-3 Odoo modules.",
+body=f'''
+<section class="section" style="padding-top:40px">
+  <div class="container container--narrow">
+    <h1>Licence</h1>
+    <p class="lead" {S}>OdooClaw is open source in five pieces, and they do not all carry the same licence. This page ends the argument.</p>
+    <table class="table" {S}>
+      <thead><tr><th>Component</th><th>Licence</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>OdooClaw runtime (gateway)</td><td><b>MIT</b></td><td><a href="https://github.com/nicolasramos/odooclaw" data-outbound>nicolasramos/odooclaw</a></td></tr>
+        <tr><td>odooclaw-mcp (MCP server package)</td><td><b>MIT</b></td><td><a href="https://github.com/nicolasramos/odooclaw-mcp" data-outbound>nicolasramos/odooclaw-mcp</a></td></tr>
+        <tr><td>mail_bot_odooclaw (Discuss integration)</td><td><b>AGPL-3</b></td><td>odoo-addons, branch per version</td></tr>
+        <tr><td>account_dynamic_rules</td><td><b>AGPL-3</b></td><td>odoo-addons</td></tr>
+        <tr><td>odooclaw_mcp (MCP endpoint inside Odoo)</td><td><b>LGPL-3</b></td><td>odoo-addons</td></tr>
+      </tbody>
+    </table>
+    <h2 {S}>What AGPL-3 means in practice</h2>
+    <p>You can install and use the modules freely, including for a client. If you modify a module and offer it to others as a service over a network, you must publish your modified source. If you only run it inside your own company, nothing changes for you.</p>
+    <h2>The models</h2>
+    <p>The model weights are published on Hugging Face. Check each model card for its own terms before commercial use.</p>
+  </div>
+</section>''',
+)
+
+NOTFOUND = {
+ "en": dict(title="Page not found", desc="The page you asked for does not exist on odooclaw.dev.", noindex=True,
+            body=f'''
+<section class="section" style="padding-top:64px">
+  <div class="container container--narrow">
+    <h1>That page does not exist</h1>
+    <p class="lead" {S}>The link may be old, or the page may have moved.</p>
+    <div id="docs-search" data-locale="en" data-index="[]" {S}>
+      <label class="small" for="nf-q">Search the docs</label>
+      <input class="input" id="nf-q" type="search" placeholder="install, ocr, security…" autocomplete="off">
+      <div data-search-results hidden style="border:1px solid var(--ink-200);border-radius:var(--r-md);margin-top:var(--s-2);background:var(--paper)"></div>
+    </div>
+    <p {S}><a class="btn btn--primary" href="/">Go to the home page</a> <a class="btn btn--ghost" href="/docs/install/" style="margin-left:var(--s-3)">Install OdooClaw</a></p>
+  </div>
+</section>'''),
+ "es": dict(title="Página no encontrada", desc="La página que pediste no existe en odooclaw.dev.", noindex=True,
+            body=f'''
+<section class="section" style="padding-top:64px">
+  <div class="container container--narrow">
+    <h1>Esa página no existe</h1>
+    <p class="lead" {S}>Puede que el enlace sea antiguo o que la página se haya movido.</p>
+    <div id="docs-search" data-locale="es" data-index="[]" {S}>
+      <label class="small" for="nf-q">Buscar en la documentación</label>
+      <input class="input" id="nf-q" type="search" placeholder="instalar, ocr, seguridad…" autocomplete="off">
+      <div data-search-results hidden style="border:1px solid var(--ink-200);border-radius:var(--r-md);margin-top:var(--s-2);background:var(--paper)"></div>
+    </div>
+    <p {S}><a class="btn btn--primary" href="/es/">Ir a la página principal</a> <a class="btn btn--ghost" href="/es/docs/install/" style="margin-left:var(--s-3)">Instalar OdooClaw</a></p>
+  </div>
+</section>'''),
+}
+
+# --------------------------------------------------------------- tier-1 pages
+LADDER = [("VPS, 1 vCPU", 20), ("Intel N100", 72), ("Mac Mini M1", 146), ("Strix Halo", 221), ("RTX 5070 Ti", 620), ("M1 Ultra 64 GB", 643)]
+
+LADDER_ROWS = "".join(
+    '      <div class="ladder__row"><span class="ladder__label">%s</span><div class="ladder__track"><div class="ladder__bar" style="width:%d%%"></div></div><span class="ladder__value num">%d</span></div>\n' % (n, round(v / 643 * 100), v)
+    for n, v in LADDER)
+
+BENCH = dict(
+title="OdooClaw benchmark results by hardware",
+desc="Tokens per second on a 1 vCPU VPS, N100, Mac Mini M1, Strix Halo, RTX 5070 Ti and M1 Ultra, with method and date.",
+body=f'''
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Home</a> <span>/</span> Benchmarks</p>
+    <h1 style="margin-top:var(--s-4)">Benchmarks</h1>
+    <p class="lead" {S}>The same model, OdooClaw Light 1.2B, measured on real hardware. Method: sustained generation on a chat prompt, tokens per second at steady state, measured November 2026.</p>
+    <div class="ladder" {S}>
+{LADDER_ROWS}    </div>
+    <p class="small" {S}>Tokens per second, higher is better. What the number means for you: at 20 tok/s a typical answer appears in a few seconds on a 1 vCPU VPS; at 72 tok/s an N100 feels instant for chat.</p>
+    <h2 {S}>Also measured</h2>
+    <ul>
+      <li><b>Speculative decoding:</b> +49% tokens per second on Linux.</li>
+      <li><b>Model footprint:</b> under 1 GB, which is why a VPS is enough.</li>
+      <li><b>Light 1.2B quality:</b> 95% accuracy on real conversations, 600/600 record creations with full schemas.</li>
+      <li><b>Vision quality:</b> 794/800 fields correct on the invoice benchmark.</li>
+    </ul>
+    <div class="callout callout--neutral" {S}><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4M8 5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div>Throughput is not accuracy. These numbers say how fast answers arrive on each machine; the quality numbers above say what the model gets right. Both are ours, both have a method, neither is a lab record.</div></div>
+    <p {S}><a class="link-arrow" href="/models/">The models behind the numbers</a></p>
+  </div>
+</section>''',
+)
+
+MODELS = dict(
+title="OdooClaw Light and Vision models",
+desc="Two small models trained on Odoo business conversations, in GGUF and MLX, free on Hugging Face.",
+body=f'''
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Home</a> <span>/</span> Models</p>
+    <h1 style="margin-top:var(--s-4)">Our models, or yours</h1>
+    <p class="lead" {S}>Two small models trained on Odoo business conversations, plus the door open to any model you already run.</p>
+    <div class="cards" {S} style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+      <div class="model-card">
+        <div class="model-card__head"><h3 class="model-card__name">OdooClaw Light 1.2B</h3><span class="model-card__tag">chat + tools</span></div>
+        <p class="small">Fine tuned on {{training_examples}} real business examples. 95% accuracy on real conversations, 600/600 record creations with full schemas. GGUF and MLX.</p>
+        <div class="model-card__stats">
+          <div class="model-card__stat"><b class="num">95%</b><span>real conversations</span></div>
+          <div class="model-card__stat"><b class="num">600/600</b><span>record creations</span></div>
+        </div>
+      </div>
+      <div class="model-card">
+        <div class="model-card__head"><h3 class="model-card__name">OdooClaw Vision</h3><span class="model-card__tag">documents</span></div>
+        <p class="small">Invoice and document extraction straight from the PDF: 794/800 fields correct in the benchmark. Reads the text layer first, vision only when there is none.</p>
+        <div class="model-card__stats">
+          <div class="model-card__stat"><b class="num">794/800</b><span>fields correct</span></div>
+          <div class="model-card__stat"><b class="num">15/31</b><span>real invoices end to end</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="small" {S}>Trained on {{training_examples}} business conversations. Results measured on our benchmark, method on the <a href="/benchmarks/">benchmarks page</a>. Check each model card on Hugging Face for its own terms before commercial use.</p>
+    <h2 {S}>Bring your own model</h2>
+    <p>The gateway speaks the OpenAI-compatible API, so any model server you already run works: llama.cpp, vLLM, Ollama, oMLX, or a cloud endpoint if you choose one. Keep the Vision endpoint for document work or turn document reading off.</p>
+    <p {S}><a class="btn btn--primary" href="https://huggingface.co/nicolasramos" data-outbound>Browse the models on Hugging Face</a></p>
+  </div>
+</section>''',
+)
+
+COMPARE = dict(
+title="Local vs cloud AI for Odoo: an honest comparison",
+desc="Where your data lives, who the assistant acts as, what it can write and what happens offline, compared by category.",
+body=f'''
+<section class="section" style="padding-top:40px">
+  <div class="container">
+    <p class="breadcrumb"><a href="/">Home</a> <span>/</span> Compare</p>
+    <h1 style="margin-top:var(--s-4)">Local assistant or cloud AI for Odoo</h1>
+    <p class="lead" {S}>Compared by category, not by brand. No vendor claims about anyone else's product, only the structural differences.</p>
+    <table class="table" {S}>
+      <thead><tr><th></th><th>Cloud AI assistant</th><th>Generic chatbot on Odoo</th><th>OdooClaw</th></tr></thead>
+      <tbody>
+        <tr><td><b>Where data lives</b></td><td>Prompts leave your server, under the vendor's terms</td><td>Depends on the integration</td><td>On your server, with a local model</td></tr>
+        <tr><td><b>Who it acts as</b></td><td>Usually a service account</td><td>Often a superuser</td><td>The asking user, with their record rules</td></tr>
+        <tr><td><b>What it can write</b></td><td>Whatever the connector allows</td><td>Whatever the code allows</td><td>What the user can, gated by ToolGuard</td></tr>
+        <tr><td><b>Monthly cost</b></td><td>Per-seat or per-token subscription</td><td>License plus hosting</td><td>The server you already run</td></tr>
+        <tr><td><b>Offline</b></td><td>Down</td><td>Depends</td><td>Keeps working</td></tr>
+        <tr><td><b>Who can audit it</b></td><td>The vendor</td><td>The vendor</td><td>You, it is on your disk</td></tr>
+      </tbody>
+    </table>
+    <h2 {S}>When cloud is the right choice</h2>
+    <p>Honestly: if you have no server and nobody to run one, a cloud assistant is the pragmatic answer, and a managed Odoo with its native AI features may be exactly right for you. OdooClaw is for teams who already own the hardware, or whose data cannot leave.</p>
+    <h2 {S}>When generic chatbots fall short</h2>
+    <p>A chatbot wired to Odoo as a superuser is a demo until someone audits what it can touch. If it cannot answer "who is this acting as", it is not ready for an accountant.</p>
+    <p {S}><a class="btn btn--primary" href="/docs/install/">Install OdooClaw</a> <a class="btn btn--ghost" href="/docs/security/">Read the security model</a></p>
+  </div>
+</section>''',
+)
+
+CONTRIB = dict(
+title="Contributing to OdooClaw",
+desc="How to contribute: issues, branches per Odoo version, and the pull request flow across the runtime and the modules.",
+body=f'''
+<section class="section" style="padding-top:40px">
+  <div class="container container--narrow">
+    <h1>Contributing</h1>
+    <p class="lead" {S}>Small and boring, on purpose.</p>
+    <ul>
+      <li><b>Issues</b> at <a href="https://github.com/nicolasramos/odooclaw/issues" data-outbound>nicolasramos/odooclaw</a>: one failing turn, one log excerpt, your Odoo version.</li>
+      <li><b>The runtime</b> is one repository, one main branch. <a href="https://github.com/nicolasramos/odooclaw/blob/main/CONTRIBUTING.md" data-outbound>CONTRIBUTING.md</a> holds the details.</li>
+      <li><b>The Odoo modules</b> keep one branch per Odoo version (16.0, 17.0, 18.0). Fix forward on the newest branch that applies.</li>
+      <li><b>The MCP tools</b> live in <a href="https://github.com/nicolasramos/odooclaw-mcp" data-outbound>odooclaw-mcp</a>. New tools ship with their schema and a test.</li>
+    </ul>
+    <p {S}>See the <a href="/roadmap/">roadmap</a> for what is already in motion.</p>
+  </div>
+</section>''',
+)
+
+ROADMAP = dict(
+title="OdooClaw roadmap",
+desc="What is next for OdooClaw, stated honestly: current work, next candidates, and what is deliberately not planned.",
+body=f'''
+<section class="section" style="padding-top:40px">
+  <div class="container container--narrow">
+    <h1>Roadmap</h1>
+    <p class="lead" {S}>Stated honestly: what is in motion, what is next, and what is not planned.</p>
+    <h2>In motion</h2>
+    <ul>
+      <li>Widening the invoice benchmark beyond the current 31 real invoices, and publishing the failures as well as the passes.</li>
+      <li>Odoo 19 module work: the branch exists, and no support is claimed until a release says so.</li>
+      <li>Tool catalogue descriptions: the registry ships names today, descriptions are being written per domain.</li>
+    </ul>
+    <h2>Next candidates</h2>
+    <ul>
+      <li>Report generation turns (the reads landed in v1.2.2; the writing side is open).</li>
+      <li>Multi-agent setups beyond the single assistant.</li>
+    </ul>
+    <h2>Not planned</h2>
+    <ul>
+      <li>A hosted cloud version. The point is your hardware.</li>
+      <li>Per-seat licensing. The runtime stays MIT.</li>
+    </ul>
+    <p {S}>Priorities move with client work; the <a href="https://github.com/nicolasramos/odooclaw/issues" data-outbound>issue tracker</a> is the live truth.</p>
+  </div>
+</section>''',
+)

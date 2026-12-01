@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Changelog | OdooClaw</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+.log { margin-top: var(--s-10); border-top: 1px solid var(--border); max-width: 900px; }
+.entry { display: grid; grid-template-columns: 150px minmax(0,1fr); gap: var(--s-6); padding: var(--s-8) 0; border-bottom: 1px solid var(--border); }
+@media (max-width: 720px) { .entry { grid-template-columns: 1fr; gap: var(--s-3); } }
+.entry__ver { font-family: var(--font-mono); font-size: 14px; color: var(--ink-950); font-weight: 500; }
+.entry__date { font-family: var(--font-mono); font-size: 11px; color: var(--ink-500); margin-top: 4px; }
+.entry h2 { font-size: 1.25rem; margin-bottom: var(--s-3); }
+.entry ul { margin-top: var(--s-4); padding-left: var(--s-5); display: grid; gap: 6px; font-size: var(--text-small); color: var(--ink-600); }
+.entry ul li::marker { color: var(--violet-400); }
+.entry__links { display: flex; gap: var(--s-4); margin-top: var(--s-4); flex-wrap: wrap; }
+.entry--compact { padding: var(--s-5) 0; align-items: center; }
+.entry__row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4) var(--s-6); }
+@media (min-width: 721px) { .entry__row { justify-content: space-between; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container container--wide site-header__inner">
+    <a class="brand" href="home.html">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6.4 27.6C8.4 18 13.4 10 24.6 5.4" stroke="#6D1A80" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M8 28.4C9.8 20 14.6 13.6 27 10" stroke="#9622AA" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M9.8 29C11 22.6 16.2 17.6 27.6 15.2" stroke="#B44FD0" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <circle cx="6.6" cy="27.2" r="2.3" fill="#3B0A45"/>
+      </svg>
+      <span class="brand__name">Odoo<em>Claw</em></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="#">Product <svg class="nav__caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+      <a class="nav__link" href="docs-hub.html">Docs</a>
+      <a class="nav__link" href="changelog.html" aria-current="page">Changelog</a>
+      <a class="nav__link" href="services.html">Services</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <span aria-current="true">EN</span><a href="home-es.html" hreflang="es">ES</a>
+      </div>
+      <a class="github-link" href="#">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>Star</span><span class="github-link__count num">74</span>
+      </a>
+      <a class="btn btn--primary btn--sm header-cta" href="#">Install OdooClaw</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Releases</p>
+    <h1 style="margin-top:16px">Changelog</h1>
+    <p class="lead" style="margin-top:var(--s-5)">Every release, generated from the git tags at build time. If the build cannot read the tags, it fails instead of publishing a stale page.</p>
+    <p style="margin-top:var(--s-5)"><a class="link-arrow" href="#">RSS feed <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+
+    <div class="log">
+      <article class="entry">
+        <div>
+          <div class="entry__ver">v1.2.2</div>
+          <div class="entry__date">30 Nov 2026</div>
+          <div style="margin-top:12px"><span class="badge badge--pass"><span class="badge__dot"></span>Latest</span></div>
+        </div>
+        <div>
+          <h2>Reports, automations, ACL and imports</h2>
+          <p class="small" style="max-width:62ch">The release that made the tool set usable for month end: report reads, scheduled automations, finer access control and a bulk import path that reports per row.</p>
+          <ul>
+            <li>Report and pivot reads, so questions about aging and tax summaries stop needing SQL.</li>
+            <li>Automation rules that can call the assistant with a schedule.</li>
+            <li>ACL changes on the MCP endpoint and the reply routing.</li>
+            <li>Bulk imports with per row results instead of one failure for the batch.</li>
+          </ul>
+          <div class="entry__links">
+            <a class="link-arrow" href="#">Full release page <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="link-arrow" href="#">Release on GitHub <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <a class="link-arrow" href="#">Upgrade guide <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry entry--compact">
+        <div><div class="entry__ver">v1.2.1</div><div class="entry__date">30 Nov 2026</div></div>
+        <div class="entry__row"><a class="link-arrow" href="#">Release notes on GitHub <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </article>
+      <article class="entry entry--compact">
+        <div><div class="entry__ver">v1.2.0</div><div class="entry__date">2026</div></div>
+        <div class="entry__row"><a class="link-arrow" href="#">Release notes on GitHub <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </article>
+      <article class="entry entry--compact">
+        <div><div class="entry__ver">v1.1.0</div><div class="entry__date">Sept 2026</div></div>
+        <div class="entry__row"><span class="small" style="margin:0">Trains its own models, the release the old site still advertised.</span><a class="link-arrow" href="#">Release notes on GitHub <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer on-dark">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="home.html">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6.4 27.6C8.4 18 13.4 10 24.6 5.4" stroke="#B44FD0" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <path d="M8 28.4C9.8 20 14.6 13.6 27 10" stroke="#D08CE4" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M9.8 29C11 22.6 16.2 17.6 27.6 15.2" stroke="#E9C7F2" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            <circle cx="6.6" cy="27.2" r="2.3" fill="#B44FD0"/>
+          </svg>
+          <span class="brand__name">Odoo<em style="color:var(--violet-400)">Claw</em></span>
+        </a>
+        <p>An open source AI assistant for Odoo that runs on your own hardware. MIT runtime, self hosted, no subscriptions.</p>
+      </div>
+      <div class="footer__col"><h4>Product</h4><ul>
+        <li><a href="home.html">Overview</a></li><li><a href="#">Security</a></li><li><a href="#">Benchmarks</a></li>
+        <li><a href="#">Compare</a></li><li><a href="mcp.html">MCP server</a></li><li><a href="#">Models</a></li></ul></div>
+      <div class="footer__col"><h4>Documentation</h4><ul>
+        <li><a href="docs-install.html">Install</a></li><li><a href="#">Quickstart</a></li><li><a href="#">Architecture</a></li>
+        <li><a href="#">Configuration</a></li><li><a href="#">Tool catalogue</a></li><li><a href="#">Troubleshooting</a></li></ul></div>
+      <div class="footer__col"><h4>Project</h4><ul>
+        <li><a href="#">GitHub</a></li><li><a href="changelog.html">Releases</a></li><li><a href="#">Hugging Face</a></li>
+        <li><a href="#">Licence</a></li><li><a href="#">Contributing</a></li><li><a href="#">Roadmap</a></li></ul></div>
+      <div class="footer__col"><h4>Company</h4><ul>
+        <li><a href="#">About</a></li><li><a href="services.html">Services</a></li><li><a href="#">Support</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="footer__legal">
+      <span>© 2026 Nicolás Ramos</span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Licence</a>
+      <a href="#">Security disclosure</a><span class="spacer"></span>
+      <div class="lang-switch" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="home-es.html" hreflang="es">ES</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
