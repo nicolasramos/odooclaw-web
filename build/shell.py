@@ -51,7 +51,7 @@ def head(page, data):
     locale = page.get("locale", "en")
     url = BASE + path
     title = _inject(page["title"], d)
-    desc = _inject(page.get("description", ""), d)
+    desc = _inject(page.get("desc", ""), d)
     og = page.get("og", "/assets/img/og-home.png")
     og_url = BASE + og if og.startswith("/") else og
 
@@ -68,7 +68,7 @@ def head(page, data):
     schema = page.get("schema")
     schema_tag = f'    <script type="application/ld+json">{schema}</script>\n' if schema else ""
 
-    preload = '    <link rel="preload" href="/assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>\n'
+    preload = '    <link rel="preload" href="/assets/fonts/inter-tight-400700.woff2" as="font" type="font/woff2" crossorigin>\n'
 
     return f'''<!DOCTYPE html>
 <html lang="{locale}">
@@ -142,7 +142,7 @@ def header(data, locale, active):
         <svg class="nav__caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       </a>
       <a{cls("docs")} href="{docs}">Docs</a>
-      <a{cls("changelog")} href="{changelog}">{"Novedades" if locale == "es" else "Changelog"}</a>
+      <a{cls("changelog")} href="{changelog}">{"Novedades (EN)" if locale == "es" else "Changelog"}</a>
       <a{cls("services")} href="{services}">{"Servicios" if locale == "es" else "Services"}</a>
     </nav>
 
@@ -181,7 +181,7 @@ def header(data, locale, active):
       </button>
     </div>
     <a class="mobile-menu__link" href="{docs}">Docs</a>
-    <a class="mobile-menu__link" href="{changelog}">{"Novedades" if locale == "es" else "Changelog"}</a>
+    <a class="mobile-menu__link" href="{changelog}">{"Novedades (EN)" if locale == "es" else "Changelog"}</a>
     <a class="mobile-menu__link" href="{services}">{"Servicios" if locale == "es" else "Services"}</a>
     <p class="mobile-menu__group">{"Producto" if locale == "es" else "Product"}</p>
 {chr(10).join(f'    <a class="mobile-menu__link mobile-menu__link--sub" href="{href}">{label}</a>' for label, href, _ in PRODUCT_ITEMS)}
@@ -202,8 +202,8 @@ def footer(data, locale):
     other = "/es/" if locale == "en" else "/"
     other_lang = "es" if locale == "en" else "en"
 
-    col_product = """<div class="footer__col">
-        <h4>Product</h4>
+    col_product = f"""<div class="footer__col">
+        <h2>Product</h2>
         <ul>
           <li><a href="{home}#capabilities">Overview</a></li>
           <li><a href="{docs}security/">Security</a></li>
@@ -214,18 +214,18 @@ def footer(data, locale):
         </ul>
       </div>"""
     col_docs = f"""<div class="footer__col">
-        <h4>{"Documentación" if locale == "es" else "Documentation"}</h4>
+        <h2>{"Documentación" if locale == "es" else "Documentation"}</h2>
         <ul>
           <li><a href="{docs}install/">{"Instalación" if locale == "es" else "Install"}</a></li>
           <li><a href="{docs}quickstart/">{"Primeros pasos" if locale == "es" else "Quickstart"}</a></li>
           <li><a href="{docs}architecture/">{"Arquitectura" if locale == "es" else "Architecture"}</a></li>
-          <li><a href="{docs}configuration/">Configuration</a></li>
-          <li><a href="{docs}tools/">{"Catálogo de herramientas" if locale == "es" else "Tool catalogue"}</a></li>
+          <li><a href="/docs/configuration/">Configuration</a></li>
+          <li><a href="/docs/tools/">{"Catálogo de herramientas" if locale == "es" else "Tool catalogue"}</a></li>
           <li><a href="{docs}troubleshooting/">{"Solución de problemas" if locale == "es" else "Troubleshooting"}</a></li>
         </ul>
       </div>"""
     col_project = f"""<div class="footer__col">
-        <h4>{"Proyecto" if locale == "es" else "Project"}</h4>
+        <h2>{"Proyecto" if locale == "es" else "Project"}</h2>
         <ul>
           <li><a href="{_t(d, "github_repo")}" rel="noopener">GitHub</a></li>
           <li><a href="{_t(d, "github_repo")}/releases" rel="noopener">{"Versiones" if locale == "es" else "Releases"}</a></li>
@@ -236,7 +236,7 @@ def footer(data, locale):
         </ul>
       </div>"""
     col_company = f"""<div class="footer__col">
-        <h4>{"Empresa" if locale == "es" else "Company"}</h4>
+        <h2>{"Empresa" if locale == "es" else "Company"}</h2>
         <ul>
           <li><a href="/about/">About</a></li>
           <li><a href="{services}">{"Servicios" if locale == "es" else "Services"}</a></li>
@@ -299,6 +299,8 @@ def render(page, data, body, page_css=""):
     locale = page.get("locale", "en")
     css = f'<style>\n{page_css}\n</style>\n' if page_css else ""
     body = _inject(body, d)
+    if "<main" not in body:
+        body = f'<main id="main">\n{body}\n</main>'
     extra_head = ""
     if css:
         extra_head = css

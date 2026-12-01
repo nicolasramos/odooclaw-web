@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Docs hub | OdooClaw</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+.hero-lite { padding-block: var(--s-10) var(--s-8); border-bottom: 1px solid var(--border-subtle); background: var(--bg); }
+.hero-lite h1 { margin-bottom: var(--s-4); }
+.task-cards { display: grid; gap: var(--s-4); margin-top: var(--s-8); }
+@media (min-width: 760px) { .task-cards { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+.task-card { display: block; padding: var(--s-5); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--white); text-decoration: none; transition: border-color var(--dur-2), box-shadow var(--dur-3), transform var(--dur-3); }
+.task-card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-sm); transform: translateY(-2px); }
+.task-card__label { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); min-height: 2.7em; line-height: 1.35; }
+.task-card h3 { margin-top: var(--s-3); font-size: 1.0625rem; color: var(--ink-950); }
+.task-card p { margin-top: var(--s-2); font-size: var(--text-small); color: var(--ink-500); }
+.task-card__links { margin-top: var(--s-4); display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.task-card__links span { font-family: var(--font-mono); font-size: 11px; color: var(--ink-600); border: 1px solid var(--border); border-radius: var(--r-pill); padding: 3px 9px; }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: var(--s-6); border-top: 1px solid var(--border); }
+@media (min-width: 760px) { .facts { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+.fact { padding: var(--s-4) var(--s-4) var(--s-4) 0; border-bottom: 1px solid var(--border-subtle); }
+.fact b { display: block; font-family: var(--font-mono); font-size: 13px; color: var(--ink-950); font-weight: 500; }
+.fact span { display: block; margin-top: 3px; font-size: 11.5px; color: var(--ink-500); }
+.pop { list-style: none; margin-top: var(--s-5); border-top: 1px solid var(--border); }
+.pop li { border-bottom: 1px solid var(--border-subtle); }
+.pop a { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-4) 0; text-decoration: none; color: var(--ink-950); font-size: var(--text-small); font-weight: var(--weight-medium); }
+.pop a svg { width: 13px; height: 13px; color: var(--ink-400); margin-left: auto; }
+.pop a:hover svg { color: var(--accent); }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container container--wide site-header__inner">
+    <a class="brand" href="home.html">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6.4 27.6C8.4 18 13.4 10 24.6 5.4" stroke="#6D1A80" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M8 28.4C9.8 20 14.6 13.6 27 10" stroke="#9622AA" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M9.8 29C11 22.6 16.2 17.6 27.6 15.2" stroke="#B44FD0" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <circle cx="6.6" cy="27.2" r="2.3" fill="#3B0A45"/>
+      </svg>
+      <span class="brand__name">Odoo<em>Claw</em></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="#">Product <svg class="nav__caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+      <a class="nav__link" href="docs-hub.html" aria-current="page">Docs</a>
+      <a class="nav__link" href="changelog.html">Changelog</a>
+      <a class="nav__link" href="services.html">Services</a>
+    </nav>
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <span aria-current="true">EN</span><a href="home-es.html" hreflang="es">ES</a>
+      </div>
+      <a class="github-link" href="#">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>Star</span><span class="github-link__count num">74</span>
+      </a>
+      <a class="btn btn--primary btn--sm header-cta" href="#">Install OdooClaw</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero-lite">
+  <div class="container">
+    <p class="breadcrumb">Docs</p>
+    <h1>OdooClaw documentation</h1>
+    <p class="lead">Install, configure and operate the assistant on Odoo 16, 17 or 18. Written for the person who has to run it on Monday.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="doc-shell">
+    
+<aside class="doc-side" aria-label="Documentation">
+  <div class="doc-side__group">
+    <div class="doc-side__label">Get started</div>
+    <ul>
+      <li><a href="docs-install.html" >Install</a></li>
+      <li><a href="#">Quickstart</a></li>
+      <li><a href="#">Upgrade</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
+    <div class="doc-side__label">Concepts</div>
+    <ul>
+      <li><a href="#">Architecture</a></li>
+      <li><a href="#">Security</a></li>
+      <li><a href="#">Memory</a></li>
+      <li><a href="#">Proactive assistance</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
+    <div class="doc-side__label">Tools</div>
+    <ul>
+      <li><a href="#">Tool catalogue</a></li>
+      <li><a href="#">Accounting</a></li>
+      <li><a href="#">Inventory</a></li>
+      <li><a href="#">Workforce</a></li>
+      <li><a href="#">Views and reports</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
+    <div class="doc-side__label">Documents</div>
+    <ul>
+      <li><a href="#">Invoice OCR</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
+    <div class="doc-side__label">Integrations</div>
+    <ul>
+      <li><a href="#">MCP server</a></li>
+      <li><a href="#">Voice</a></li>
+      <li><a href="#">Browser copilot</a></li>
+      <li><a href="#">Multi agent</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
+    <div class="doc-side__label">Help</div>
+    <ul>
+      <li><a href="#">Troubleshooting</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Contributing</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <div class="doc-main">
+      <div class="doc-content">
+        <details class="doc-nav">
+  <summary>
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    Documentation menu
+  </summary>
+  <div class="doc-nav__body">
+    <a href="docs-install.html">Install</a>
+    <a href="#">Quickstart</a>
+    <a href="#">Architecture</a>
+    <a href="#">Security</a>
+    <a href="#">Tool catalogue</a>
+    <a href="#">Invoice OCR</a>
+    <a href="#">Troubleshooting</a>
+    <a href="docs-hub.html">All documentation</a>
+  </div>
+</details>
+        <h2 style="margin-top:0">Three ways in</h2>
+        <div class="task-cards">
+          <a class="task-card" href="docs-install.html">
+            <div class="task-card__label">I want to install it</div>
+            <h3>Install and first conversation</h3>
+            <p>One command for the runtime, one module for Odoo, then a real answer in Discuss.</p>
+            <div class="task-card__links"><span>Install</span><span>Quickstart</span></div>
+          </a>
+          <a class="task-card" href="#">
+            <div class="task-card__label">I want to understand it</div>
+            <h3>Architecture and security</h3>
+            <p>How the pieces connect, who the assistant acts as, and where your data stays.</p>
+            <div class="task-card__links"><span>Architecture</span><span>Security</span></div>
+          </a>
+          <a class="task-card" href="#">
+            <div class="task-card__label">I want a feature</div>
+            <h3>Tools, invoices, memory, voice</h3>
+            <p>The 134 tools by domain, the invoice review path, and the extras behind flags.</p>
+            <div class="task-card__links"><span>Tool catalogue</span><span>OCR</span><span>Voice</span></div>
+          </a>
+        </div>
+
+        <h2>Before you start</h2>
+        <div class="facts">
+          <div class="fact"><b>Odoo 16, 17, 18</b><span>One module branch per version</span></div>
+          <div class="fact"><b>Server or Mac</b><span>Linux, Apple Silicon, Docker</span></div>
+          <div class="fact"><b>2 GB RAM free</b><span>CPU only is enough</span></div>
+          <div class="fact"><b>15 minutes</b><span>To a first answer</span></div>
+        </div>
+
+        <h2>Popular pages</h2>
+        <ul class="pop">
+          <li><a href="docs-install.html">Install OdooClaw on Linux, macOS, Docker or Doodba <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="#">Your first conversation <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="#">Tool catalogue: 134 tools by domain <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="#">Invoice OCR and the review path <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><a href="#">Troubleshooting the failures people actually hit <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        </ul>
+
+        <div class="callout callout--neutral">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4M8 5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <div><strong>Stuck?</strong> GitHub issues get an answer, and the troubleshooting page covers the four failures that account for most reports. Security issues go to the disclosure address, never a public issue.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer on-dark">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="home.html">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6.4 27.6C8.4 18 13.4 10 24.6 5.4" stroke="#B44FD0" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <path d="M8 28.4C9.8 20 14.6 13.6 27 10" stroke="#D08CE4" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M9.8 29C11 22.6 16.2 17.6 27.6 15.2" stroke="#E9C7F2" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            <circle cx="6.6" cy="27.2" r="2.3" fill="#B44FD0"/>
+          </svg>
+          <span class="brand__name">Odoo<em style="color:var(--violet-400)">Claw</em></span>
+        </a>
+        <p>An open source AI assistant for Odoo that runs on your own hardware. MIT runtime, self hosted, no subscriptions.</p>
+      </div>
+      <div class="footer__col"><h4>Product</h4><ul>
+        <li><a href="home.html">Overview</a></li><li><a href="#">Security</a></li><li><a href="#">Benchmarks</a></li>
+        <li><a href="#">Compare</a></li><li><a href="mcp.html">MCP server</a></li><li><a href="#">Models</a></li></ul></div>
+      <div class="footer__col"><h4>Documentation</h4><ul>
+        <li><a href="docs-install.html">Install</a></li><li><a href="#">Quickstart</a></li><li><a href="#">Architecture</a></li>
+        <li><a href="#">Configuration</a></li><li><a href="#">Tool catalogue</a></li><li><a href="#">Troubleshooting</a></li></ul></div>
+      <div class="footer__col"><h4>Project</h4><ul>
+        <li><a href="#">GitHub</a></li><li><a href="changelog.html">Releases</a></li><li><a href="#">Hugging Face</a></li>
+        <li><a href="#">Licence</a></li><li><a href="#">Contributing</a></li><li><a href="#">Roadmap</a></li></ul></div>
+      <div class="footer__col"><h4>Company</h4><ul>
+        <li><a href="#">About</a></li><li><a href="services.html">Services</a></li><li><a href="#">Support</a></li><li><a href="#">Contact</a></li></ul></div>
+    </div>
+    <div class="footer__legal">
+      <span>© 2026 Nicolás Ramos</span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Licence</a>
+      <a href="#">Security disclosure</a><span class="spacer"></span>
+      <div class="lang-switch" role="group" aria-label="Language"><span aria-current="true">EN</span><a href="home-es.html" hreflang="es">ES</a></div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

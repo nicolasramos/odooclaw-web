@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup: Inicio | OdooClaw design system</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../components.css">
+<style>
+  /* Page composition only. Everything reusable lives in components.css. */
+  .hero { padding-block: clamp(48px, 6vw, 88px) var(--section-y); }
+  .hero__grid { display: grid; gap: clamp(40px, 5vw, 72px); grid-template-columns: minmax(0, 1fr); align-items: center; }
+  @media (min-width: 1000px) { .hero__grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr); } }
+  .hero h1 { margin-block: var(--s-5) var(--s-5); }
+  .hero .lead { max-width: 50ch; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: var(--s-3); margin-top: var(--s-8); }
+  .hero__note { margin-top: var(--s-5); font-family: var(--font-mono); font-size: 11px; color: var(--ink-500); letter-spacing: 0.02em; }
+
+  .evidence { padding-block: var(--section-y); }
+  .video-frame {
+    position: relative; margin-top: var(--s-10);
+    aspect-ratio: 16 / 9; border-radius: var(--r-lg); overflow: hidden;
+    border: 1px solid var(--ink-800);
+    background: linear-gradient(160deg, #14141A 0%, #0A0A0C 55%, #1A0A20 100%);
+    display: grid; place-items: center;
+  }
+  .video-frame__poster {
+    position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 340px; opacity: 0.55;
+  }
+  .video-frame__poster .l { background:
+      linear-gradient(to right, rgba(255,255,255,0.05) 1px, transparent 1px) 0 0/64px 64px,
+      linear-gradient(to bottom, rgba(255,255,255,0.05) 1px, transparent 1px) 0 0/64px 64px; }
+  .video-frame__poster .r { border-left: 1px solid rgba(255,255,255,0.08); }
+  .play {
+    position: relative; z-index: 2;
+    width: 74px; height: 74px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: rgba(252,252,253,0.96); color: var(--ink-950);
+    box-shadow: 0 18px 50px -12px rgba(0,0,0,0.7);
+  }
+  .play svg { width: 24px; height: 24px; margin-left: 3px; }
+  .video-frame__label {
+    position: absolute; left: var(--s-5); bottom: var(--s-5); z-index: 2;
+    display: flex; align-items: center; gap: var(--s-3);
+    font-family: var(--font-mono); font-size: 11px; color: var(--ink-300);
+  }
+  .video-frame__label .rec { width: 7px; height: 7px; border-radius: 50%; background: var(--violet-400); }
+  .video-frame__badge { position: absolute; right: var(--s-5); top: var(--s-5); z-index: 3; }
+  .poster-still {
+    position: absolute; inset: 0; z-index: 1;
+    display: grid; grid-template-columns: minmax(0,1.25fr) 340px; gap: 24px;
+    padding: clamp(24px, 4vw, 56px); align-content: center; opacity: 0.92;
+  }
+  .poster-card { background: #121216; border: 1px solid #26262E; border-radius: 10px; overflow: hidden; align-self: start; }
+  .poster-card__head {
+    display: flex; justify-content: space-between; padding: 10px 14px;
+    border-bottom: 1px solid #26262E; background: #17171D;
+    font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em;
+    text-transform: uppercase; color: #7C7C88;
+  }
+  .poster-line { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid #1F1F26;
+    font-family: var(--font-mono); font-size: 11px; color: #B4B4BE; }
+  .poster-line:last-child { border-bottom: 0; }
+  .poster-line i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid #3F3F4A; flex: none; }
+  .poster-line span:last-child { margin-left: auto; color: #6E6E7A; }
+  .poster-msg { display: grid; grid-template-columns: 22px minmax(0,1fr); gap: 10px; padding: 12px 14px; font-size: 11px; color: #A6A6B2; line-height: 1.5; }
+  .poster-msg b { display: block; color: #D8D8DF; font-size: 11px; margin-bottom: 2px; }
+  .poster-msg em { display: inline-block; font-style: normal; font-family: var(--font-mono); font-size: 10px; color: #8A8A96; border: 1px solid #2C2C35; border-radius: 4px; padding: 1px 6px; margin-top: 6px; }
+  .poster-av { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-mono); font-size: 8px; color: #C9C9D2; border: 1px solid #33333D; background: #1B1B22; }
+  .poster-av.bot { background: #2A0533; border-color: #521060; color: #E9C7F2; }
+  .poster-line { padding: 5px 0 5px 0; border-bottom: 1px solid #1F1F26; }
+  .poster-kv { display: flex; justify-content: space-between; padding: 7px 14px; font-size: 11px; color: #8A8A96; }
+  .poster-kv b { font-family: var(--font-mono); font-weight: 400; color: #C9C9D2; }
+  .poster-total { display: flex; justify-content: space-between; padding: 12px 14px; border-top: 1px dashed #33333D; }
+  .poster-total span { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.07em; color: #7C7C88; text-transform: uppercase; }
+  .poster-total b { font-family: var(--font-mono); font-size: 15px; color: #FCFCFD; }
+  .poster-veil {
+    position: absolute; inset: 0; z-index: 2;
+    background: radial-gradient(ellipse at 50% 52%, rgba(10,10,12,0.42) 0%, rgba(10,10,12,0.72) 58%, rgba(10,10,12,0.92) 100%);
+  }
+  @media (max-width: 720px) { .poster-still { grid-template-columns: 1fr; } .poster-card:nth-child(2) { display: none; } }
+  .ts-row { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
+  .ts-row a {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 11px; border-radius: var(--r-pill);
+    border: 1px solid var(--ink-800); background: transparent;
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-300);
+    text-decoration: none;
+  }
+  .ts-row a:hover { border-color: var(--ink-700); color: var(--paper); }
+  .ts-row a b { color: var(--accent-on-dark); font-weight: 500; }
+
+  .evidence__caption { margin-top: var(--s-6); display: flex; flex-wrap: wrap; gap: var(--s-5); align-items: baseline; justify-content: space-between; }
+
+  .caps-head { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s-6); justify-content: space-between; margin-bottom: var(--s-10); }
+
+  .flow { margin-top: var(--s-10); border: 1px solid var(--border); border-radius: var(--r-md); background: var(--white); padding: clamp(20px, 3vw, 40px); overflow-x: auto; }
+  .flow svg { width: 100%; min-width: 620px; height: auto; }
+  .flow__vertical { display: none; }
+  @media (max-width: 899px) {
+    .flow { padding: var(--s-5); }
+    .flow__horizontal { display: none; }
+    .flow svg.flow__vertical { display: block; min-width: 0; width: 100%; }
+  }
+
+  .sec-band { border-block: 1px solid var(--border-subtle); }
+
+  .perf-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-6); margin-bottom: var(--s-8); }
+
+  .models { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .models { grid-template-columns: 1fr 1fr; } }
+  .byom {
+    margin-top: var(--s-4); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5);
+    padding: var(--s-4) var(--s-5); border: 1px dashed var(--border-strong); border-radius: var(--r-md);
+    font-size: var(--text-small); color: var(--ink-600);
+  }
+
+  .final { padding-block: var(--section-y-lg); }
+  .final__grid { display: grid; gap: clamp(32px, 5vw, 72px); grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 940px) { .final__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); } }
+  .subscribe { display: grid; gap: var(--s-3); margin-top: var(--s-8); max-width: 420px; }
+  .subscribe__row { display: flex; gap: var(--s-2); }
+  .subscribe__row .input { flex: 1; }
+  .final__aside { border-left: 1px solid var(--border-dark); padding-left: var(--s-6); }
+  @media (max-width: 939px) { .final__aside { border-left: 0; padding-left: 0; border-top: 1px solid var(--border-dark); padding-top: var(--s-8); } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="container container--wide site-header__inner">
+    <a class="brand" href="/">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6.4 27.6C8.4 18 13.4 10 24.6 5.4" stroke="#6D1A80" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M8 28.4C9.8 20 14.6 13.6 27 10" stroke="#9622AA" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M9.8 29C11 22.6 16.2 17.6 27.6 15.2" stroke="#B44FD0" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <circle cx="6.6" cy="27.2" r="2.3" fill="#3B0A45"/>
+      </svg>
+      <span class="brand__name">Odoo<em>Claw</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <a class="nav__link" href="#" aria-expanded="false">Producto
+        <svg class="nav__caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </a>
+      <a class="nav__link" href="#">Docs</a>
+      <a class="nav__link" href="#">Novedades</a>
+      <a class="nav__link" href="#">Servicios</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <span aria-current="true">ES</span><a href="home.html" hreflang="en">EN</a>
+      </div>
+      <a class="github-link" href="#">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>Estrella</span><span class="github-link__count num">74</span>
+      </a>
+      <a class="btn btn--primary btn--sm header-cta" href="#">Instalar OdooClaw</a>
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============ 1. HERO ============ -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero__grid">
+        <div>
+          <p class="eyebrow">Código abierto · Sin nube · Odoo 16, 17 y 18</p>
+          <h1 class="display">El asistente de Odoo que corre en tu propio servidor</h1>
+          <p class="lead">Pregunta en el chat de Odoo. Lee facturas, crea facturas de proveedor y responde con los permisos del usuario que pregunta. Sin nube y sin suscripción.</p>
+
+          <div class="hero__ctas">
+            <a class="btn btn--primary btn--lg" href="#">Instalar OdooClaw</a>
+            <a class="btn btn--ghost btn--lg" href="#evidence">
+              <svg class="btn__icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4.5 2.9c0-.6.65-.97 1.16-.66l7.1 4.36a.78.78 0 0 1 0 1.33l-7.1 4.36A.78.78 0 0 1 4.5 11.6V2.9Z"/></svg>
+              Ver la demo de 45 segundos
+            </a>
+          </div>
+          <p class="hero__note">Un comando. Sin claves de API. Quince minutos hasta la primera respuesta.</p>
+
+        </div>
+
+        <!-- Product evidence: the Discuss window, rendered -->
+        <div class="chat-frame" role="img" aria-label="Ventana de Odoo Discuss: se adjunta una factura en PDF, OdooClaw llama a tres herramientas y crea una factura de proveedor en borrador por 1.240,00 EUR.">
+          <div class="chat__bar">
+            <span class="chat__dots"><i></i><i></i><i></i></span>
+            <span class="chat__channel"># contabilidad</span>
+            <span class="chat__badge">En vivo</span>
+          </div>
+          <div class="chat__body">
+            <div class="msg">
+              <div class="msg__avatar">MR</div>
+              <div>
+                <div class="msg__meta"><span class="msg__name">Marta R.</span><span class="msg__time">10:42</span></div>
+                <div class="msg__text">@OdooClaw ¿puedes contabilizar esta factura de proveedor? <strong>factura-2281.pdf</strong></div>
+                <span class="bubble-note">
+                  <svg width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M9 1.5 3 9h4l-1 5.5L13 7H9l0-5.5Z" stroke="currentColor" stroke-width="1.2"/></svg>
+                  factura-2281.pdf · 214 KB
+                </span>
+              </div>
+            </div>
+
+            <div class="msg msg--bot">
+              <div class="msg__avatar">OC</div>
+              <div>
+                <div class="msg__meta"><span class="msg__name">OdooClaw</span><span class="msg__time">10:42</span></div>
+                <div class="trace">
+                  <div class="trace__head"><span>Llamadas a herramientas</span><span>3 de 134 · completadas</span></div>
+                  <div class="trace__row">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span>ocr_invoice_read</span><em>214 ms</em>
+                  </div>
+                  <div class="trace__row">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span>search_partner</span><em>96 ms</em>
+                  </div>
+                  <div class="trace__row">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3 8.5 3.2 3.2L13 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+                    <span>create_vendor_bill</span><em>borrador</em>
+                  </div>
+                </div>
+
+                <div class="bill">
+                  <div class="bill__top">
+                    <span class="bill__title">Factura de proveedor</span>
+                    <span class="badge badge--pass"><span class="badge__dot"></span>Borrador</span>
+                    <span class="bill__ref">ref 2281</span>
+                  </div>
+                  <div class="bill__grid">
+                    <span class="bill__k">Proveedor</span><span class="bill__k">Fecha</span>
+                    <span class="bill__v">Suministros Arona SL</span><span class="bill__v">2026-11-28</span>
+                    <span class="bill__k">Impuesto</span><span class="bill__k">Líneas</span>
+                    <span class="bill__v">IGIC 7%</span><span class="bill__v">4</span>
+                  </div>
+                  <div class="bill__total"><span>Total</span><span class="num">1.240,00 EUR</span></div>
+                </div>
+
+                <div class="msg__text" style="margin-top:10px">Creada como borrador con 4 líneas. Todavía no está contabilizada: revísala en <strong>Contabilidad &rsaquo; Facturas de proveedor</strong>.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="proof-strip">
+        <div class="proof-strip__item"><b>Odoo 16 · 17 · 18</b></div>
+        <div class="proof-strip__item"><b class="num">134</b> herramientas MCP</div>
+        <div class="proof-strip__item"><b class="num">6</b> servidores MCP</div>
+        <div class="proof-strip__item">Modelos de menos de <b>1 GB</b></div>
+        <div class="proof-strip__item"><b class="num">20</b> tok/s en un VPS de 1 vCPU</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. EVIDENCE (dark) ============ -->
+  <section class="section on-dark grid-texture evidence" id="evidence">
+    <div class="container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Prueba · 00:45</p>
+          <h2 style="margin-top:16px">Míralo crear una factura de proveedor</h2>
+        </div>
+        <div>
+          <p class="lead">Llega un PDF al chat. OdooClaw lo lee, comprueba los totales y crea la factura de proveedor en borrador. Sin editar y sin volver a teclear.</p>
+        </div>
+      </div>
+
+      <div class="video-frame">
+        <div class="video-frame__poster"><div class="l"></div><div class="r"></div></div>
+        <div class="poster-still" aria-hidden="true">
+          <div class="poster-card">
+            <div class="poster-card__head"><span># contabilidad</span><span>en vivo</span></div>
+            <div class="poster-msg"><span class="poster-av">MR</span><div><b>Marta R.</b> <span>@OdooClaw can you post this supplier invoice?</span><em>factura-2281.pdf</em></div></div>
+            <div class="poster-msg"><span class="poster-av bot">OC</span><div><b>OdooClaw</b>
+              <div class="poster-line"><i></i>ocr_invoice_read<span>214 ms</span></div>
+              <div class="poster-line"><i></i>search_partner<span>96 ms</span></div>
+            </div></div>
+          </div>
+          <div class="poster-card">
+            <div class="poster-card__head">Factura de proveedor<span>borrador</span></div>
+            <div class="poster-kv"><span>Vendor</span><b>Suministros Arona SL</b></div>
+            <div class="poster-kv"><span>Ref</span><b>2281</b></div>
+            <div class="poster-kv"><span>Tax</span><b>IGIC 7%</b></div>
+            <div class="poster-total"><span>Total</span><b>1.240,00 EUR</b></div>
+          </div>
+        </div>
+        <div class="poster-veil" aria-hidden="true"></div>
+        <span class="badge badge--accent video-frame__badge">Con subtítulos</span>
+        <div class="play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5c0-.9 1-1.45 1.75-1L19 8.9a1.16 1.16 0 0 1 0 2L8.75 16.5C8 16.95 7 16.4 7 15.5v-11Z"/></svg></div>
+        <div class="video-frame__label"><span class="rec"></span>Grabación de pantalla · 1440 × 900 · sin audio</div>
+      </div>
+
+      <div class="evidence__caption">
+        <div class="ts-row">
+          <a href="#"><b>00:12</b> llamada a herramienta</a>
+          <a href="#"><b>00:28</b> factura creada</a>
+          <a href="#"><b>00:41</b> totales comprobados</a>
+        </div>
+        <p class="small" style="color:var(--ink-400);max-width:38ch">Grabado sobre una base de datos de demostración. Mismo flujo, mismas herramientas, sin edición.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. CAPABILITIES ============ -->
+  <section class="section" id="capabilities">
+    <div class="container">
+      <div class="caps-head">
+        <div class="section-head">
+          <p class="eyebrow">Capacidades</p>
+          <h2 style="margin-top:16px">Qué hace dentro de Odoo</h2>
+          <p class="lead" style="margin-top:12px">Seis trabajos, cada uno termina en un registro real o en una respuesta real.</p>
+        </div>
+        <a class="link-arrow" href="#">Ver las 134 herramientas
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="cards cards--3">
+        <article class="card">
+          <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3v5h5M8.5 14h7M8.5 17.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <h3 class="card__title">Las facturas se convierten en facturas de proveedor</h3>
+          <p class="card__body">Suelta un PDF en el chat. Lee el proveedor, las líneas y los impuestos, y crea la factura en borrador.</p>
+          <a class="link-arrow card__link" href="#">OCR de facturas
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="card">
+          <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <h3 class="card__title">Respuestas de contabilidad con datos reales</h3>
+          <p class="card__body">Facturas vencidas, antigüedad de saldos, resúmenes de impuestos y duplicados, leídos de tu base de datos al preguntar.</p>
+          <a class="link-arrow card__link" href="#">Herramientas de contabilidad
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="card">
+          <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 8.5V16l9 4.5 9-4.5V8.5M12 13v7.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+          <h3 class="card__title">Compras, stock y recepciones</h3>
+          <p class="card__body">Busca un producto, consulta disponibilidad, prepara una recepción y valídala sin salir del chat.</p>
+          <a class="link-arrow card__link" href="#">Herramientas de inventario
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="card">
+          <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20c.9-3.6 3.9-5.5 7.5-5.5s6.6 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <h3 class="card__title">Partes de horas, gastos y asistencia</h3>
+          <p class="card__body">Registra horas en una tarea, sube un gasto desde una foto y consulta quién está hoy.</p>
+          <a class="link-arrow card__link" href="#">Herramientas de personal
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="card">
+          <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 0 0-4 10.5V17h8v-3.5A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 20h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <h3 class="card__title">Ayuda antes de que preguntes</h3>
+          <p class="card__body">Cuando una pantalla tiene algo que merece la pena decir, el asistente abre un chat privado con un paso concreto. Desactivado por defecto.</p>
+          <a class="link-arrow card__link" href="#">Asistencia proactiva
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="card">
+          <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+          <h3 class="card__title">Notas de voz, de ida y vuelta</h3>
+          <p class="card__body">Manda una nota de voz y recibe una respuesta. Pide que te conteste hablando y sube el audio al chat.</p>
+          <a class="link-arrow card__link" href="#">Funciones de voz
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. HOW IT WORKS ============ -->
+  <section class="section section--tint" id="how-it-works">
+    <div class="container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Arquitectura</p>
+          <h2 style="margin-top:16px">Odoo envía, la pasarela decide, tu modelo responde</h2>
+        </div>
+        <div>
+          <p class="lead">Un mensaje, cuatro saltos, y cada llamada a herramienta lleva la identidad de quien preguntó.</p>
+          <p style="margin-top:20px"><a class="link-arrow" href="#">Leer la arquitectura
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
+      </div>
+
+      <div class="flow">
+        <svg class="flow__horizontal" viewBox="0 0 1040 216" role="img" aria-labelledby="flowTitle flowDesc">
+          <title id="flowTitle">Message path</title>
+          <desc id="flowDesc">A Discuss message reaches the Odoo webhook, then the OdooClaw gateway, then your local model, which calls MCP tools on Odoo records and posts the answer back in the same chat.</desc>
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M0 0.6 9 5 0 9.4" fill="none" stroke="#8A8A96" stroke-width="1.3"/>
+            </marker>
+            <marker id="arrowAccent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M0 0.6 9 5 0 9.4" fill="none" stroke="#9622AA" stroke-width="1.3"/>
+            </marker>
+          </defs>
+          <g font-family="Inter, sans-serif">
+            <rect x="4" y="44" width="228" height="86" rx="10" fill="#FFFFFF" stroke="#D8D8DF"/>
+            <text x="20" y="72" font-size="13" font-weight="600" fill="#0A0A0C">Odoo Discuss</text>
+            <text x="20" y="92" font-size="11.5" fill="#62626E">Someone mentions the bot</text>
+            <text x="20" y="111" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#9622AA">mail_bot_odooclaw</text>
+
+            <rect x="268" y="44" width="228" height="86" rx="10" fill="#FFFFFF" stroke="#D8D8DF"/>
+            <text x="284" y="72" font-size="13" font-weight="600" fill="#0A0A0C">Gateway</text>
+            <text x="284" y="92" font-size="11.5" fill="#62626E">Picks the tools per turn</text>
+            <text x="284" y="111" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#9622AA">ToolGuard validates</text>
+
+            <rect x="532" y="44" width="228" height="86" rx="10" fill="#0A0A0C" stroke="#0A0A0C"/>
+            <text x="548" y="72" font-size="13" font-weight="600" fill="#FCFCFD">Your model</text>
+            <text x="548" y="92" font-size="11.5" fill="#B4B4BE">Local, or any OpenAI</text>
+            <text x="548" y="111" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#B44FD0">compatible endpoint</text>
+
+            <rect x="796" y="44" width="228" height="86" rx="10" fill="#FFFFFF" stroke="#D8D8DF"/>
+            <text x="812" y="72" font-size="13" font-weight="600" fill="#0A0A0C">Odoo records</text>
+            <text x="812" y="92" font-size="11.5" fill="#62626E">Read and write, as the</text>
+            <text x="812" y="111" font-size="10.5" font-family="JetBrains Mono, monospace" fill="#9622AA">asking user</text>
+          </g>
+          <path d="M236 87h26" stroke="#8A8A96" stroke-width="1.3" marker-end="url(#arrow)"/>
+          <path d="M500 87h26" stroke="#8A8A96" stroke-width="1.3" marker-end="url(#arrow)"/>
+          <path d="M764 87h26" stroke="#8A8A96" stroke-width="1.3" marker-end="url(#arrow)"/>
+          <path d="M646 134v44H118v-44" stroke="#9622AA" stroke-width="1.3" fill="none" stroke-dasharray="4 4" marker-end="url(#arrowAccent)"/>
+          <text x="382" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#9622AA">reply posted in the same chat, as the bot</text>
+        </svg>
+        <svg class="flow__vertical" viewBox="0 0 360 456" role="img" aria-labelledby="flowTitleM flowDescM">
+          <title id="flowTitleM">Message path</title>
+          <desc id="flowDescM">A Discuss message reaches the Odoo webhook, then the OdooClaw gateway, then your local model, which calls MCP tools on Odoo records and posts the answer back in the same chat.</desc>
+          <defs>
+            <marker id="arrowV" viewBox="0 0 10 10" refX="5" refY="8.5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+              <path d="M0.6 0 5 9 9.4 0" fill="none" stroke="#8A8A96" stroke-width="1.3"/>
+            </marker>
+          </defs>
+          <g font-family="Inter, sans-serif">
+            <rect x="10" y="6" width="340" height="76" rx="9" fill="#FFFFFF" stroke="#D8D8DF"/>
+            <text x="26" y="30" font-size="12.5" font-weight="600" fill="#0A0A0C">Odoo Discuss</text>
+            <text x="26" y="48" font-size="10.5" fill="#62626E">Someone mentions the bot</text>
+            <text x="26" y="66" font-size="10" font-family="JetBrains Mono, monospace" fill="#9622AA">mail_bot_odooclaw</text>
+
+            <rect x="10" y="112" width="340" height="76" rx="9" fill="#FFFFFF" stroke="#D8D8DF"/>
+            <text x="26" y="136" font-size="12.5" font-weight="600" fill="#0A0A0C">Gateway</text>
+            <text x="26" y="154" font-size="10.5" fill="#62626E">Picks the tools per turn</text>
+            <text x="26" y="172" font-size="10" font-family="JetBrains Mono, monospace" fill="#9622AA">ToolGuard validates</text>
+
+            <rect x="10" y="218" width="340" height="76" rx="9" fill="#0A0A0C"/>
+            <text x="26" y="242" font-size="12.5" font-weight="600" fill="#FCFCFD">Your model</text>
+            <text x="26" y="260" font-size="10.5" fill="#B4B4BE">Local, or any OpenAI compatible</text>
+            <text x="26" y="278" font-size="10" font-family="JetBrains Mono, monospace" fill="#B44FD0">endpoint</text>
+
+            <rect x="10" y="324" width="340" height="76" rx="9" fill="#FFFFFF" stroke="#D8D8DF"/>
+            <text x="26" y="348" font-size="12.5" font-weight="600" fill="#0A0A0C">Odoo records</text>
+            <text x="26" y="366" font-size="10.5" fill="#62626E">Read and write, as the asking user</text>
+
+            <path d="M180 84v24" stroke="#8A8A96" stroke-width="1.3" marker-end="url(#arrowV)"/>
+            <path d="M180 190v24" stroke="#8A8A96" stroke-width="1.3" marker-end="url(#arrowV)"/>
+            <path d="M180 296v24" stroke="#8A8A96" stroke-width="1.3" marker-end="url(#arrowV)"/>
+            <path d="M10 424h340" stroke="#E4E4E9" stroke-width="1" stroke-dasharray="3 4"/>
+            <text x="10" y="444" font-family="JetBrains Mono, monospace" font-size="10" fill="#9622AA">&#8630; reply posted in the same chat, as the bot</text>
+          </g>
+        </svg>
+
+      </div>
+
+      <div class="steps" style="margin-top:var(--s-10)">
+        <div class="step">
+          <div class="step__num">01</div>
+          <div class="step__title">Odoo detecta la mención</div>
+          <p class="step__body">Un mensaje en el chat menciona al bot. Odoo lanza un webhook en segundo plano.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">02</div>
+          <div class="step__title">La pasarela acota las herramientas</div>
+          <p class="step__body">Elige las herramientas que necesita este turno, no las 134.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">03</div>
+          <div class="step__title">Tu modelo responde</div>
+          <p class="step__body">Llama a esas herramientas con la identidad del usuario que preguntó.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">04</div>
+          <div class="step__title">Odoo publica la respuesta</div>
+          <p class="step__body">En el mismo chat, como el bot. Sin canales aparte y sin copiar y pegar.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. SECURITY ============ -->
+  <section class="section sec-band" id="security">
+    <div class="container">
+      <div class="split" style="margin-bottom:var(--s-12)">
+        <div>
+          <p class="eyebrow">Seguridad</p>
+          <h2 style="margin-top:16px">No puede hacer más que la persona que pregunta</h2>
+        </div>
+        <div>
+          <p class="lead">No hay un superusuario con una ventana de chat. El asistente lleva los permisos del usuario que escribió el mensaje, y las llamadas destructivas esperan a una persona.</p>
+          <p style="margin-top:20px"><a class="link-arrow" href="#">Leer el modelo de seguridad
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+        </div>
+      </div>
+
+      <div class="triad">
+        <div class="triad__item">
+          <h3>Permisos nativos</h3>
+          <p>El asistente se ejecuta como el usuario que pregunta, así que los derechos de acceso y las reglas de registro se aplican igual que para esa persona.</p>
+        </div>
+        <div class="triad__item">
+          <h3>Cada llamada se valida</h3>
+          <p>ToolGuard comprueba el esquema, aplica la lista de modelos permitidos y detiene las llamadas destructivas hasta que alguien confirma.</p>
+        </div>
+        <div class="triad__item">
+          <h3>Falla en cerrado</h3>
+          <p>Un usuario que el sistema no puede clasificar nunca recibe un mensaje proactivo. Silencio, no una fuga.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 6. PERFORMANCE ============ -->
+  <section class="section section--tint" id="performance">
+    <div class="container">
+      <div class="perf-head">
+        <div class="section-head">
+          <p class="eyebrow">Rendimiento</p>
+          <h2 style="margin-top:16px">Funciona con lo que ya tienes</h2>
+          <p class="lead" style="margin-top:12px">El mismo modelo, medido en hardware real. Tokens por segundo, más es mejor.</p>
+        </div>
+        <a class="link-arrow" href="#">Ver el rendimiento
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="ladder">
+        <div class="ladder__row">
+          <div class="ladder__label">M1 Ultra<small>64 GB unified</small></div>
+          <div class="ladder__track"><div class="ladder__bar" style="width:100%"></div></div>
+          <div class="ladder__value num">643 <small>tok/s</small></div>
+        </div>
+        <div class="ladder__row">
+          <div class="ladder__label">RTX 5070 Ti<small>16 GB VRAM</small></div>
+          <div class="ladder__track"><div class="ladder__bar" style="width:96.4%"></div></div>
+          <div class="ladder__value num">620 <small>tok/s</small></div>
+        </div>
+        <div class="ladder__row">
+          <div class="ladder__label">Strix Halo<small>128 GB unified</small></div>
+          <div class="ladder__track"><div class="ladder__bar" style="width:34.4%"></div></div>
+          <div class="ladder__value num">221 <small>tok/s</small></div>
+        </div>
+        <div class="ladder__row">
+          <div class="ladder__label">Mac Mini M1<small>16 GB unified</small></div>
+          <div class="ladder__track"><div class="ladder__bar" style="width:22.7%"></div></div>
+          <div class="ladder__value num">146 <small>tok/s</small></div>
+        </div>
+        <div class="ladder__row">
+          <div class="ladder__label">N100<small>16 GB, CPU only</small></div>
+          <div class="ladder__track"><div class="ladder__bar" style="width:11.2%"></div></div>
+          <div class="ladder__value num">72 <small>tok/s</small></div>
+        </div>
+        <div class="ladder__row">
+          <div class="ladder__label">VPS<small>1 vCPU, CPU only</small></div>
+          <div class="ladder__track"><div class="ladder__bar" style="width:3.1%"></div></div>
+          <div class="ladder__value num">20 <small>tok/s</small></div>
+        </div>
+        <p class="micro" style="margin-top:var(--s-5);max-width:80ch">Método, prompt, cuantización y fecha en la <a href="#">página de rendimiento</a>. La velocidad no es precisión.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 7. TAGLINE ============ -->
+  <section class="tagline on-dark grid-texture">
+    <div class="container">
+      <div class="tagline__inner">
+        <p class="tagline__line"><b>Tu ERP.</b></p>
+        <p class="tagline__line">Tus datos. Tu hardware.</p>
+        <p class="tagline__line tagline__line--accent"><b>Sin suscripciones.</b> Sin nube.</p>
+        <div class="tagline__foot">
+          <span>Odoo 16 · 17 · 18</span>
+          <span>Entorno MIT</span>
+          <span>Autoalojado</span>
+          <span>Listo para air gap</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 8. MODELS ============ -->
+  <section class="section" id="models">
+    <div class="container">
+      <div class="perf-head">
+        <div class="section-head">
+          <p class="eyebrow">Modelos</p>
+          <h2 style="margin-top:16px">Nuestros modelos, o los tuyos</h2>
+          <p class="lead" style="margin-top:12px">Dos modelos pequeños entrenados con conversaciones reales de negocio en Odoo. O apunta la pasarela al modelo compatible con OpenAI que ya uses.</p>
+        </div>
+      </div>
+
+      <div class="models">
+        <article class="model-card">
+          <div class="model-card__head">
+            <div>
+              <div class="model-card__name">OdooClaw Light 1.2B</div>
+              <div class="model-card__tag">GGUF · MLX · chat and tool calls</div>
+            </div>
+            <span class="badge badge--accent" style="margin-left:auto">Light</span>
+          </div>
+          <p>Ajustado con 26.968 ejemplos de negocio. 95% en conversaciones reales, 600 de 600 creaciones de registros con esquemas completos.</p>
+          <div class="model-card__stats">
+            <div class="model-card__stat"><b class="num">26,968</b><span>ejemplos de entrenamiento</span></div>
+            <div class="model-card__stat"><b class="num">95%</b><span>precisión en conversación real</span></div>
+            <div class="model-card__stat"><b class="num">600/600</b><span>creaciones de registros</span></div>
+          </div>
+          <a class="link-arrow" href="#">Ficha del modelo en Hugging Face
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="model-card">
+          <div class="model-card__head">
+            <div>
+              <div class="model-card__name">OdooClaw Vision</div>
+              <div class="model-card__tag">GGUF · MLX · invoice extraction</div>
+            </div>
+            <span class="badge" style="margin-left:auto">Vision</span>
+          </div>
+          <p>Extracción de facturas y documentos directamente del PDF. 794 de 800 campos correctos en la prueba.</p>
+          <div class="model-card__stats">
+            <div class="model-card__stat"><b class="num">794/800</b><span>campos correctos</span></div>
+            <div class="model-card__stat"><b class="num">&lt;1 GB</b><span>huella total</span></div>
+            <div class="model-card__stat"><b class="num">CPU</b><span>funciona sin GPU</span></div>
+          </div>
+          <a class="link-arrow" href="#">Ficha del modelo en Hugging Face
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+      </div>
+
+      <div class="byom">
+        <span class="badge">Trae el tuyo</span>
+        <span>Ollama, llama.cpp, MLX, vLLM o cualquier endpoint compatible con OpenAI. A la pasarela le da igual quién sirva el modelo.</span>
+      </div>
+
+      <p class="small" style="margin-top:var(--s-5)">
+        Entorno MIT. Módulos de Odoo AGPL-3 y LGPL-3. <a href="#">Licencias por componente</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ============ 9. FAQ ============ -->
+  <section class="section section--tint" id="faq">
+    <div class="container">
+      <div class="split">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h2 style="margin-top:16px">Antes de instalar</h2>
+          <p class="lead" style="margin-top:12px">Las ocho preguntas que deciden una instalación, respondidas sin adjetivos.</p>
+        </div>
+        <div class="faq">
+          <details class="faq__item" open>
+            <summary>¿Funciona con Odoo 16, 17 y 18?</summary>
+            <div class="faq__answer"><p>Sí. Cada versión tiene su propia rama del módulo de Odoo, con el modelo de canal que usa esa versión. Odoo 19 no forma parte de la versión actual.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>¿Necesito una GPU?</summary>
+            <div class="faq__answer"><p>No. Funciona en CPU: 20 tokens por segundo en un VPS de 1 vCPU y 72 en un N100. Una GPU lo hace más rápido, no posible.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>¿Sale algún dato de mi servidor?</summary>
+            <div class="faq__answer"><p>No si usas un modelo local. El instalador no pide claves de API y el entorno no hace llamadas de inferencia hacia fuera. Solo descargas los modelos una vez.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>¿Puede crear y modificar registros o solo leer?</summary>
+            <div class="faq__answer"><p>Las dos cosas, con los permisos del usuario que preguntó. Las operaciones destructivas se detienen hasta que alguien confirma, y ToolGuard valida cada llamada.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>¿Qué pasa cuando el OCR no está seguro?</summary>
+            <div class="faq__answer"><p>Manda la factura a revisión con lo que sí ha leído. No inventa un total ni un proveedor. En nuestra prueba, 15 de 31 facturas reales pasaron de principio a fin.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>¿Cuánto cuesta?</summary>
+            <div class="faq__answer"><p>El entorno es MIT y gratis. Pagas el servidor donde lo ejecutas y el tiempo de instalarlo. Si quieres que te lo instalemos, es un servicio.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>¿Cómo se actualiza?</summary>
+            <div class="faq__answer"><p>Traes la etiqueta nueva, reconstruyes el entorno y reinicias la pasarela. Cada página de versión lista los cambios que rompen y cómo volver atrás.</p></div>
+          </details>
+          <details class="faq__item">
+            <summary>¿Puede funcionar en air gap?</summary>
+            <div class="faq__answer"><p>Sí, una vez descargados los modelos. El instalador es el único paso que necesita salida a internet.</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. FINAL CTA ============ -->
+  <section class="final on-dark grid-texture" id="install">
+    <div class="container">
+      <div class="final__grid">
+        <div>
+          <p class="eyebrow">Instalar</p>
+          <h2 style="margin-top:16px;font-size:var(--text-h1);letter-spacing:var(--tracking-display)">Empieza con un comando</h2>
+          <p class="lead" style="margin-top:var(--s-5)">El instalador compila el entorno, descarga los modelos y escribe la configuración de la pasarela. Sin claves de API.</p>
+
+          <div class="code" style="margin-top:var(--s-8)">
+            <div class="code__head">
+              <span>shell</span>
+              <span class="code__lang">Linux, macOS</span>
+              <button class="copy-btn" style="margin-left:12px" type="button">
+                <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M10.5 5.5V3.7A1.2 1.2 0 0 0 9.3 2.5H3.7A1.2 1.2 0 0 0 2.5 3.7v5.6a1.2 1.2 0 0 0 1.2 1.2h1.8" stroke="currentColor" stroke-width="1.3"/></svg>
+                Copiar
+              </button>
+            </div>
+            <pre><span class="p">$</span> curl -fsSL https://odooclaw.dev/install.sh | bash</pre>
+          </div>
+
+          <div class="subscribe">
+            <label class="small" for="email" style="color:var(--ink-300)">Recibe las novedades por correo</label>
+            <div class="subscribe__row">
+              <input class="input" id="email" type="email" placeholder="you@company.com" autocomplete="email">
+              <button class="btn btn--primary" type="button">Suscribirme</button>
+            </div>
+            <p class="micro" style="color:var(--ink-400)">Un correo por versión. Sin seguimiento y sin compartir datos.</p>
+          </div>
+        </div>
+
+        <aside class="final__aside">
+          <h3 style="font-size:1rem;margin-bottom:var(--s-3)">¿No eres de terminal?</h3>
+          <p class="small" style="color:var(--ink-300);max-width:36ch">Lo instalamos en tu servidor, conectamos tu base de datos, configuramos el modelo y formamos a tu equipo. Alcance fijo tras una llamada de 30 minutos.</p>
+          <a class="btn btn--ghost" href="#" style="margin-top:var(--s-5)">Que me lo instalen</a>
+
+          <hr class="rule" style="margin-block:var(--s-8)">
+
+          <h3 style="font-size:1rem;margin-bottom:var(--s-3)">Lo que necesitas</h3>
+          <ul style="list-style:none;display:grid;gap:10px;font-family:var(--font-mono);font-size:11.5px;color:var(--ink-300)">
+            <li>Odoo 16, 17 o 18</li>
+            <li>Python 3.11+ o Docker</li>
+            <li>2 GB de RAM libres</li>
+            <li>15 minutos</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer on-dark">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="/">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M6.4 27.6C8.4 18 13.4 10 24.6 5.4" stroke="#B44FD0" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <path d="M8 28.4C9.8 20 14.6 13.6 27 10" stroke="#D08CE4" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M9.8 29C11 22.6 16.2 17.6 27.6 15.2" stroke="#E9C7F2" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+            <circle cx="6.6" cy="27.2" r="2.3" fill="#B44FD0"/>
+          </svg>
+          <span class="brand__name">Odoo<em style="color:var(--violet-400)">Claw</em></span>
+        </a>
+        <p>Un asistente de IA de código abierto para Odoo que corre en tu propio hardware. Entorno MIT, autoalojado, sin suscripciones.</p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Producto</h4>
+        <ul>
+          <li><a href="#">Resumen</a></li>
+          <li><a href="#">Seguridad</a></li>
+          <li><a href="#">Rendimiento</a></li>
+          <li><a href="#">Comparativa</a></li>
+          <li><a href="#">Servidor MCP</a></li>
+          <li><a href="#">Modelos</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Documentación</h4>
+        <ul>
+          <li><a href="#">Instalar</a></li>
+          <li><a href="#">Primeros pasos</a></li>
+          <li><a href="#">Arquitectura</a></li>
+          <li><a href="#">Configuración</a></li>
+          <li><a href="#">Catálogo de herramientas</a></li>
+          <li><a href="#">Problemas frecuentes</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Proyecto</h4>
+        <ul>
+          <li><a href="#">GitHub</a></li>
+          <li><a href="#">Versiones</a></li>
+          <li><a href="#">Hugging Face</a></li>
+          <li><a href="#">Licencia</a></li>
+          <li><a href="#">Contribuir</a></li>
+          <li><a href="#">Hoja de ruta</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Quiénes somos</a></li>
+          <li><a href="#">Servicios</a></li>
+          <li><a href="#">Soporte</a></li>
+          <li><a href="#">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <span>© 2026 Nicolás Ramos</span>
+      <a href="#">Privacidad</a>
+      <a href="#">Términos</a>
+      <a href="#">Licencia</a>
+      <a href="#">Seguridad disclosure</a>
+      <span class="spacer"></span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <span aria-current="true">ES</span><a href="home.html" hreflang="en">EN</a>
+      </div>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
