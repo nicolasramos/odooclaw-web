@@ -19,7 +19,7 @@ from shell import BASE, DATA
 MOCK = os.path.join(ROOT, "build", "mockups")
 TOOLS = json.load(open(os.path.join(ROOT, "build", "tools.json")))
 RELEASES = json.load(open(os.path.join(ROOT, "build", "releases.json")))
-TODAY = "2026-12-01"
+TODAY = "2026-12-04"
 
 PAGES_CSS = """
 .form-status { padding: var(--s-3) var(--s-4); border-radius: var(--r-md); font-size: .875rem; margin-top: var(--s-3); }
@@ -138,8 +138,8 @@ def techarticle(kind="TechArticle"):
 
 # ------------------------------------------------------------------ FAQ data
 FAQ = [
- ("Does it work with Odoo 16, 17 and 18?", "Yes. Each version has its own branch of the Odoo module, with the channel model that version uses. Odoo 19 is not part of the current release.",
-  "¿Funciona con Odoo 16, 17 y 18?", "Sí. Cada versión tiene su propia rama del módulo de Odoo, con el modelo de canal que usa esa versión. Odoo 19 no forma parte de la versión actual."),
+ ("Does it work with Odoo 16, 17, 18 and 19?", "Yes. Each version has its own branch of the Odoo module, `odooclaw_evolution`, with the channel model that version uses. Install it from odoo-addons.",
+  "¿Funciona con Odoo 16, 17, 18 y 19?", "Sí. Cada versión tiene su propia rama del módulo de Odoo, `odooclaw_evolution`, con el modelo de canal que usa esa versión. Se instala desde odoo-addons."),
  ("Do I need a GPU?", "No. It runs on CPU: 20 tokens per second on a 1 vCPU VPS, 72 on an N100. A GPU makes it faster, not possible.",
   "¿Necesito una GPU?", "No. Funciona en CPU: 20 tokens por segundo en un VPS de 1 vCPU y 72 en un N100. Una GPU lo hace más rápido, no posible."),
  ("Does any data leave my server?", "Not when you run a local model. The installer needs no API keys, and the runtime makes no outbound calls for inference. You only download the models once.",
@@ -259,7 +259,7 @@ hb = hb.replace('href="#">Install OdooClaw', 'href="/docs/install/">Install Odoo
 hb = hb.replace('href="#">Watch the 45 second demo', 'href="#demo">Watch the 45 second demo')
 hb = hb.replace('<section class="section" id="evidence"', '<section class="section" id="demo"')
 add("/", dict(path="/", locale="en", title="OdooClaw: local AI assistant for Odoo, no cloud",
-    desc="Open source AI assistant for Odoo 16, 17 and 18. Ask in Discuss, create vendor bills from PDFs and keep every record on your own hardware. No subscription.",
+    desc="Open source AI assistant for Odoo 16, 17, 18 and 19. Ask in Discuss, create vendor bills from PDFs and keep every record on your own hardware. No subscription.",
     hreflang_pair="/es/", active=None,
     schema=ld({"@type": "SoftwareApplication", "name": "OdooClaw", "applicationCategory": "BusinessApplication",
                "operatingSystem": "Linux, macOS", "softwareVersion": DATA["version"],
@@ -279,7 +279,7 @@ eb = eb.replace('href="#">Instalar OdooClaw', 'href="/es/docs/install/">Instalar
 eb = eb.replace('href="#">Ver la demo de 45 segundos', 'href="#demo">Ver la demo de 45 segundos')
 eb = eb.replace('<section class="section" id="evidence"', '<section class="section" id="demo"')
 add("/es/", dict(path="/es/", locale="es", title="OdooClaw: asistente de IA local para Odoo, sin nube",
-    desc="Asistente de IA de código abierto para Odoo 16, 17 y 18. Pregunta en el chat, crea facturas de proveedor desde PDF y tus datos no salen de tu servidor.",
+    desc="Asistente de IA de código abierto para Odoo 16, 17, 18 y 19. Pregunta en el chat, crea facturas de proveedor desde PDF y tus datos no salen de tu servidor.",
     hreflang_pair="/", active=None,
     schema=ld({"@type": "SoftwareApplication", "name": "OdooClaw", "applicationCategory": "BusinessApplication",
                "operatingSystem": "Linux, macOS", "softwareVersion": DATA["version"],
@@ -406,7 +406,7 @@ HOWTO = {"@type": "HowTo", "name": "Install OdooClaw", "step": [
     {"@type": "HowToStep", "name": "Verify"}]}
 add("/docs/install/", dict(path="/docs/install/", locale="en",
     title="Install OdooClaw on Linux, macOS, Docker or Doodba",
-    desc="Install the OdooClaw runtime with one command, add the Odoo module and send your first message in Discuss. Odoo 16, 17 and 18.",
+    desc="Install the OdooClaw runtime with one command, add the Odoo module and send your first message in Discuss. Odoo 16, 17, 18 and 19.",
     hreflang_pair="/es/docs/install/", active="docs", og="/assets/img/og-docs.png",
     schema=ld(HOWTO, bc([("Home", "/"), ("Docs", "/docs/"), ("Install", "/docs/install/")]))), ins_body, ins_css)
 
@@ -422,7 +422,7 @@ ins_body_es = doc_page("es", "/es/docs/install/", "Instalación", "Instalar Odoo
     ins_es, toc=[("run", "Ejecuta el instalador"), ("module", "Añade el módulo de Odoo"), ("channel", "Apunta el módulo a la pasarela"), ("verify", "Comprueba")])
 add("/es/docs/install/", dict(path="/es/docs/install/", locale="es",
     title="Instalar OdooClaw en Linux, macOS, Docker o Doodba",
-    desc="Instala el entorno con un comando, añade el módulo de Odoo y envía tu primer mensaje en el chat. Odoo 16, 17 y 18.",
+    desc="Instala el entorno con un comando, añade el módulo de Odoo y envía tu primer mensaje en el chat. Odoo 16, 17, 18 y 19.",
     hreflang_pair="/docs/install/", active="docs", og="/assets/img/og-docs.png",
     schema=ld(bc([("Inicio", "/es/"), ("Docs", "/es/docs/"), ("Instalación", "/es/docs/install/")]))), ins_body_es, ins_css)
 
@@ -530,11 +530,11 @@ def services_body(locale):
 </main>'''
 
 add("/services/", dict(path="/services/", locale="en", title="OdooClaw deployment and support",
-    desc="Have OdooClaw installed, configured and handed over on your own server. Remote deployment, training and support for Odoo 16, 17 and 18.",
+    desc="Have OdooClaw installed, configured and handed over on your own server. Remote deployment, training and support for Odoo 16, 17, 18 and 19.",
     hreflang_pair="/es/services/", active="services", og="/assets/img/og-services.png",
     schema=ld(bc([("Home", "/"), ("Services", "/services/")]))), services_body("en"), svc_css)
 add("/es/services/", dict(path="/es/services/", locale="es", title="Implantación y soporte de OdooClaw",
-    desc="Instalamos, configuramos y entregamos OdooClaw en tu propio servidor. Implantación remota, formación y soporte para Odoo 16, 17 y 18.",
+    desc="Instalamos, configuramos y entregamos OdooClaw en tu propio servidor. Implantación remota, formación y soporte para Odoo 16, 17, 18 y 19.",
     hreflang_pair="/services/", active="services", og="/assets/img/og-services.png",
     schema=ld(bc([("Inicio", "/es/"), ("Servicios", "/es/services/")]))), services_body("es"), svc_css)
 
@@ -770,7 +770,8 @@ for p in sorted(OUT):
     locs.append('  <url><loc>%s</loc><lastmod>%s</lastmod>%s</url>' % (href, TODAY, "".join(urls)))
 GENERATED["sitemap.xml"] = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n%s\n</urlset>' % "\n".join(locs)
 GENERATED["site.webmanifest"] = json.dumps({"name": "OdooClaw", "short_name": "OdooClaw",
-    "icons": [{"src": "/assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml"},
+    "icons": [{"src": "/icon.png", "sizes": "512x512", "type": "image/png"},
+              {"src": "/assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml"},
               {"src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}],
     "theme_color": "#FCFCFD", "background_color": "#FCFCFD", "display": "browser"})
 GENERATED["install.sh"] = """#!/usr/bin/env bash
@@ -810,7 +811,7 @@ for p, html in OUT.items():
     ph = re.findall(r"\{(?:home|docs|version|tool_count|server_count|stars)\}", html)
     if ph: errors.append("%s: %d unresolved placeholders %s" % (p, len(ph), sorted(set(ph))[:3]))
     for href in re.findall(r'href="(/[^"#?]*)"', html):
-        if href.startswith("/assets/") or href.startswith("/install.sh"): continue
+        if href.startswith("/assets/") or href.startswith("/install.sh") or href == "/icon.png": continue
         if href not in valid_paths: errors.append("%s: broken link %s" % (p, href))
     n = len(re.findall(r'href="#"(?! data-seek)', html))
     if n: errors.append("%s: %d placeholder links" % (p, n))

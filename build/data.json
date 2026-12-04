@@ -1,7 +1,10 @@
 {
-  "version": "v1.2.2",
+  "version": "v1.2.4",
   "tool_count": "134",
+  "own_tool_count": "44",
   "server_count": "6",
+  "go_packages": "50",
+  "module_tests": "38",
   "stars": "74",
   "year": "2026",
   "training_examples": "26,968",

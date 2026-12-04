@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OdooClaw: asistente de IA local para Odoo, sin nube</title>
-<meta name="description" content="Asistente de IA de código abierto para Odoo 16, 17 y 18. Pregunta en el chat, crea facturas de proveedor desde PDF y tus datos no salen de tu servidor.">
+<meta name="description" content="Asistente de IA de código abierto para Odoo 16, 17, 18 y 19. Pregunta en el chat, crea facturas de proveedor desde PDF y tus datos no salen de tu servidor.">
 <link rel="canonical" href="https://odooclaw.dev/es/">
     <link rel="alternate" hreflang="es" href="https://odooclaw.dev/es/">
     <link rel="alternate" hreflang="en" href="https://odooclaw.dev/">
@@ -12,16 +12,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OdooClaw">
 <meta property="og:title" content="OdooClaw: asistente de IA local para Odoo, sin nube">
-<meta property="og:description" content="Asistente de IA de código abierto para Odoo 16, 17 y 18. Pregunta en el chat, crea facturas de proveedor desde PDF y tus datos no salen de tu servidor.">
+<meta property="og:description" content="Asistente de IA de código abierto para Odoo 16, 17, 18 y 19. Pregunta en el chat, crea facturas de proveedor desde PDF y tus datos no salen de tu servidor.">
 <meta property="og:url" content="https://odooclaw.dev/es/">
 <meta property="og:image" content="https://odooclaw.dev/assets/img/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "OdooClaw", "applicationCategory": "BusinessApplication", "operatingSystem": "Linux, macOS", "softwareVersion": "v1.2.2", "license": "https://opensource.org/licenses/MIT", "url": "https://odooclaw.dev/es/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Funciona con Odoo 16, 17 y 18?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Cada versión tiene su propia rama del módulo de Odoo, con el modelo de canal que usa esa versión. Odoo 19 no forma parte de la versión actual."}}, {"@type": "Question", "name": "¿Necesito una GPU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Funciona en CPU: 20 tokens por segundo en un VPS de 1 vCPU y 72 en un N100. Una GPU lo hace más rápido, no posible."}}, {"@type": "Question", "name": "¿Sale algún dato de mi servidor?", "acceptedAnswer": {"@type": "Answer", "text": "No si usas un modelo local. El instalador no pide claves de API y el entorno no hace llamadas de inferencia hacia fuera. Solo descargas los modelos una vez."}}, {"@type": "Question", "name": "¿Puede crear y modificar registros o solo leer?", "acceptedAnswer": {"@type": "Answer", "text": "Las dos cosas, con los permisos del usuario que pregunta. Las operaciones destructivas se detienen hasta que alguien confirma, y ToolGuard valida cada llamada."}}, {"@type": "Question", "name": "¿Qué pasa cuando el OCR no está seguro?", "acceptedAnswer": {"@type": "Answer", "text": "Manda la factura a revisión con lo que sí ha leído. No inventa un total ni un proveedor. En nuestra prueba, 15 de 31 facturas reales pasaron de principio a fin."}}, {"@type": "Question", "name": "¿Qué modelo debería usar?", "acceptedAnswer": {"@type": "Answer", "text": "OdooClaw Light 1.2B para chat y llamadas a herramientas, OdooClaw Vision para PDFs. Si ya tienes un modelo, apunta la pasarela a él."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "El entorno es MIT y gratis. Pagas el servidor donde lo ejecutas y el tiempo de instalarlo. Si quieres que te lo instalemos, es un servicio."}}, {"@type": "Question", "name": "¿Cómo se actualiza?", "acceptedAnswer": {"@type": "Answer", "text": "Traes la etiqueta nueva, reconstruyes el entorno y reinicias la pasarela. Cada página de versión lista los cambios que rompen y cómo volver atrás."}}]}]}</script>
-<link rel="icon" type="image/svg+xml" href="/assets/img/icon.svg">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "OdooClaw", "applicationCategory": "BusinessApplication", "operatingSystem": "Linux, macOS", "softwareVersion": "v1.2.4", "license": "https://opensource.org/licenses/MIT", "url": "https://odooclaw.dev/es/"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Funciona con Odoo 16, 17, 18 y 19?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Cada versión tiene su propia rama del módulo de Odoo, `odooclaw_evolution`, con el modelo de canal que usa esa versión. Se instala desde odoo-addons."}}, {"@type": "Question", "name": "¿Necesito una GPU?", "acceptedAnswer": {"@type": "Answer", "text": "No. Funciona en CPU: 20 tokens por segundo en un VPS de 1 vCPU y 72 en un N100. Una GPU lo hace más rápido, no posible."}}, {"@type": "Question", "name": "¿Sale algún dato de mi servidor?", "acceptedAnswer": {"@type": "Answer", "text": "No si usas un modelo local. El instalador no pide claves de API y el entorno no hace llamadas de inferencia hacia fuera. Solo descargas los modelos una vez."}}, {"@type": "Question", "name": "¿Puede crear y modificar registros o solo leer?", "acceptedAnswer": {"@type": "Answer", "text": "Las dos cosas, con los permisos del usuario que pregunta. Las operaciones destructivas se detienen hasta que alguien confirma, y ToolGuard valida cada llamada."}}, {"@type": "Question", "name": "¿Qué pasa cuando el OCR no está seguro?", "acceptedAnswer": {"@type": "Answer", "text": "Manda la factura a revisión con lo que sí ha leído. No inventa un total ni un proveedor. En nuestra prueba, 15 de 31 facturas reales pasaron de principio a fin."}}, {"@type": "Question", "name": "¿Qué modelo debería usar?", "acceptedAnswer": {"@type": "Answer", "text": "OdooClaw Light 1.2B para chat y llamadas a herramientas, OdooClaw Vision para PDFs. Si ya tienes un modelo, apunta la pasarela a él."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "El entorno es MIT y gratis. Pagas el servidor donde lo ejecutas y el tiempo de instalarlo. Si quieres que te lo instalemos, es un servicio."}}, {"@type": "Question", "name": "¿Cómo se actualiza?", "acceptedAnswer": {"@type": "Answer", "text": "Traes la etiqueta nueva, reconstruyes el entorno y reinicias la pasarela. Cada página de versión lista los cambios que rompen y cómo volver atrás."}}]}]}</script>
+<link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
     <link rel="preload" href="/assets/fonts/inter-tight-400700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -249,7 +249,7 @@ table.table { overflow-wrap: anywhere; }
     <div class="container">
       <div class="hero__grid">
         <div>
-          <p class="eyebrow">Código abierto · Sin nube · Odoo 16, 17 y 18</p>
+          <p class="eyebrow">Código abierto · Sin nube · Odoo 16, 17, 18 y 19</p>
           <h1 class="display">El asistente de Odoo que corre en tu propio servidor</h1>
           <p class="lead">Pregunta en el chat de Odoo. Lee facturas, crea facturas de proveedor y responde con los permisos del usuario que pregunta. Sin nube y sin suscripción.</p>
 
@@ -327,8 +327,9 @@ table.table { overflow-wrap: anywhere; }
       </div>
 
       <div class="proof-strip">
-        <div class="proof-strip__item"><b>Odoo 16 · 17 · 18</b></div>
+        <div class="proof-strip__item"><b>Odoo 16 · 17 · 18 · 19</b></div>
         <div class="proof-strip__item"><b class="num">134</b> herramientas MCP</div>
+        <div class="proof-strip__item"><b class="num">44</b> herramientas del motor</div>
         <div class="proof-strip__item"><b class="num">6</b> servidores MCP</div>
         <div class="proof-strip__item">Modelos de menos de <b>1 GB</b></div>
         <div class="proof-strip__item"><b class="num">20</b> tok/s en un VPS de 1 vCPU</div>
@@ -432,6 +433,42 @@ table.table { overflow-wrap: anywhere; }
           <a class="link-arrow card__link" href="/docs/voice/">Funciones de voz
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3b. EVOLUTION + SELF-IMPROVEMENT ============ -->
+  <section class="section" id="evolution">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Evolución</p>
+        <h2 style="margin-top:16px">Amplía tu Odoo y apunta lo que aprende</h2>
+        <p class="lead" style="margin-top:12px">Dos novedades de la v1.2.4: un módulo que deja al asistente cambiar Odoo, y un núcleo que guarda sus propios procedimientos como skills versionadas.</p>
+      </div>
+
+      <div class="cards cards--3" style="margin-top:40px">
+        <article class="card">
+          <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3.5 7.5v9L12 21l8.5-4.5v-9" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 12v9" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <h3 class="card__title">OdooClaw Evolution, como módulo de Odoo</h3>
+          <p class="card__body">Un módulo, <code>odooclaw_evolution</code>, para Odoo 16.0, 17.0, 18.0 y 19.0, con traducción es_ES e icono propio: se instala desde odoo-addons y el asistente puede añadir campos, vistas, informes, reglas de acceso y automatizaciones a tu base de datos sin que nadie escriba XML.</p>
+          <a class="link-arrow card__link" href="/es/docs/install/">Instalar el módulo
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="card">
+          <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 3 4 13h6l-1 8 9-10h-6l1-8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+          <h3 class="card__title">Escribe y versiona sus propias skills</h3>
+          <p class="card__body">Cuando resuelve un procedimiento lo guarda con <code>skill_write</code>, lo revisa con <code>skill_patch</code> y puede deshacerlo con <code>skill_rollback</code>. Cada versión queda en SQLite, el prompt lleva una línea por skill y el modo <code>auto</code> o <code>propose</code> decide quién aprueba el cambio.</p>
+          <a class="link-arrow card__link" href="/changelog/v1-2-3/">Leer las notas de la v1.2.3
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+      </div>
+
+      <div class="proof-strip" style="margin-top:48px">
+        <div class="proof-strip__item"><b class="num">44</b> herramientas del motor</div>
+        <div class="proof-strip__item"><b class="num">134</b> herramientas MCP</div>
+        <div class="proof-strip__item"><b class="num">50</b> paquetes Go en verde</div>
+        <div class="proof-strip__item"><b class="num">38</b> tests del módulo por versión de Odoo</div>
       </div>
     </div>
   </section>
@@ -643,7 +680,7 @@ table.table { overflow-wrap: anywhere; }
         <p class="tagline__line">Tus datos. Tu hardware.</p>
         <p class="tagline__line tagline__line--accent"><b>Sin suscripciones.</b> Sin nube.</p>
         <div class="tagline__foot">
-          <span>Odoo 16 · 17 · 18</span>
+          <span>Odoo 16 · 17 · 18 · 19</span>
           <span>Entorno MIT</span>
           <span>Autoalojado</span>
           <span>Listo para air gap</span>
@@ -723,8 +760,8 @@ table.table { overflow-wrap: anywhere; }
         </div>
         <div class="faq">
           <details class="faq__item" open>
-            <summary>¿Funciona con Odoo 16, 17 y 18?</summary>
-            <div class="faq__answer"><p>Sí. Cada versión tiene su propia rama del módulo de Odoo, con el modelo de canal que usa esa versión. Odoo 19 no forma parte de la versión actual.</p></div>
+            <summary>¿Funciona con Odoo 16, 17, 18 y 19?</summary>
+            <div class="faq__answer"><p>Sí. Cada versión tiene su propia rama del módulo de Odoo, <code>odooclaw_evolution</code>, con el modelo de canal que usa esa versión. Se instala desde odoo-addons.</p></div>
           </details>
           <details class="faq__item">
             <summary>¿Necesito una GPU?</summary>

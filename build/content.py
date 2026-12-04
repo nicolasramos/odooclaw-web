@@ -802,7 +802,7 @@ body=f'''
     <ul>
       <li><b>Issues</b> at <a href="https://github.com/nicolasramos/odooclaw/issues" data-outbound>nicolasramos/odooclaw</a>: one failing turn, one log excerpt, your Odoo version.</li>
       <li><b>The runtime</b> is one repository, one main branch. <a href="https://github.com/nicolasramos/odooclaw/blob/main/CONTRIBUTING.md" data-outbound>CONTRIBUTING.md</a> holds the details.</li>
-      <li><b>The Odoo modules</b> keep one branch per Odoo version (16.0, 17.0, 18.0). Fix forward on the newest branch that applies.</li>
+      <li><b>The Odoo modules</b> keep one branch per Odoo version (16.0, 17.0, 18.0, 19.0). Fix forward on the newest branch that applies.</li>
       <li><b>The MCP tools</b> live in <a href="https://github.com/nicolasramos/odooclaw-mcp" data-outbound>odooclaw-mcp</a>. New tools ship with their schema and a test.</li>
     </ul>
     <p {S}>See the <a href="/roadmap/">roadmap</a> for what is already in motion.</p>
@@ -821,7 +821,7 @@ body=f'''
     <h2>In motion</h2>
     <ul>
       <li>Widening the invoice benchmark beyond the current 31 real invoices, and publishing the failures as well as the passes.</li>
-      <li>Odoo 19 module work: the branch exists, and no support is claimed until a release says so.</li>
+      <li>Odoo 19 module work: <code>odooclaw_evolution</code> ships for 16.0, 17.0, 18.0 and 19.0, with 38 tests per version.</li>
       <li>Tool catalogue descriptions: the registry ships names today, descriptions are being written per domain.</li>
     </ul>
     <h2>Next candidates</h2>

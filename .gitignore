@@ -1,3 +1,7 @@
 dist/
 qa/
 .DS_Store
+._*
+@eaDir/
+.astro/
+__pycache__/

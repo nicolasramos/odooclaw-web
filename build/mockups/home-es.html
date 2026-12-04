@@ -171,7 +171,7 @@
     <div class="container">
       <div class="hero__grid">
         <div>
-          <p class="eyebrow">Código abierto · Sin nube · Odoo 16, 17 y 18</p>
+          <p class="eyebrow">Código abierto · Sin nube · Odoo 16, 17, 18 y 19</p>
           <h1 class="display">El asistente de Odoo que corre en tu propio servidor</h1>
           <p class="lead">Pregunta en el chat de Odoo. Lee facturas, crea facturas de proveedor y responde con los permisos del usuario que pregunta. Sin nube y sin suscripción.</p>
 
@@ -249,8 +249,9 @@
       </div>
 
       <div class="proof-strip">
-        <div class="proof-strip__item"><b>Odoo 16 · 17 · 18</b></div>
+        <div class="proof-strip__item"><b>Odoo 16 · 17 · 18 · 19</b></div>
         <div class="proof-strip__item"><b class="num">134</b> herramientas MCP</div>
+        <div class="proof-strip__item"><b class="num">44</b> herramientas del motor</div>
         <div class="proof-strip__item"><b class="num">6</b> servidores MCP</div>
         <div class="proof-strip__item">Modelos de menos de <b>1 GB</b></div>
         <div class="proof-strip__item"><b class="num">20</b> tok/s en un VPS de 1 vCPU</div>
@@ -369,6 +370,42 @@
           <a class="link-arrow card__link" href="#">Funciones de voz
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3b. EVOLUTION + SELF-IMPROVEMENT ============ -->
+  <section class="section" id="evolution">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Evolución</p>
+        <h2 style="margin-top:16px">Amplía tu Odoo y apunta lo que aprende</h2>
+        <p class="lead" style="margin-top:12px">Dos novedades de la v1.2.4: un módulo que deja al asistente cambiar Odoo, y un núcleo que guarda sus propios procedimientos como skills versionadas.</p>
+      </div>
+
+      <div class="cards cards--3" style="margin-top:40px">
+        <article class="card">
+          <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3.5 7.5v9L12 21l8.5-4.5v-9" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 12v9" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <h3 class="card__title">OdooClaw Evolution, como módulo de Odoo</h3>
+          <p class="card__body">Un módulo, <code>odooclaw_evolution</code>, para Odoo 16.0, 17.0, 18.0 y 19.0, con traducción es_ES e icono propio: se instala desde odoo-addons y el asistente puede añadir campos, vistas, informes, reglas de acceso y automatizaciones a tu base de datos sin que nadie escriba XML.</p>
+          <a class="link-arrow card__link" href="/es/docs/install/">Instalar el módulo
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="card">
+          <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 3 4 13h6l-1 8 9-10h-6l1-8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+          <h3 class="card__title">Escribe y versiona sus propias skills</h3>
+          <p class="card__body">Cuando resuelve un procedimiento lo guarda con <code>skill_write</code>, lo revisa con <code>skill_patch</code> y puede deshacerlo con <code>skill_rollback</code>. Cada versión queda en SQLite, el prompt lleva una línea por skill y el modo <code>auto</code> o <code>propose</code> decide quién aprueba el cambio.</p>
+          <a class="link-arrow card__link" href="/changelog/v1-2-3/">Leer las notas de la v1.2.3
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+      </div>
+
+      <div class="proof-strip" style="margin-top:48px">
+        <div class="proof-strip__item"><b class="num">44</b> herramientas del motor</div>
+        <div class="proof-strip__item"><b class="num">134</b> herramientas MCP</div>
+        <div class="proof-strip__item"><b class="num">50</b> paquetes Go en verde</div>
+        <div class="proof-strip__item"><b class="num">38</b> tests del módulo por versión de Odoo</div>
       </div>
     </div>
   </section>
@@ -580,7 +617,7 @@
         <p class="tagline__line">Tus datos. Tu hardware.</p>
         <p class="tagline__line tagline__line--accent"><b>Sin suscripciones.</b> Sin nube.</p>
         <div class="tagline__foot">
-          <span>Odoo 16 · 17 · 18</span>
+          <span>Odoo 16 · 17 · 18 · 19</span>
           <span>Entorno MIT</span>
           <span>Autoalojado</span>
           <span>Listo para air gap</span>
@@ -660,8 +697,8 @@
         </div>
         <div class="faq">
           <details class="faq__item" open>
-            <summary>¿Funciona con Odoo 16, 17 y 18?</summary>
-            <div class="faq__answer"><p>Sí. Cada versión tiene su propia rama del módulo de Odoo, con el modelo de canal que usa esa versión. Odoo 19 no forma parte de la versión actual.</p></div>
+            <summary>¿Funciona con Odoo 16, 17, 18 y 19?</summary>
+            <div class="faq__answer"><p>Sí. Cada versión tiene su propia rama del módulo de Odoo, <code>odooclaw_evolution</code>, con el modelo de canal que usa esa versión. Se instala desde odoo-addons.</p></div>
           </details>
           <details class="faq__item">
             <summary>¿Necesito una GPU?</summary>

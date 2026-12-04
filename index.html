@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OdooClaw: local AI assistant for Odoo, no cloud</title>
-<meta name="description" content="Open source AI assistant for Odoo 16, 17 and 18. Ask in Discuss, create vendor bills from PDFs and keep every record on your own hardware. No subscription.">
+<meta name="description" content="Open source AI assistant for Odoo 16, 17, 18 and 19. Ask in Discuss, create vendor bills from PDFs and keep every record on your own hardware. No subscription.">
 <link rel="canonical" href="https://odooclaw.dev/">
     <link rel="alternate" hreflang="en" href="https://odooclaw.dev/">
     <link rel="alternate" hreflang="es" href="https://odooclaw.dev/es/">
@@ -12,16 +12,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OdooClaw">
 <meta property="og:title" content="OdooClaw: local AI assistant for Odoo, no cloud">
-<meta property="og:description" content="Open source AI assistant for Odoo 16, 17 and 18. Ask in Discuss, create vendor bills from PDFs and keep every record on your own hardware. No subscription.">
+<meta property="og:description" content="Open source AI assistant for Odoo 16, 17, 18 and 19. Ask in Discuss, create vendor bills from PDFs and keep every record on your own hardware. No subscription.">
 <meta property="og:url" content="https://odooclaw.dev/">
 <meta property="og:image" content="https://odooclaw.dev/assets/img/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "OdooClaw", "applicationCategory": "BusinessApplication", "operatingSystem": "Linux, macOS", "softwareVersion": "v1.2.2", "license": "https://opensource.org/licenses/MIT", "url": "https://odooclaw.dev/", "codeRepository": "https://github.com/nicolasramos/odooclaw", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "Organization", "name": "OdooClaw", "url": "https://odooclaw.dev/", "sameAs": ["https://github.com/nicolasramos/odooclaw", "https://huggingface.co/nicolasramos"], "contactPoint": {"@type": "ContactPoint", "email": "hola@nicolasramos.es", "contactType": "customer support"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work with Odoo 16, 17 and 18?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each version has its own branch of the Odoo module, with the channel model that version uses. Odoo 19 is not part of the current release."}}, {"@type": "Question", "name": "Do I need a GPU?", "acceptedAnswer": {"@type": "Answer", "text": "No. It runs on CPU: 20 tokens per second on a 1 vCPU VPS, 72 on an N100. A GPU makes it faster, not possible."}}, {"@type": "Question", "name": "Does any data leave my server?", "acceptedAnswer": {"@type": "Answer", "text": "Not when you run a local model. The installer needs no API keys, and the runtime makes no outbound calls for inference. You only download the models once."}}, {"@type": "Question", "name": "Can it create and modify records, or only read?", "acceptedAnswer": {"@type": "Answer", "text": "Both, with the permissions of the user who asked. Destructive operations stop until someone confirms, and ToolGuard validates every call."}}, {"@type": "Question", "name": "What happens when the OCR is not sure?", "acceptedAnswer": {"@type": "Answer", "text": "It sends the invoice to review with what it did read. It does not invent a total or a supplier. In our benchmark, 15 of 31 real invoices went through end to end."}}, {"@type": "Question", "name": "Which model should I use?", "acceptedAnswer": {"@type": "Answer", "text": "OdooClaw Light 1.2B for chat and tool calls, OdooClaw Vision for PDFs. If you already run a model, point the gateway at it."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The runtime is MIT and free. You pay for the server you run it on and the time to install it. If you want it deployed for you, that is a service."}}, {"@type": "Question", "name": "How do I upgrade?", "acceptedAnswer": {"@type": "Answer", "text": "Pull the new tag, rebuild the runtime and restart the gateway. Every release page lists breaking changes and the rollback."}}]}]}</script>
-<link rel="icon" type="image/svg+xml" href="/assets/img/icon.svg">
-<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "SoftwareApplication", "name": "OdooClaw", "applicationCategory": "BusinessApplication", "operatingSystem": "Linux, macOS", "softwareVersion": "v1.2.4", "license": "https://opensource.org/licenses/MIT", "url": "https://odooclaw.dev/", "codeRepository": "https://github.com/nicolasramos/odooclaw", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}, {"@type": "Organization", "name": "OdooClaw", "url": "https://odooclaw.dev/", "sameAs": ["https://github.com/nicolasramos/odooclaw", "https://huggingface.co/nicolasramos"], "contactPoint": {"@type": "ContactPoint", "email": "hola@nicolasramos.es", "contactType": "customer support"}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does it work with Odoo 16, 17, 18 and 19?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each version has its own branch of the Odoo module, `odooclaw_evolution`, with the channel model that version uses. Install it from odoo-addons."}}, {"@type": "Question", "name": "Do I need a GPU?", "acceptedAnswer": {"@type": "Answer", "text": "No. It runs on CPU: 20 tokens per second on a 1 vCPU VPS, 72 on an N100. A GPU makes it faster, not possible."}}, {"@type": "Question", "name": "Does any data leave my server?", "acceptedAnswer": {"@type": "Answer", "text": "Not when you run a local model. The installer needs no API keys, and the runtime makes no outbound calls for inference. You only download the models once."}}, {"@type": "Question", "name": "Can it create and modify records, or only read?", "acceptedAnswer": {"@type": "Answer", "text": "Both, with the permissions of the user who asked. Destructive operations stop until someone confirms, and ToolGuard validates every call."}}, {"@type": "Question", "name": "What happens when the OCR is not sure?", "acceptedAnswer": {"@type": "Answer", "text": "It sends the invoice to review with what it did read. It does not invent a total or a supplier. In our benchmark, 15 of 31 real invoices went through end to end."}}, {"@type": "Question", "name": "Which model should I use?", "acceptedAnswer": {"@type": "Answer", "text": "OdooClaw Light 1.2B for chat and tool calls, OdooClaw Vision for PDFs. If you already run a model, point the gateway at it."}}, {"@type": "Question", "name": "What does it cost?", "acceptedAnswer": {"@type": "Answer", "text": "The runtime is MIT and free. You pay for the server you run it on and the time to install it. If you want it deployed for you, that is a service."}}, {"@type": "Question", "name": "How do I upgrade?", "acceptedAnswer": {"@type": "Answer", "text": "Pull the new tag, rebuild the runtime and restart the gateway. Every release page lists breaking changes and the rollback."}}]}]}</script>
+<link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
     <link rel="preload" href="/assets/fonts/inter-tight-400700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
 <link rel="stylesheet" href="/assets/css/tokens.css">
@@ -249,7 +249,7 @@ table.table { overflow-wrap: anywhere; }
     <div class="container">
       <div class="hero__grid">
         <div>
-          <p class="eyebrow">Open source · No cloud · Odoo 16, 17 and 18</p>
+          <p class="eyebrow">Open source · No cloud · Odoo 16, 17, 18 and 19</p>
           <h1 class="display">The Odoo assistant that runs on your own hardware</h1>
           <p class="lead">Ask in Odoo Discuss. It reads invoices, creates vendor bills and answers with the permissions of the user who asked. No cloud, no subscription.</p>
 
@@ -327,8 +327,9 @@ table.table { overflow-wrap: anywhere; }
       </div>
 
       <div class="proof-strip">
-        <div class="proof-strip__item"><b>Odoo 16 · 17 · 18</b></div>
+        <div class="proof-strip__item"><b>Odoo 16 · 17 · 18 · 19</b></div>
         <div class="proof-strip__item"><b class="num">134</b> MCP tools</div>
+        <div class="proof-strip__item"><b class="num">44</b> engine tools</div>
         <div class="proof-strip__item"><b class="num">6</b> MCP servers</div>
         <div class="proof-strip__item">Under <b>1 GB</b> of models</div>
         <div class="proof-strip__item"><b class="num">20</b> tok/s on a 1 vCPU VPS</div>
@@ -432,6 +433,42 @@ table.table { overflow-wrap: anywhere; }
           <a class="link-arrow card__link" href="/docs/voice/">Voice features
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3b. EVOLUTION + SELF-IMPROVEMENT ============ -->
+  <section class="section" id="evolution">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Evolution</p>
+        <h2 style="margin-top:16px">It extends your Odoo, and it writes down what it learns</h2>
+        <p class="lead" style="margin-top:12px">Two additions in v1.2.4: a module that lets the assistant change Odoo itself, and a core that keeps its own procedures as versioned skills.</p>
+      </div>
+
+      <div class="cards cards--3" style="margin-top:40px">
+        <article class="card">
+          <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 3.5 7.5 12 12l8.5-4.5L12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3.5 7.5v9L12 21l8.5-4.5v-9" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M12 12v9" stroke="currentColor" stroke-width="1.5"/></svg></span>
+          <h3 class="card__title">OdooClaw Evolution, as an Odoo module</h3>
+          <p class="card__body">One module, <code>odooclaw_evolution</code>, for Odoo 16.0, 17.0, 18.0 and 19.0, with Spanish translation and its own icon: install it from odoo-addons and the assistant can add fields, views, reports, ACL rules and automations to your database without anyone writing XML.</p>
+          <a class="link-arrow card__link" href="/docs/install/">Install the module
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+
+        <article class="card">
+          <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 3 4 13h6l-1 8 9-10h-6l1-8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+          <h3 class="card__title">It writes and versions its own skills</h3>
+          <p class="card__body">When it works out a procedure it saves it with <code>skill_write</code>, revises it with <code>skill_patch</code> and can undo with <code>skill_rollback</code>. Every version stays in SQLite, the prompt carries one line per skill, and <code>auto</code> or <code>propose</code> decides who approves a change.</p>
+          <a class="link-arrow card__link" href="/changelog/v1-2-3/">Read the v1.2.3 notes
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </article>
+      </div>
+
+      <div class="proof-strip" style="margin-top:48px">
+        <div class="proof-strip__item"><b class="num">44</b> engine tools</div>
+        <div class="proof-strip__item"><b class="num">134</b> MCP tools</div>
+        <div class="proof-strip__item"><b class="num">50</b> Go packages green</div>
+        <div class="proof-strip__item"><b class="num">38</b> module tests per Odoo version</div>
       </div>
     </div>
   </section>
@@ -643,7 +680,7 @@ table.table { overflow-wrap: anywhere; }
         <p class="tagline__line">Your data. Your hardware.</p>
         <p class="tagline__line tagline__line--accent"><b>No subscriptions.</b> No cloud.</p>
         <div class="tagline__foot">
-          <span>Odoo 16 · 17 · 18</span>
+          <span>Odoo 16 · 17 · 18 · 19</span>
           <span>MIT runtime</span>
           <span>Self hosted</span>
           <span>Air gap ready</span>
@@ -723,8 +760,8 @@ table.table { overflow-wrap: anywhere; }
         </div>
         <div class="faq">
           <details class="faq__item" open>
-            <summary>Does it work with Odoo 16, 17 and 18?</summary>
-            <div class="faq__answer"><p>Yes. Each version has its own branch of the Odoo module, with the channel model that version uses. Odoo 19 is not part of the current release.</p></div>
+            <summary>Does it work with Odoo 16, 17, 18 and 19?</summary>
+            <div class="faq__answer"><p>Yes. Each version has its own branch of the Odoo module, <code>odooclaw_evolution</code>, with the channel model that version uses. Install it from odoo-addons.</p></div>
           </details>
           <details class="faq__item">
             <summary>Do I need a GPU?</summary>
