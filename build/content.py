@@ -589,7 +589,6 @@ def legal_body(en, which):
     <ul>
       <li>The site is static files. It sets no first-party cookies and runs no third-party analytics.</li>
       <li>The enquiry form on the services page sends what you type to the maintainer by email, and nowhere else. Until the form endpoint is live, it opens your own email client with the text prefilled.</li>
-      <li>The release-notes subscription stores the email you type for the purpose of sending release notes, and nothing else. One email per release.</li>
       <li>Server logs (IP, user agent, path) exist at the hosting provider's default retention and are not used for profiling.</li>
     </ul>
     <h2>The software</h2>
@@ -601,7 +600,6 @@ def legal_body(en, which):
     <ul>
       <li>El sitio son ficheros estáticos. No pone cookies propias ni usa analítica de terceros.</li>
       <li>El formulario de la página de servicios manda lo que escribes al mantenedor por correo, y a ningún otro sitio. Mientras el endpoint del formulario no esté activo, abre tu propio cliente de correo con el texto rellenado.</li>
-      <li>La suscripción a novedades guarda el correo que escribes solo para mandar novedades. Un correo por versión.</li>
       <li>Los registros del servidor (IP, user agent, ruta) existen con la retención por defecto del hosting y no se usan para perfiles.</li>
     </ul>
     <h2>El software</h2>

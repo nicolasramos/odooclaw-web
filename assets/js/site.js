@@ -7,7 +7,6 @@
 
   var ANALYTICS_ENDPOINT = ""; // e.g. "https://odooclaw.dev/api/event"
   var FORM_ENDPOINT = ""; // services enquiry, confirmed by the maintainer (IA D3)
-  var SUBSCRIBE_ENDPOINT = ""; // release notes mailing list
 
   function track(name, data) {
     try {
@@ -241,39 +240,6 @@
             });
         } else {
           mailtoFallback();
-        }
-      });
-    }
-
-    /* ---------- release notes subscribe ---------- */
-    var sub = document.getElementById("subscribe-form");
-    if (sub) {
-      sub.addEventListener("submit", function (e) {
-        e.preventDefault();
-        var email = sub.querySelector('input[type="email"]');
-        var status = sub.querySelector("[data-sub-status]");
-        var L = sub.getAttribute("data-locale") === "es";
-        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
-          if (status) { status.hidden = false; status.className = "form-status form-status--err"; status.textContent = L ? "Escribe un correo válido." : "Enter a valid email address."; }
-          email.focus();
-          return;
-        }
-        function done(via) {
-          track("subscribe_submit", { via: via });
-          if (status) {
-            status.hidden = false; status.className = "form-status form-status--ok";
-            status.textContent = via === "mailto"
-              ? (L ? "Tu cliente de correo está abierto con la solicitud lista. Un correo por versión, nada más." : "Your email client is open with the request ready to send. One email per release, nothing else.")
-              : (L ? "Listo. Un correo por versión, nada más." : "Done. One email per release, nothing else.");
-          }
-          sub.reset();
-        }
-        if (SUBSCRIBE_ENDPOINT) {
-          fetch(SUBSCRIBE_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: email.value }) })
-            .then(function (r) { if (!r.ok) throw new Error("x"); done("endpoint"); }, function () { done("mailto"); window.location.href = "mailto:hola@nicolasramos.es?subject=" + encodeURIComponent("Release notes subscription: " + email.value); });
-        } else {
-          window.location.href = "mailto:hola@nicolasramos.es?subject=" + encodeURIComponent("Release notes subscription: " + email.value);
-          done("mailto");
         }
       });
     }

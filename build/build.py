@@ -208,14 +208,6 @@ def fix_video(body):
         body = body.replace('href="#"><b>00:%s</b>' % t, 'href="#" data-seek="%s"><b>00:%s</b>' % (t, t))
     return body
 
-def fix_subscribe(body, locale):
-    body = body.replace('<div class="subscribe">', '<form id="subscribe-form" class="subscribe" data-locale="%s" action="mailto:hola@nicolasramos.es" method="post" novalidate>' % locale, 1)
-    body = body.replace('type="button">Subscribe', 'type="submit">Subscribe')
-    body = body.replace('type="button">Suscribirme', 'type="submit">Suscribirme')
-    body = re.sub(r'(<p class="micro"[^>]*>[^<]*</p>)\s*</div>(\s*</div>\s*<aside class="final__aside">)',
-                  r'<p class="form-status" data-sub-status hidden></p>\n            \1\n          </form>\2', body, count=1)
-    return body
-
 LINK_MAP_EN = [
     ('href="#">Read the architecture', 'href="/docs/architecture/">Read the architecture'),
     ('href="#">Read the security model', 'href="/docs/security/">Read the security model'),
@@ -261,7 +253,7 @@ def apply_map(body, pairs):
 
 # ---- home EN / ES
 hb, hcss = extract(home_html)
-hb = fix_video(fix_subscribe(hb, "en"))
+hb = fix_video(hb)
 hb = apply_map(hb, LINK_MAP_EN)
 hb = hb.replace('href="#">Install OdooClaw', 'href="/docs/install/">Install OdooClaw')
 hb = hb.replace('href="#">Watch the 45 second demo', 'href="#demo">Watch the 45 second demo')
@@ -281,7 +273,7 @@ add("/", dict(path="/", locale="en", title="OdooClaw: local AI assistant for Odo
     ), hb, hcss)
 
 eb, ecss = extract(home_es_html)
-eb = fix_video(fix_subscribe(eb, "es"))
+eb = fix_video(eb)
 eb = apply_map(eb, LINK_MAP_ES)
 eb = eb.replace('href="#">Instalar OdooClaw', 'href="/es/docs/install/">Instalar OdooClaw')
 eb = eb.replace('href="#">Ver la demo de 45 segundos', 'href="#demo">Ver la demo de 45 segundos')

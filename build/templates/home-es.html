@@ -119,9 +119,6 @@
   .final { padding-block: var(--section-y-lg); }
   .final__grid { display: grid; gap: clamp(32px, 5vw, 72px); grid-template-columns: 1fr; align-items: start; }
   @media (min-width: 940px) { .final__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); } }
-  .subscribe { display: grid; gap: var(--s-3); margin-top: var(--s-8); max-width: 420px; }
-  .subscribe__row { display: flex; gap: var(--s-2); }
-  .subscribe__row .input { flex: 1; }
   .final__aside { border-left: 1px solid var(--border-dark); padding-left: var(--s-6); }
   @media (max-width: 939px) { .final__aside { border-left: 0; padding-left: 0; border-top: 1px solid var(--border-dark); padding-top: var(--s-8); } }
 </style>
@@ -718,15 +715,6 @@
               </button>
             </div>
             <pre><span class="p">$</span> curl -fsSL https://odooclaw.dev/install.sh | bash</pre>
-          </div>
-
-          <div class="subscribe">
-            <label class="small" for="email" style="color:var(--ink-300)">Recibe las novedades por correo</label>
-            <div class="subscribe__row">
-              <input class="input" id="email" type="email" placeholder="you@company.com" autocomplete="email">
-              <button class="btn btn--primary" type="button">Suscribirme</button>
-            </div>
-            <p class="micro" style="color:var(--ink-400)">Un correo por versión. Sin seguimiento y sin compartir datos.</p>
           </div>
         </div>
 
