@@ -75,11 +75,11 @@ def doc_nav(locale, active):
     if locale == "en":
         groups = [
             ("Get started", [("Install", "/docs/install/"), ("Quickstart", "/docs/quickstart/"), ("Upgrade", "/docs/upgrade/")]),
-            ("Concepts", [("Architecture", "/docs/architecture/"), ("Models", "/docs/models/"), ("Security", "/docs/security/"), ("Memory", "/docs/memory/"), ("Proactive assistance", "/docs/proactive/")]),
+            ("Concepts", [("Architecture", "/docs/architecture/"), ("Models", "/docs/models/"), ("Agents and routing", "/docs/agents/"), ("Security", "/docs/security/"), ("Memory", "/docs/memory/"), ("Proactive assistance", "/docs/proactive/")]),
             ("Tools", [("Tool catalogue", "/docs/tools/"), ("Accounting", "/docs/tools/accounting/"), ("Inventory", "/docs/tools/inventory/"), ("Workforce", "/docs/tools/workforce/"), ("Views and reports", "/docs/tools/views-reports/")]),
             ("Documents", [("Invoice OCR", "/docs/ocr/")]),
-            ("Integrations", [("Channels", "/docs/channels/"), ("MCP server", "/docs/mcp/"), ("Voice", "/docs/voice/"), ("Browser copilot", "/docs/browser-copilot/")]),
-            ("Operating", [("Configuration", "/docs/configuration/"), ("Commands", "/docs/commands/"), ("Operations", "/docs/operations/")]),
+            ("Integrations", [("Channels", "/docs/channels/"), ("Skills", "/docs/skills/"), ("MCP server", "/docs/mcp/"), ("Voice", "/docs/voice/"), ("Browser copilot", "/docs/browser-copilot/")]),
+            ("Operating", [("Configuration", "/docs/configuration/"), ("Configuration reference", "/docs/config-reference/"), ("Commands", "/docs/commands/"), ("Operations", "/docs/operations/"), ("Scheduling", "/docs/scheduling/"), ("Tools configuration", "/docs/tools-config/"), ("Launcher", "/docs/launcher/")]),
             ("Help", [("Troubleshooting", "/docs/troubleshooting/"), ("FAQ", "/faq/"), ("Contributing", "/contributing/")]),
         ]
     else:
@@ -88,6 +88,7 @@ def doc_nav(locale, active):
             ("Conceptos", [("Arquitectura", "/es/docs/architecture/"), ("Modelos", "/es/docs/models/"), ("Seguridad", "/es/docs/security/"), ("Memoria", "/docs/memory/"), ("Asistencia proactiva", "/docs/proactive/")]),
             ("Integraciones", [("Canales", "/es/docs/channels/"), ("Servidor MCP", "/docs/mcp/"), ("Voz", "/docs/voice/")]),
             ("Ejecución", [("Comandos", "/es/docs/commands/"), ("Operación", "/es/docs/operations/")]),
+            ("Referencia (inglés)", [("Configuración completa", "/docs/config-reference/"), ("Agentes y enrutado", "/docs/agents/"), ("Skills", "/docs/skills/"), ("Programación", "/docs/scheduling/"), ("Herramientas", "/docs/tools-config/"), ("Launcher", "/docs/launcher/")]),
             ("Documentos", [("OCR de facturas", "/es/docs/ocr/")]),
             ("Ayuda", [("Solución de problemas", "/docs/troubleshooting/"), ("FAQ", "/es/faq/")]),
         ]
@@ -654,6 +655,20 @@ for base, mod, crumb_en, crumb_es in [
     add(p_es, dict(path=p_es, locale="es", title=d["title"], desc=d["desc"], hreflang_pair=p_en, active="docs",
                    og="/assets/img/og-docs.png", schema=ld(techarticle(), bc([("Inicio", "/es/"), ("Docs", "/es/docs/"), (crumb_es, p_es)]))),
         doc_page("es", p_es, crumb_es, d["h1"], d["lead"], d["main"]), "")
+
+for base, mod, crumb in [
+    ("config-reference", C.CFR, "Configuration reference"),
+    ("agents", C.AGT, "Agents and routing"),
+    ("skills", C.SKL, "Skills"),
+    ("scheduling", C.SCH, "Scheduling"),
+    ("tools-config", C.TCF, "Tools configuration"),
+    ("launcher", C.LCH, "Launcher"),
+]:
+    p_en = "/docs/%s/" % base
+    d = mod["en"]
+    add(p_en, dict(path=p_en, locale="en", title=d["title"], desc=d["desc"], active="docs",
+                   og="/assets/img/og-docs.png", schema=ld(techarticle(), bc([("Home", "/"), ("Docs", "/docs/"), (crumb, p_en)]))),
+        doc_page("en", p_en, crumb, d["h1"], d["lead"], d["main"]), "")
 
 add("/docs/configuration/", dict(path="/docs/configuration/", locale="en", title=C.CFG["title"], desc=C.CFG["desc"],
     active="docs", schema=ld(techarticle(), bc([("Home", "/"), ("Docs", "/docs/"), ("Configuration", "/docs/configuration/")]))),

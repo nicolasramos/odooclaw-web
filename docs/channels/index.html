@@ -146,6 +146,7 @@ table.table { overflow-wrap: anywhere; }
     <ul>
       <li><a href="/docs/architecture/">Architecture</a></li>
       <li><a href="/docs/models/">Models</a></li>
+      <li><a href="/docs/agents/">Agents and routing</a></li>
       <li><a href="/docs/security/">Security</a></li>
       <li><a href="/docs/memory/">Memory</a></li>
       <li><a href="/docs/proactive/">Proactive assistance</a></li>
@@ -171,6 +172,7 @@ table.table { overflow-wrap: anywhere; }
     <div class="doc-side__label">Integrations</div>
     <ul>
       <li><a href="/docs/channels/" class="doc-side__current" aria-current="page">Channels</a></li>
+      <li><a href="/docs/skills/">Skills</a></li>
       <li><a href="/docs/mcp/">MCP server</a></li>
       <li><a href="/docs/voice/">Voice</a></li>
       <li><a href="/docs/browser-copilot/">Browser copilot</a></li>
@@ -180,8 +182,12 @@ table.table { overflow-wrap: anywhere; }
     <div class="doc-side__label">Operating</div>
     <ul>
       <li><a href="/docs/configuration/">Configuration</a></li>
+      <li><a href="/docs/config-reference/">Configuration reference</a></li>
       <li><a href="/docs/commands/">Commands</a></li>
       <li><a href="/docs/operations/">Operations</a></li>
+      <li><a href="/docs/scheduling/">Scheduling</a></li>
+      <li><a href="/docs/tools-config/">Tools configuration</a></li>
+      <li><a href="/docs/launcher/">Launcher</a></li>
     </ul>
   </div>
   <div class="doc-side__group">
@@ -206,6 +212,7 @@ table.table { overflow-wrap: anywhere; }
     <a href="/docs/upgrade/">Upgrade</a>
     <a href="/docs/architecture/">Architecture</a>
     <a href="/docs/models/">Models</a>
+    <a href="/docs/agents/">Agents and routing</a>
     <a href="/docs/security/">Security</a>
     <a href="/docs/memory/">Memory</a>
     <a href="/docs/proactive/">Proactive assistance</a>
@@ -216,12 +223,16 @@ table.table { overflow-wrap: anywhere; }
     <a href="/docs/tools/views-reports/">Views and reports</a>
     <a href="/docs/ocr/">Invoice OCR</a>
     <a href="/docs/channels/">Channels</a>
+    <a href="/docs/skills/">Skills</a>
     <a href="/docs/mcp/">MCP server</a>
     <a href="/docs/voice/">Voice</a>
     <a href="/docs/browser-copilot/">Browser copilot</a>
     <a href="/docs/configuration/">Configuration</a>
+    <a href="/docs/config-reference/">Configuration reference</a>
     <a href="/docs/commands/">Commands</a>
     <a href="/docs/operations/">Operations</a>
+    <a href="/docs/scheduling/">Scheduling</a>
+    <a href="/docs/tools-config/">Tools configuration</a>
     <a href="/docs/troubleshooting/">Troubleshooting</a>
     <a href="/faq/">FAQ</a>
     <a href="/contributing/">Contributing</a>
@@ -250,17 +261,46 @@ table.table { overflow-wrap: anywhere; }
   "allow_from": ["123456789"],
   "group_trigger": { "mention_only": true }
 }</pre></div>
-    <h2 id="others">The other channels</h2>
-    <table>
-      <thead><tr><th>Channel</th><th>What it needs</th></tr></thead>
-      <tbody>
-        <tr><td>Discord</td><td>Bot token, Message Content Intent enabled, invitation to the server</td></tr>
-        <tr><td>Slack</td><td>Socket Mode, app token (<code>xapp-</code>) and bot token (<code>xoxb-</code>); no public URL</td></tr>
-        <tr><td>WhatsApp</td><td>A bridge at <code>ws://localhost:3001</code>, or native mode with a QR scan</td></tr>
-        <tr><td>WeCom / Feishu / DingTalk</td><td>App credentials from each console; WeCom has three variants</td></tr>
-        <tr><td>LINE / QQ / OneBot</td><td>LINE needs public HTTPS; QQ and OneBot use their own gateway</td></tr>
-      </tbody>
-    </table>
+    <h2 id="others">Discord</h2>
+    <p>Create an application in the Discord developer portal, add a bot, copy the token, enable <b>Message Content Intent</b> and invite it with the <code>bot</code> scope.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"discord": {
+  "enabled": true,
+  "token": "YOUR_DISCORD_BOT_TOKEN",
+  "group_trigger": { "mention_only": true }
+}</pre></div>
+    <h2 id="slack">Slack</h2>
+    <p>Socket Mode, so no public URL. Create the app, enable Socket Mode, generate the app token, install the app and copy the bot token.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"slack": {
+  "enabled": true,
+  "bot_token": "xoxb-...",
+  "app_token": "xapp-..."
+}</pre></div>
+    <h2 id="whatsapp">WhatsApp</h2>
+    <p>Two backends: a bridge you run, or native mode with a QR scan.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"whatsapp": {
+  "enabled": true,
+  "use_native": false,
+  "bridge_url": "ws://localhost:3001"
+}
+// native mode:
+"whatsapp": {
+  "enabled": true,
+  "use_native": true,
+  "session_store_path": "~/.odooclaw/whatsapp.db"
+}</pre></div>
+    <p>Native mode needs a binary built with <code>make build-whatsapp-native</code>; the default build logs that native WhatsApp is not compiled in. The session lives in SQLite and survives restarts.</p>
+    <h2 id="wecom">WeCom, Feishu, DingTalk</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"wecom":       { "enabled": true, "token": "...", "encoding_aes_key": "...", "webhook_url": "..." },
+"wecom_app":   { "enabled": true, "corp_id": "...", "corp_secret": "...", "agent_id": 1000002, "token": "...", "encoding_aes_key": "..." },
+"wecom_aibot": { "enabled": true, "token": "...", "encoding_aes_key": "...", "max_steps": 5 },
+"feishu":      { "enabled": true, "app_id": "cli_...", "app_secret": "...", "encrypt_key": "...", "verification_token": "..." },
+"dingtalk":    { "enabled": true, "client_id": "...", "client_secret": "..." }</pre></div>
+    <h2 id="more">LINE, QQ, OneBot, MaixCam</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"line":    { "enabled": true, "channel_secret": "...", "channel_access_token": "...", "webhook_path": "/webhook/line" },
+"qq":      { "enabled": true, "app_id": "...", "app_secret": "..." },
+"onebot":  { "enabled": true, "ws_url": "ws://127.0.0.1:6700", "reconnect_interval": 5 },
+"maixcam": { "enabled": true, "host": "192.168.1.50", "port": 8080 }</pre></div>
+    <p>LINE needs a public HTTPS endpoint pointing at <code>webhook_path</code>. The other three are for self-hosted gateways and hardware demos; <code>maixcam</code> has no authentication beyond <code>allow_from</code>.</p>
     <h2 id="models">A different model per channel</h2>
     <p>Bindings route traffic to an agent, and each agent can carry its own model and workspace. The routing rules are on <a href="/docs/architecture/">the architecture page</a>; the full reference, with every key and the troubleshooting table, is <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/CHANNELS.md" rel="noopener">docs/CHANNELS.md</a> in the repository.</p>
       </div>

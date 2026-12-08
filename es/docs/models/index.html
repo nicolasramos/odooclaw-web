@@ -167,6 +167,17 @@ table.table { overflow-wrap: anywhere; }
     </ul>
   </div>
   <div class="doc-side__group">
+    <div class="doc-side__label">Referencia (inglés)</div>
+    <ul>
+      <li><a href="/docs/config-reference/">Configuración completa</a></li>
+      <li><a href="/docs/agents/">Agentes y enrutado</a></li>
+      <li><a href="/docs/skills/">Skills</a></li>
+      <li><a href="/docs/scheduling/">Programación</a></li>
+      <li><a href="/docs/tools-config/">Herramientas</a></li>
+      <li><a href="/docs/launcher/">Launcher</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
     <div class="doc-side__label">Documentos</div>
     <ul>
       <li><a href="/es/docs/ocr/">OCR de facturas</a></li>
@@ -201,6 +212,12 @@ table.table { overflow-wrap: anywhere; }
     <a href="/docs/voice/">Voz</a>
     <a href="/es/docs/commands/">Comandos</a>
     <a href="/es/docs/operations/">Operación</a>
+    <a href="/docs/config-reference/">Configuración completa</a>
+    <a href="/docs/agents/">Agentes y enrutado</a>
+    <a href="/docs/skills/">Skills</a>
+    <a href="/docs/scheduling/">Programación</a>
+    <a href="/docs/tools-config/">Herramientas</a>
+    <a href="/docs/launcher/">Launcher</a>
     <a href="/es/docs/ocr/">OCR de facturas</a>
     <a href="/docs/troubleshooting/">Solución de problemas</a>
     <a href="/es/faq/">FAQ</a>
@@ -227,7 +244,8 @@ table.table { overflow-wrap: anywhere; }
     <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw status
 <span class="p">$</span> odooclaw agent -m "hola"
 <span class="p">$</span> curl -s http://127.0.0.1:8082/v1/models</pre></div>
-    <p>Para probar un modelo sin tocar el de por defecto: <code>odooclaw agent -m "hola" --model &lt;alias&gt;</code>. Dos entradas con el mismo <code>model_name</code> se reparten en round-robin, útil para dos claves o dos servidores idénticos.</p>
+    <p>Para probar un modelo sin tocar el de por defecto: <code>odooclaw agent -m "hola" --model &lt;alias&gt;</code>. Dos entradas con el mismo <code>model_name</code> se reparten en round-robin, útil para dos claves o dos servidores idénticos. <code>agents.defaults.model_fallbacks</code> lista los alias que se prueban en orden si el principal falla.</p>
+    <p>Proveedores con valores por defecto incluidos: OpenAI, Anthropic, DeepSeek, Gemini, Qwen, Moonshot, Groq, OpenRouter, NVIDIA, Cerebras, Volcengine, Zhipu, Mistral, Ollama y vLLM, más cualquier endpoint compatible con OpenAI mediante <code>api_base</code>.</p>
     <h2 id="vision">El modelo de visión</h2>
     <p>La lectura de facturas es un servidor MCP aparte. Su modelo se define en el entorno de ese servidor, no en <code>model_list</code>:</p>
     <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"ocr-invoice": {

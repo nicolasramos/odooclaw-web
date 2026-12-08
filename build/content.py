@@ -350,17 +350,46 @@ CHN = {
   "allow_from": ["123456789"],
   "group_trigger": { "mention_only": true }
 }</pre></div>
-    <h2 id="others">The other channels</h2>
-    <table>
-      <thead><tr><th>Channel</th><th>What it needs</th></tr></thead>
-      <tbody>
-        <tr><td>Discord</td><td>Bot token, Message Content Intent enabled, invitation to the server</td></tr>
-        <tr><td>Slack</td><td>Socket Mode, app token (<code>xapp-</code>) and bot token (<code>xoxb-</code>); no public URL</td></tr>
-        <tr><td>WhatsApp</td><td>A bridge at <code>ws://localhost:3001</code>, or native mode with a QR scan</td></tr>
-        <tr><td>WeCom / Feishu / DingTalk</td><td>App credentials from each console; WeCom has three variants</td></tr>
-        <tr><td>LINE / QQ / OneBot</td><td>LINE needs public HTTPS; QQ and OneBot use their own gateway</td></tr>
-      </tbody>
-    </table>
+    <h2 id="others">Discord</h2>
+    <p>Create an application in the Discord developer portal, add a bot, copy the token, enable <b>Message Content Intent</b> and invite it with the <code>bot</code> scope.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"discord": {
+  "enabled": true,
+  "token": "YOUR_DISCORD_BOT_TOKEN",
+  "group_trigger": { "mention_only": true }
+}</pre></div>
+    <h2 id="slack">Slack</h2>
+    <p>Socket Mode, so no public URL. Create the app, enable Socket Mode, generate the app token, install the app and copy the bot token.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"slack": {
+  "enabled": true,
+  "bot_token": "xoxb-...",
+  "app_token": "xapp-..."
+}</pre></div>
+    <h2 id="whatsapp">WhatsApp</h2>
+    <p>Two backends: a bridge you run, or native mode with a QR scan.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"whatsapp": {
+  "enabled": true,
+  "use_native": false,
+  "bridge_url": "ws://localhost:3001"
+}
+// native mode:
+"whatsapp": {
+  "enabled": true,
+  "use_native": true,
+  "session_store_path": "~/.odooclaw/whatsapp.db"
+}</pre></div>
+    <p>Native mode needs a binary built with <code>make build-whatsapp-native</code>; the default build logs that native WhatsApp is not compiled in. The session lives in SQLite and survives restarts.</p>
+    <h2 id="wecom">WeCom, Feishu, DingTalk</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"wecom":       { "enabled": true, "token": "...", "encoding_aes_key": "...", "webhook_url": "..." },
+"wecom_app":   { "enabled": true, "corp_id": "...", "corp_secret": "...", "agent_id": 1000002, "token": "...", "encoding_aes_key": "..." },
+"wecom_aibot": { "enabled": true, "token": "...", "encoding_aes_key": "...", "max_steps": 5 },
+"feishu":      { "enabled": true, "app_id": "cli_...", "app_secret": "...", "encrypt_key": "...", "verification_token": "..." },
+"dingtalk":    { "enabled": true, "client_id": "...", "client_secret": "..." }</pre></div>
+    <h2 id="more">LINE, QQ, OneBot, MaixCam</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"line":    { "enabled": true, "channel_secret": "...", "channel_access_token": "...", "webhook_path": "/webhook/line" },
+"qq":      { "enabled": true, "app_id": "...", "app_secret": "..." },
+"onebot":  { "enabled": true, "ws_url": "ws://127.0.0.1:6700", "reconnect_interval": 5 },
+"maixcam": { "enabled": true, "host": "192.168.1.50", "port": 8080 }</pre></div>
+    <p>LINE needs a public HTTPS endpoint pointing at <code>webhook_path</code>. The other three are for self-hosted gateways and hardware demos; <code>maixcam</code> has no authentication beyond <code>allow_from</code>.</p>
     <h2 id="models">A different model per channel</h2>
     <p>Bindings route traffic to an agent, and each agent can carry its own model and workspace. The routing rules are on <a href="/docs/architecture/">the architecture page</a>; the full reference, with every key and the troubleshooting table, is <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/CHANNELS.md" rel="noopener">docs/CHANNELS.md</a> in the repository.</p>'''),
  "es": dict(title="Canales: Telegram, Discord, Slack y WhatsApp",
@@ -387,17 +416,46 @@ CHN = {
   "allow_from": ["123456789"],
   "group_trigger": { "mention_only": true }
 }</pre></div>
-    <h2 id="others">El resto de canales</h2>
-    <table>
-      <thead><tr><th>Canal</th><th>Qué necesita</th></tr></thead>
-      <tbody>
-        <tr><td>Discord</td><td>Token de bot, Message Content Intent activado e invitación al servidor</td></tr>
-        <tr><td>Slack</td><td>Socket Mode, token de app (<code>xapp-</code>) y token de bot (<code>xoxb-</code>); sin URL pública</td></tr>
-        <tr><td>WhatsApp</td><td>Un puente en <code>ws://localhost:3001</code>, o modo nativo con escaneo de QR</td></tr>
-        <tr><td>WeCom / Feishu / DingTalk</td><td>Credenciales de cada consola; WeCom tiene tres variantes</td></tr>
-        <tr><td>LINE / QQ / OneBot</td><td>LINE exige HTTPS público; QQ y OneBot usan su propia pasarela</td></tr>
-      </tbody>
-    </table>
+    <h2 id="others">Discord</h2>
+    <p>Crea una aplicación en el portal de desarrolladores de Discord, añade un bot, copia el token, activa <b>Message Content Intent</b> e invítalo con el scope <code>bot</code>.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"discord": {
+  "enabled": true,
+  "token": "YOUR_DISCORD_BOT_TOKEN",
+  "group_trigger": { "mention_only": true }
+}</pre></div>
+    <h2 id="slack">Slack</h2>
+    <p>Socket Mode, así que no necesita URL pública. Crea la app, activa Socket Mode, genera el token de app, instala la app y copia el token de bot.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"slack": {
+  "enabled": true,
+  "bot_token": "xoxb-...",
+  "app_token": "xapp-..."
+}</pre></div>
+    <h2 id="whatsapp">WhatsApp</h2>
+    <p>Dos backends: un puente que ejecutas tú, o modo nativo con escaneo de QR.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"whatsapp": {
+  "enabled": true,
+  "use_native": false,
+  "bridge_url": "ws://localhost:3001"
+}
+// modo nativo:
+"whatsapp": {
+  "enabled": true,
+  "use_native": true,
+  "session_store_path": "~/.odooclaw/whatsapp.db"
+}</pre></div>
+    <p>El modo nativo necesita un binario compilado con <code>make build-whatsapp-native</code>; el build por defecto avisa de que WhatsApp nativo no está incluido. La sesión vive en SQLite y sobrevive a los reinicios.</p>
+    <h2 id="wecom">WeCom, Feishu, DingTalk</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"wecom":       { "enabled": true, "token": "...", "encoding_aes_key": "...", "webhook_url": "..." },
+"wecom_app":   { "enabled": true, "corp_id": "...", "corp_secret": "...", "agent_id": 1000002, "token": "...", "encoding_aes_key": "..." },
+"wecom_aibot": { "enabled": true, "token": "...", "encoding_aes_key": "...", "max_steps": 5 },
+"feishu":      { "enabled": true, "app_id": "cli_...", "app_secret": "...", "encrypt_key": "...", "verification_token": "..." },
+"dingtalk":    { "enabled": true, "client_id": "...", "client_secret": "..." }</pre></div>
+    <h2 id="more">LINE, QQ, OneBot, MaixCam</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"line":    { "enabled": true, "channel_secret": "...", "channel_access_token": "...", "webhook_path": "/webhook/line" },
+"qq":      { "enabled": true, "app_id": "...", "app_secret": "..." },
+"onebot":  { "enabled": true, "ws_url": "ws://127.0.0.1:6700", "reconnect_interval": 5 },
+"maixcam": { "enabled": true, "host": "192.168.1.50", "port": 8080 }</pre></div>
+    <p>LINE exige un endpoint HTTPS público que apunte a <code>webhook_path</code>. Los otros tres son para pasarelas autoalojadas y demos de hardware; <code>maixcam</code> no tiene más autenticación que <code>allow_from</code>.</p>
     <h2 id="models">Un modelo distinto por canal</h2>
     <p>Los bindings envían el tráfico a un agente, y cada agente puede llevar su propio modelo y espacio de trabajo. Las reglas de enrutado están en <a href="/es/docs/architecture/">la página de arquitectura</a>; la referencia completa, con todas las claves y la tabla de problemas, es <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/CHANNELS.md" rel="noopener">docs/CHANNELS.md</a> en el repositorio.</p>'''),
 }
@@ -426,7 +484,8 @@ MDL = {
     <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw status
 <span class="p">$</span> odooclaw agent -m "hola"
 <span class="p">$</span> curl -s http://127.0.0.1:8082/v1/models</pre></div>
-    <p>To test a model without touching the default: <code>odooclaw agent -m "hola" --model &lt;alias&gt;</code>. Two entries with the same <code>model_name</code> are load-balanced round-robin, which is how you spread two keys or two identical servers.</p>
+    <p>To test a model without touching the default: <code>odooclaw agent -m "hola" --model &lt;alias&gt;</code>. Two entries with the same <code>model_name</code> are load-balanced round-robin, which is how you spread two keys or two identical servers. <code>agents.defaults.model_fallbacks</code> lists aliases tried in order when the primary fails.</p>
+    <p>Providers with defaults built in: OpenAI, Anthropic, DeepSeek, Gemini, Qwen, Moonshot, Groq, OpenRouter, NVIDIA, Cerebras, Volcengine, Zhipu, Mistral, Ollama and vLLM, plus any other OpenAI-compatible endpoint through <code>api_base</code>.</p>
     <h2 id="vision">The vision model</h2>
     <p>Invoice reading is a separate MCP server. Its model is set in that server's environment, not in <code>model_list</code>:</p>
     <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"ocr-invoice": {
@@ -463,7 +522,8 @@ MDL = {
     <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw status
 <span class="p">$</span> odooclaw agent -m "hola"
 <span class="p">$</span> curl -s http://127.0.0.1:8082/v1/models</pre></div>
-    <p>Para probar un modelo sin tocar el de por defecto: <code>odooclaw agent -m "hola" --model &lt;alias&gt;</code>. Dos entradas con el mismo <code>model_name</code> se reparten en round-robin, útil para dos claves o dos servidores idénticos.</p>
+    <p>Para probar un modelo sin tocar el de por defecto: <code>odooclaw agent -m "hola" --model &lt;alias&gt;</code>. Dos entradas con el mismo <code>model_name</code> se reparten en round-robin, útil para dos claves o dos servidores idénticos. <code>agents.defaults.model_fallbacks</code> lista los alias que se prueban en orden si el principal falla.</p>
+    <p>Proveedores con valores por defecto incluidos: OpenAI, Anthropic, DeepSeek, Gemini, Qwen, Moonshot, Groq, OpenRouter, NVIDIA, Cerebras, Volcengine, Zhipu, Mistral, Ollama y vLLM, más cualquier endpoint compatible con OpenAI mediante <code>api_base</code>.</p>
     <h2 id="vision">El modelo de visión</h2>
     <p>La lectura de facturas es un servidor MCP aparte. Su modelo se define en el entorno de ese servidor, no en <code>model_list</code>:</p>
     <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"ocr-invoice": {
@@ -630,6 +690,237 @@ RestartSec=5</pre></div>
     <p>La guía completa, con la tabla de operaciones habituales, es <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/OPERATIONS.md" rel="noopener">docs/OPERATIONS.md</a>.</p>'''),
 }
 
+# ------------------------------------------------------- config reference
+CFR = {
+ "en": dict(title="Configuration reference: every key",
+            desc="The complete config.json map: agents, bindings, channels, model_list, gateway, tools, skills, heartbeat, devices and voice, with defaults.",
+            h1="Configuration reference",
+            lead="Every section of config.json, what each key does, and the environment variable that overrides it. Defaults come from config.example.json and onboard.",
+            main='''
+    <p>The file is <code>$ODOOCLAW_HOME/config.json</code>, or <code>~/.odooclaw/config.json</code>. Any key can be overridden by an environment variable built as <code>ODOOCLAW_&lt;SECTION&gt;_&lt;KEY&gt;</code>, for example <code>ODOOCLAW_GATEWAY_PORT</code> or <code>ODOOCLAW_CHANNELS_TELEGRAM_TOKEN</code>. Environment wins over the file.</p>
+    <h2 id="agents"><code>agents</code></h2>
+    <table>
+      <thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>defaults.workspace</code></td><td><code>~/.odooclaw/workspace</code></td><td>Instructions, skills, memory and knowledge live here.</td></tr>
+        <tr><td><code>defaults.model_name</code></td><td>alias in <code>model_list</code></td><td>Which model answers. See <a href="/docs/models/">Models</a>.</td></tr>
+        <tr><td><code>defaults.model_fallbacks</code></td><td><code>[]</code></td><td>Aliases tried, in order, when the primary fails.</td></tr>
+        <tr><td><code>defaults.max_tokens</code></td><td>8192</td><td>Answer budget per turn.</td></tr>
+        <tr><td><code>defaults.temperature</code></td><td>0.7</td><td>Sampling temperature.</td></tr>
+        <tr><td><code>defaults.max_tool_iterations</code></td><td>20</td><td>Tool round-trips allowed in one turn before it stops.</td></tr>
+        <tr><td><code>defaults.context_window_tokens</code></td><td>800000</td><td>Context budget used for trimming.</td></tr>
+        <tr><td><code>defaults.tool_result_max_chars</code></td><td>4000</td><td>Tool output is truncated to this before it enters the prompt.</td></tr>
+        <tr><td><code>defaults.restrict_to_workspace</code></td><td>true</td><td>File tools cannot leave the workspace.</td></tr>
+        <tr><td><code>defaults.allow_read_outside_workspace</code></td><td>false</td><td>Allows reads outside it while keeping writes inside.</td></tr>
+        <tr><td><code>defaults.image_model</code></td><td>empty</td><td>Optional image model alias, with <code>image_model_fallbacks</code>.</td></tr>
+        <tr><td><code>list[]</code></td><td><code>[]</code></td><td>Extra agents: <code>id</code>, <code>default</code>, <code>workspace</code>, <code>model_name</code>, <code>subagents</code>. See <a href="/docs/agents/">Agents and routing</a>.</td></tr>
+      </tbody>
+    </table>
+    <h2 id="session"><code>session</code></h2>
+    <p><code>dm_scope</code> (default <code>per-channel-peer</code>) decides how direct messages are isolated; <code>identity_links</code> maps several platform IDs to one person, so a Telegram ID and an Odoo user share one identity when you say so.</p>
+    <h2 id="channels"><code>channels</code></h2>
+    <p>Fifteen blocks: <code>odoo</code>, <code>telegram</code>, <code>discord</code>, <code>slack</code>, <code>whatsapp</code>, <code>wecom</code>, <code>wecom_app</code>, <code>wecom_aibot</code>, <code>feishu</code>, <code>dingtalk</code>, <code>line</code>, <code>qq</code>, <code>onebot</code>, <code>maixcam</code> and <code>pico</code>. Keys per channel are on <a href="/docs/channels/">Channels</a>.</p>
+    <h2 id="models"><code>model_list</code> and <code>providers</code></h2>
+    <p><code>model_list</code> is the source of truth. A legacy <code>providers</code> block is converted into <code>model_list</code> at startup when <code>model_list</code> is empty. See <a href="/docs/models/">Models</a>.</p>
+    <h2 id="gateway"><code>gateway</code></h2>
+    <table>
+      <thead><tr><th>Key</th><th>Default</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>host</code></td><td>0.0.0.0</td><td>Bind address for the gateway and its webhooks.</td></tr>
+        <tr><td><code>port</code></td><td>18790</td><td>Port for <code>/health</code>, <code>/ready</code>, <code>/webhook/odoo</code> and the rest.</td></tr>
+        <tr><td><code>tls.enabled</code></td><td>false</td><td>Serve HTTPS directly; needs <code>cert_file</code> and <code>key_file</code>.</td></tr>
+      </tbody>
+    </table>
+    <h2 id="tools"><code>tools</code></h2>
+    <table>
+      <thead><tr><th>Group</th><th>Keys</th></tr></thead>
+      <tbody>
+        <tr><td><code>web</code></td><td><code>brave</code>, <code>tavily</code>, <code>duckduckgo</code>, <code>perplexity</code>, <code>proxy</code>, <code>fetch_limit_bytes</code></td></tr>
+        <tr><td><code>exec</code></td><td><code>enable_deny_patterns</code>, <code>custom_deny_patterns</code>, <code>custom_allow_patterns</code></td></tr>
+        <tr><td><code>selection</code></td><td><code>mode</code> (<code>dynamic</code>|<code>all</code>), <code>max_tools</code> (14), <code>always</code>, <code>areas</code></td></tr>
+        <tr><td><code>claims</code></td><td><code>guard</code>, <code>steering</code> (both on unless set to false)</td></tr>
+        <tr><td><code>history</code></td><td><code>max_messages</code> (40; negative removes the cap)</td></tr>
+        <tr><td><code>media_cleanup</code></td><td><code>enabled</code>, <code>max_age_minutes</code>, <code>interval_minutes</code></td></tr>
+        <tr><td><code>mcp</code></td><td><code>enabled</code> and <code>servers</code>: per server <code>enabled</code>, <code>command</code>, <code>args</code>, <code>env</code>, <code>env_file</code>, <code>type</code> (<code>stdio</code>|<code>sse</code>|<code>http</code>), <code>url</code>, <code>headers</code></td></tr>
+        <tr><td><code>skills</code></td><td><code>registries.clawhub</code>, <code>max_concurrent_searches</code>, <code>search_cache</code>, <code>self_improvement</code></td></tr>
+        <tr><td><code>cron</code></td><td><code>exec_timeout_minutes</code> (0 = no timeout)</td></tr>
+        <tr><td><code>allow_read_paths</code> / <code>allow_write_paths</code></td><td>Extra paths for the file tools beyond the workspace.</td></tr>
+      </tbody>
+    </table>
+    <p>The behaviour behind these groups is on <a href="/docs/tools-config/">Tools configuration</a>.</p>
+    <h2 id="skills"><code>skills</code></h2>
+    <p><code>registries.clawhub</code> points skill search at a registry, and <code>self_improvement</code> has <code>enabled</code>, <code>mode</code> (<code>auto</code>|<code>propose</code>), <code>steering</code> and <code>promote_on_session_close</code>. See <a href="/docs/skills/">Skills</a>.</p>
+    <h2 id="other">The rest</h2>
+    <table>
+      <thead><tr><th>Section</th><th>Keys</th></tr></thead>
+      <tbody>
+        <tr><td><code>bindings</code></td><td>Array of <code>{agent_id, match{channel, account_id, peer{kind,id}, guild_id, team_id}}</code></td></tr>
+        <tr><td><code>engram</code></td><td><code>enabled</code>, <code>mcp_server</code> (strategic memory through an MCP server)</td></tr>
+        <tr><td><code>heartbeat</code></td><td><code>enabled</code>, <code>interval</code> in minutes (minimum 5)</td></tr>
+        <tr><td><code>devices</code></td><td><code>enabled</code>, <code>monitor_usb</code></td></tr>
+        <tr><td><code>voice</code></td><td><code>stt</code>: <code>provider</code>, <code>base_url</code>, <code>model</code>, <code>api_key</code>, <code>language</code>; <code>tts</code>: plus <code>voice</code>, <code>format</code></td></tr>
+        <tr><td><code>multimodel</code></td><td>Classifier and router endpoints. Present in the schema; the runtime does not read it in this release.</td></tr>
+      </tbody>
+    </table>
+    <p>For the annotated template itself, open <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/config/config.example.json" rel="noopener"><code>config.example.json</code></a>.</p>'''),
+}
+
+# ------------------------------------------------------------------ agents
+AGT = {
+ "en": dict(title="Agents, bindings and sessions",
+            desc="Run several agents in one gateway: separate workspaces and models, route by channel or record with bindings, and understand session scope.",
+            h1="Agents and routing",
+            lead="One gateway can host several agents: each with its own workspace, instructions and model. Bindings decide who answers.",
+            main='''
+    <p>By default there is one agent. <code>agents.list</code> adds more, each with its own workspace, which means its own <code>AGENTS.md</code>, skills and memory. The default agent handles everything no binding matches.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"agents": {
+  "defaults": { "workspace": "~/.odooclaw/workspace", "model_name": "odooclaw-local" },
+  "list": [
+    { "id": "main", "default": true, "workspace": "~/.odooclaw/workspace" },
+    { "id": "crm", "workspace": "~/.odooclaw/workspace-crm" },
+    { "id": "finance", "workspace": "~/.odooclaw/workspace-finance",
+      "model_name": "claude-sonnet-4-6" }
+  ]
+}</pre></div>
+    <h2 id="bindings">Bindings</h2>
+    <p>A binding maps traffic to an agent by channel, account, peer or guild. Routing priority: peer, parent peer, guild, team, account, channel wildcard, default agent.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"bindings": [
+  { "agent_id": "crm",
+    "match": { "channel": "odoo", "peer": { "kind": "group", "id": "crm.lead_*" } } },
+  { "agent_id": "finance",
+    "match": { "channel": "odoo", "peer": { "kind": "group", "id": "account.move_*" } } },
+  { "agent_id": "support", "match": { "channel": "telegram" } }
+]</pre></div>
+    <p>In the Odoo channel the peer is <code>{model}_{record_id}</code>, and a <code>*</code> suffix matches every record of a model. Direct messages are <code>peer.kind = "direct"</code> with the user ID.</p>
+    <h2 id="subagents">Sub-agents</h2>
+    <p>An agent can delegate to another with the <code>spawn</code> tool. <code>subagents.allow_agents</code> lists who it may call; empty means none.</p>
+    <h2 id="sessions">Sessions</h2>
+    <p><code>session.dm_scope</code> decides how a direct message is keyed (default <code>per-channel-peer</code>), and <code>session.identity_links</code> merges several platform identities into one person. Inspect what exists with the CLI:</p>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw session list
+<span class="p">$</span> odooclaw session list --user 42
+<span class="p">$</span> odooclaw session show &lt;session-id&gt;</pre></div>
+    <p>Each session keeps its identity, channel, last message, the skills in play and the changes it made. Memory is per workspace, so two agents never share a conversation.</p>'''),
+}
+
+# ------------------------------------------------------------------ skills
+SKL = {
+ "en": dict(title="Skills: installing and extending",
+            desc="The skills framework inherited from PicoClaw: the builtin catalogue, installing from GitHub or a registry, and the self-improvement loop.",
+            h1="Skills",
+            lead="A skill is a folder with SKILL.md. The model sees an index, loads a body only when a turn needs it, and can write new ones.",
+            main='''
+    <p>Skills live in <code>&lt;workspace&gt;/skills/&lt;name&gt;/SKILL.md</code>. The prompt carries a compact index; the full instructions are read on demand, so a large catalogue costs little context.</p>
+    <h2 id="builtin">Builtin skills</h2>
+    <table>
+      <thead><tr><th>Skill</th><th>What it covers</th></tr></thead>
+      <tbody>
+        <tr><td><code>odoo-mcp</code></td><td>The Odoo tool server: records, accounting, stock, sales, projects, views.</td></tr>
+        <tr><td><code>ocr-invoice</code></td><td>Invoice and document reading, with the review path.</td></tr>
+        <tr><td><code>whisper-stt</code></td><td>Speech to text for voice notes.</td></tr>
+        <tr><td><code>edge-tts</code></td><td>Text to speech for voice replies.</td></tr>
+        <tr><td><code>rlm-utils</code>, <code>rlm-kernel</code></td><td>Long-context work: partitioning, aggregation, a persistent Python kernel.</td></tr>
+        <tr><td><code>skill-creator</code></td><td>Writing a new skill in the expected shape.</td></tr>
+        <tr><td><code>github</code>, <code>tmux</code>, <code>weather</code>, <code>summarize</code>, <code>hardware</code></td><td>Everyday tooling that ships with the workspace.</td></tr>
+      </tbody>
+    </table>
+    <h2 id="cli">Managing skills</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw skills list
+<span class="p">$</span> odooclaw skills show &lt;name&gt;
+<span class="p">$</span> odooclaw skills search "invoice"
+<span class="p">$</span> odooclaw skills install owner/repo/skill
+<span class="p">$</span> odooclaw skills install --registry clawhub github
+<span class="p">$</span> odooclaw skills list-builtin
+<span class="p">$</span> odooclaw skills install-builtin
+<span class="p">$</span> odooclaw skills remove &lt;name&gt;</pre></div>
+    <p><code>tools.skills.registries.clawhub</code> points search and install at the registry; <code>max_concurrent_searches</code> and <code>search_cache</code> tune it.</p>
+    <h2 id="improve">Self-improvement</h2>
+    <p>The agent can write and patch its own skills, under <code>tools.skills.self_improvement</code>:</p>
+    <table>
+      <thead><tr><th>Key</th><th>Default</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>enabled</code></td><td>true</td><td>Turns the skill tools and the learned-skills index on.</td></tr>
+        <tr><td><code>mode</code></td><td><code>auto</code></td><td><code>auto</code> publishes immediately; <code>propose</code> stores drafts that stay out of the index until promoted.</td></tr>
+        <tr><td><code>steering</code></td><td>true</td><td>Keeps the skill tools in front of the model when they matter.</td></tr>
+        <tr><td><code>promote_on_session_close</code></td><td>true</td><td>Closing a session may turn its procedure into a proposed skill.</td></tr>
+      </tbody>
+    </table>
+    <p>Rollback is a file: skills are plain directories, versioned however you version the workspace.</p>'''),
+}
+
+# --------------------------------------------------------------- scheduling
+SCH = {
+ "en": dict(title="Scheduled jobs and heartbeat",
+            desc="Cron jobs that send a prompt to the agent on a timer, the heartbeat loop, and how both differ from proactive assistance.",
+            h1="Scheduling",
+            lead="Two clocks: cron jobs with a message and an optional delivery, and a heartbeat that wakes the agent on an interval.",
+            main='''
+    <p>Scheduling is part of the gateway. Jobs survive restarts because they are stored with the workspace, and they run whether or not someone is chatting.</p>
+    <h2 id="cron">Cron jobs</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw cron add --name "impagos" \\
+    --message "resume las facturas vencidas" --every 1800
+<span class="p">$</span> odooclaw cron add -n "resumen" -m "resumen del día" \\
+    -c "0 9 * * *" -d --channel telegram --to 123456789
+<span class="p">$</span> odooclaw cron list
+<span class="p">$</span> odooclaw cron disable &lt;id&gt;
+<span class="p">$</span> odooclaw cron enable &lt;id&gt;
+<span class="p">$</span> odooclaw cron remove &lt;id&gt;</pre></div>
+    <p><code>--every</code> is seconds; <code>--cron</code> is a five-field expression. Without <code>--deliver</code> the answer stays in the job record; with it, the answer goes to the named channel and recipient. A job that runs a tool honours <code>tools.cron.exec_timeout_minutes</code> (0 means no timeout, so set one).</p>
+    <h2 id="heartbeat">Heartbeat</h2>
+    <p><code>heartbeat.enabled</code> with <code>heartbeat.interval</code> (minutes, minimum 5) wakes the agent on a timer. Heartbeats run with <b>no conversation history</b>: each one is independent, so it cannot pollute a user thread. That makes it the right clock for "check something and tell me only if it changed".</p>
+    <h2 id="proactive">How this differs from proactive assistance</h2>
+    <p>Proactive assistance reacts to Odoo events (a record stuck, a form about to lose work) and is off by default. Cron and heartbeat are timers you configure. None of the three shares context with the others by design.</p>'''),
+}
+
+# ------------------------------------------------------------- tools config
+TCF = {
+ "en": dict(title="Tools configuration",
+            desc="Web search, shell denylist, dynamic tool selection, claims guard, history limits, media cleanup and MCP servers: the switches behind the tools.",
+            h1="Tools configuration",
+            lead="The tool catalogue is the what. This page is the how: which search backend, which shell commands, how many schemas reach the model.",
+            main='''
+    <p>Everything under <code>tools</code> in <code>config.json</code>. The catalogue itself is on <a href="/docs/tools/">the tools page</a>; the MCP transport is on <a href="/docs/mcp/">the MCP page</a>.</p>
+    <h2 id="web">Web search</h2>
+    <p>Four backends, each with <code>enabled</code>, <code>api_key</code> and <code>max_results</code>: <code>brave</code>, <code>tavily</code>, <code>duckduckgo</code> (no key) and <code>perplexity</code>. <code>tools.web.proxy</code> routes fetches; <code>fetch_limit_bytes</code> caps a page.</p>
+    <h2 id="exec">Shell</h2>
+    <p><code>exec.enable_deny_patterns</code> keeps the built-in destructive-command denylist on. <code>custom_deny_patterns</code> adds your own, and <code>custom_allow_patterns</code> carves exceptions. This is a guardrail, not a sandbox: the real isolation is the OS user the gateway runs as.</p>
+    <h2 id="selection">Tool selection</h2>
+    <p>With 130+ tools, sending every schema wastes context. <code>selection.mode</code> is <code>dynamic</code> by default: a short list per turn. <code>max_tools</code> (14) caps it, <code>always</code> pins names that must never drop, and <code>areas</code> filters by functional area (accounting, sales, inventory) when set. <code>all</code> restores the legacy behaviour.</p>
+    <h2 id="claims">Claims guard</h2>
+    <p><code>claims.guard</code> blocks an answer that asserts a result the tools did not produce. <code>claims.steering</code> keeps one narrative per session once the session has activity. Both default to on; set them to <code>false</code> deliberately, not by accident.</p>
+    <h2 id="history">History and media</h2>
+    <p><code>history.max_messages</code> caps the messages sent to the model per request (40 by default, system prompt excluded; a negative value removes the cap). <code>media_cleanup</code> deletes downloaded media after <code>max_age_minutes</code>, checked every <code>interval_minutes</code>.</p>
+    <h2 id="mcp">MCP servers</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"mcp": {
+  "enabled": true,
+  "servers": {
+    "mi-servidor": { "enabled": true, "command": "python3",
+      "args": ["server.py"], "env": { "TOKEN": "..." } },
+    "remoto": { "enabled": true, "type": "http",
+      "url": "https://example.com/mcp", "headers": { "X-Key": "..." } }
+  }
+}</pre></div>
+    <p><code>command</code> with <code>args</code> and <code>env</code> is stdio; <code>url</code> with <code>type</code> <code>sse</code> or <code>http</code> is remote. <code>env_file</code> loads variables from disk when you do not want them in the JSON. Every server starts as a child of the gateway and inherits the environment at start, so restart after editing.</p>
+    <h2 id="paths">File paths</h2>
+    <p><code>allow_read_paths</code> and <code>allow_write_paths</code> add directories beyond the workspace. Keep them narrow: with <code>agents.defaults.restrict_to_workspace</code> on, this list is the only way out.</p>'''),
+}
+
+# ---------------------------------------------------------------- launcher
+LCH = {
+ "en": dict(title="The launcher: edit config in a browser",
+            desc="OdooClaw Launcher edits config.json, models and channels in a local web UI on port 18800, with provider login. Marked temporary by the project.",
+            h1="Launcher",
+            lead="A local web UI for the config file, useful the first day and for channel forms. It is explicitly temporary.",
+            main='''
+    <p>The launcher is a separate binary that serves a settings UI: model cards, channel forms for the supported channels, a raw JSON editor and provider login (OpenAI device code, Anthropic token, Antigravity browser OAuth).</p>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> go build -o odooclaw-launcher ./cmd/odooclaw-launcher/
+<span class="p">$</span> ./odooclaw-launcher                 # ~/.odooclaw/config.json
+<span class="p">$</span> ./odooclaw-launcher ./config.json
+<span class="p">$</span> ./odooclaw-launcher -public          # listen on 0.0.0.0</pre></div>
+    <p>Open <code>http://localhost:18800</code>. The HTTP API is small: <code>GET /api/config</code> returns the file and its path, <code>PUT /api/config</code> writes a complete config object back.</p>
+    <div class="callout callout--neutral"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4M8 5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div>The repository labels the launcher a temporary solution, to be replaced by a complete web service; its APIs are not stable. For production, edit <code>config.json</code> and restart the gateway.</div></div>
+    <p><code>-public</code> exposes the editor on every interface, and the editor can read and write credentials. Use it on localhost only, or behind a network you trust.</p>'''),
+}
+
 # ------------------------------------------------------------ troubleshooting
 TRS = dict(
 title="OdooClaw troubleshooting",
@@ -740,7 +1031,19 @@ SHORT = {
     <h2 id="where">Where it lives</h2>
     <p>In the gateway workspace, on your server, as plain files and an index you can rebuild. Delete the directory and the memory is gone. There is no cloud side.</p>
     <h2 id="scope">Scope</h2>
-    <p>Memory is per workspace and per database. A conversation in one database does not leak into another's answers.</p>''')),
+    <p>Memory is per workspace and per database. A conversation in one database does not leak into another's answers.</p>
+    <h2 id="files">What is on disk</h2>
+    <p>Under <code>&lt;workspace&gt;/memory/</code> the SQLite stores hold the hot layer, the scoped historical layer and the recipes; under <code>&lt;workspace&gt;/knowledge/</code> the knowledge base keeps its markdown sources and <code>kb.sqlite</code>. Both are yours: copy them, inspect them, delete them.</p>
+    <h2 id="knowledge">The knowledge base</h2>
+    <p>Drop markdown files in <code>&lt;workspace&gt;/knowledge/</code> and index them, or add entries from the CLI. Retrieval injects only the few relevant tool schemas instead of all 130+.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw knowledge add "Cierres de IVA" "..." --category workflow --tags tax
+<span class="p">$</span> odooclaw knowledge index
+<span class="p">$</span> odooclaw knowledge search "factura rectificativa" --limit 5
+<span class="p">$</span> odooclaw knowledge list</pre></div>
+    <h2 id="session">Structured session state</h2>
+    <p>Beyond the transcript, a session keeps business state: the partner, company or document in play, and any confirmation waiting for the user. That is what lets a follow-up like "and the second one?" mean something. Closing a session writes a summary; with <code>skills.self_improvement.promote_on_session_close</code> it can also propose a skill.</p>
+    <h2 id="engram">Strategic memory through Engram</h2>
+    <p>Set <code>engram.enabled</code> and <code>engram.mcp_server</code> to connect an Engram MCP server. It adds a cross-session, cross-project memory next to the local one; the local layers keep working if it is off.</p>''')),
 "/docs/proactive/": dict(en=dict(
   title="Proactive assistance, off by default",
   desc="When OdooClaw opens a conversation on its own, what it needs to be allowed to, and why it fails closed.",

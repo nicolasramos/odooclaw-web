@@ -167,6 +167,17 @@ table.table { overflow-wrap: anywhere; }
     </ul>
   </div>
   <div class="doc-side__group">
+    <div class="doc-side__label">Referencia (inglés)</div>
+    <ul>
+      <li><a href="/docs/config-reference/">Configuración completa</a></li>
+      <li><a href="/docs/agents/">Agentes y enrutado</a></li>
+      <li><a href="/docs/skills/">Skills</a></li>
+      <li><a href="/docs/scheduling/">Programación</a></li>
+      <li><a href="/docs/tools-config/">Herramientas</a></li>
+      <li><a href="/docs/launcher/">Launcher</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
     <div class="doc-side__label">Documentos</div>
     <ul>
       <li><a href="/es/docs/ocr/">OCR de facturas</a></li>
@@ -201,6 +212,12 @@ table.table { overflow-wrap: anywhere; }
     <a href="/docs/voice/">Voz</a>
     <a href="/es/docs/commands/">Comandos</a>
     <a href="/es/docs/operations/">Operación</a>
+    <a href="/docs/config-reference/">Configuración completa</a>
+    <a href="/docs/agents/">Agentes y enrutado</a>
+    <a href="/docs/skills/">Skills</a>
+    <a href="/docs/scheduling/">Programación</a>
+    <a href="/docs/tools-config/">Herramientas</a>
+    <a href="/docs/launcher/">Launcher</a>
     <a href="/es/docs/ocr/">OCR de facturas</a>
     <a href="/docs/troubleshooting/">Solución de problemas</a>
     <a href="/es/faq/">FAQ</a>
@@ -229,17 +246,46 @@ table.table { overflow-wrap: anywhere; }
   "allow_from": ["123456789"],
   "group_trigger": { "mention_only": true }
 }</pre></div>
-    <h2 id="others">El resto de canales</h2>
-    <table>
-      <thead><tr><th>Canal</th><th>Qué necesita</th></tr></thead>
-      <tbody>
-        <tr><td>Discord</td><td>Token de bot, Message Content Intent activado e invitación al servidor</td></tr>
-        <tr><td>Slack</td><td>Socket Mode, token de app (<code>xapp-</code>) y token de bot (<code>xoxb-</code>); sin URL pública</td></tr>
-        <tr><td>WhatsApp</td><td>Un puente en <code>ws://localhost:3001</code>, o modo nativo con escaneo de QR</td></tr>
-        <tr><td>WeCom / Feishu / DingTalk</td><td>Credenciales de cada consola; WeCom tiene tres variantes</td></tr>
-        <tr><td>LINE / QQ / OneBot</td><td>LINE exige HTTPS público; QQ y OneBot usan su propia pasarela</td></tr>
-      </tbody>
-    </table>
+    <h2 id="others">Discord</h2>
+    <p>Crea una aplicación en el portal de desarrolladores de Discord, añade un bot, copia el token, activa <b>Message Content Intent</b> e invítalo con el scope <code>bot</code>.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"discord": {
+  "enabled": true,
+  "token": "YOUR_DISCORD_BOT_TOKEN",
+  "group_trigger": { "mention_only": true }
+}</pre></div>
+    <h2 id="slack">Slack</h2>
+    <p>Socket Mode, así que no necesita URL pública. Crea la app, activa Socket Mode, genera el token de app, instala la app y copia el token de bot.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"slack": {
+  "enabled": true,
+  "bot_token": "xoxb-...",
+  "app_token": "xapp-..."
+}</pre></div>
+    <h2 id="whatsapp">WhatsApp</h2>
+    <p>Dos backends: un puente que ejecutas tú, o modo nativo con escaneo de QR.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"whatsapp": {
+  "enabled": true,
+  "use_native": false,
+  "bridge_url": "ws://localhost:3001"
+}
+// modo nativo:
+"whatsapp": {
+  "enabled": true,
+  "use_native": true,
+  "session_store_path": "~/.odooclaw/whatsapp.db"
+}</pre></div>
+    <p>El modo nativo necesita un binario compilado con <code>make build-whatsapp-native</code>; el build por defecto avisa de que WhatsApp nativo no está incluido. La sesión vive en SQLite y sobrevive a los reinicios.</p>
+    <h2 id="wecom">WeCom, Feishu, DingTalk</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"wecom":       { "enabled": true, "token": "...", "encoding_aes_key": "...", "webhook_url": "..." },
+"wecom_app":   { "enabled": true, "corp_id": "...", "corp_secret": "...", "agent_id": 1000002, "token": "...", "encoding_aes_key": "..." },
+"wecom_aibot": { "enabled": true, "token": "...", "encoding_aes_key": "...", "max_steps": 5 },
+"feishu":      { "enabled": true, "app_id": "cli_...", "app_secret": "...", "encrypt_key": "...", "verification_token": "..." },
+"dingtalk":    { "enabled": true, "client_id": "...", "client_secret": "..." }</pre></div>
+    <h2 id="more">LINE, QQ, OneBot, MaixCam</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"line":    { "enabled": true, "channel_secret": "...", "channel_access_token": "...", "webhook_path": "/webhook/line" },
+"qq":      { "enabled": true, "app_id": "...", "app_secret": "..." },
+"onebot":  { "enabled": true, "ws_url": "ws://127.0.0.1:6700", "reconnect_interval": 5 },
+"maixcam": { "enabled": true, "host": "192.168.1.50", "port": 8080 }</pre></div>
+    <p>LINE exige un endpoint HTTPS público que apunte a <code>webhook_path</code>. Los otros tres son para pasarelas autoalojadas y demos de hardware; <code>maixcam</code> no tiene más autenticación que <code>allow_from</code>.</p>
     <h2 id="models">Un modelo distinto por canal</h2>
     <p>Los bindings envían el tráfico a un agente, y cada agente puede llevar su propio modelo y espacio de trabajo. Las reglas de enrutado están en <a href="/es/docs/architecture/">la página de arquitectura</a>; la referencia completa, con todas las claves y la tabla de problemas, es <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/CHANNELS.md" rel="noopener">docs/CHANNELS.md</a> en el repositorio.</p>
       </div>
