@@ -352,7 +352,7 @@ def case_body(c, locale):
 </section>
 
 <section class="section" style="padding-top:0">
-  <div class="container container--narrow">
+  <div class="container container--narrow case-body">
     <h2>{labels["problem"]}</h2>
     {''.join(f"<p>{p}</p>" for p in c["problem"][locale])}
     <h2>{labels["how"]}</h2>
@@ -434,6 +434,10 @@ CSS = """
   object-fit: cover; margin: 0 auto; border-radius: var(--r-lg); background: #0B0710;
   box-shadow: 0 24px 60px rgba(11,7,16,.18); }
 .case-video figcaption { margin-top: var(--s-3); text-align: center; font-size: .8125rem; color: var(--ink-500); }
+.case-body h2 { margin-top: var(--s-7, 2.5rem); }
+.case-body h2:first-child { margin-top: 0; }
+.case-body p { margin: 0 0 var(--s-4); }
+.case-body ul { margin: 0 0 var(--s-4); }
 .case-steps { counter-reset: step; list-style: none; padding: 0; margin: var(--s-5) 0; }
 .case-steps li { position: relative; padding: 0 0 var(--s-4) 44px; border-left: 1px solid var(--ink-100, #eee); margin-left: 14px; }
 .case-steps li:last-child { border-left-color: transparent; padding-bottom: 0; }
