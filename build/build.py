@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.join(ROOT, "build"))
 import shell as SH
 import content as C
 import cases as K
+import decision as DEC
 from shell import BASE, DATA
 
 MOCK = os.path.join(ROOT, "build", "mockups")
@@ -784,6 +785,13 @@ OUT["/docs/"] = OUT["/docs/"].replace(
       <input class="input" id="dq" type="search" placeholder="install, ocr, security…" autocomplete="off">
       <div data-search-results hidden style="border:1px solid var(--ink-200);border-radius:var(--r-md);margin-top:var(--s-2);background:var(--paper)"></div>
     </div>''' % idx_json)
+
+add("/decision-model/", dict(path="/decision-model/", locale="en", title="Decision model: one classifier per area | OdooClaw",
+                    desc=DEC.T["en"]["desc"], active="product", hreflang_pair="/es/decision-model/", lang_pair="/es/decision-model/"),
+    DEC.body("en"), K.CSS + DEC.CSS)
+add("/es/decision-model/", dict(path="/es/decision-model/", locale="es", title="Modelo de decisión: un clasificador por área | OdooClaw",
+                       desc=DEC.T["es"]["desc"], active="product", hreflang_pair="/decision-model/", lang_pair="/decision-model/"),
+    DEC.body("es"), K.CSS + DEC.CSS)
 
 # ---- use cases (EN + ES)
 add("/cases/", dict(path="/cases/", locale="en", title=K.INDEX["title"]["en"], desc=K.INDEX["desc"]["en"],
