@@ -34,6 +34,7 @@ PRODUCT_ITEMS = [
     ("Compare", "/compare/", "Local versus cloud, by category"),
     ("MCP server", "/mcp/", "Odoo tools for any MCP client"),
     ("Models", "/models/", "Light and Vision, on Hugging Face"),
+    ("Decision model", "/decision-model/", "One classifier per area"),
 ]
 
 
