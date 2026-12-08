@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Channels: Telegram, Discord, Slack and WhatsApp</title>
+<meta name="description" content="Enable Telegram, Discord, Slack, WhatsApp or WeCom next to Odoo: credentials, who may talk to the bot, and when it answers in groups.">
+<link rel="canonical" href="https://odooclaw.dev/docs/channels/">
+    <link rel="alternate" hreflang="en" href="https://odooclaw.dev/docs/channels/">
+    <link rel="alternate" hreflang="es" href="https://odooclaw.dev/es/docs/channels/">
+    <link rel="alternate" hreflang="x-default" href="https://odooclaw.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OdooClaw">
+<meta property="og:title" content="Channels: Telegram, Discord, Slack and WhatsApp">
+<meta property="og:description" content="Enable Telegram, Discord, Slack, WhatsApp or WeCom next to Odoo: credentials, who may talk to the bot, and when it answers in groups.">
+<meta property="og:url" content="https://odooclaw.dev/docs/channels/">
+<meta property="og:image" content="https://odooclaw.dev/assets/img/og-docs.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "dateModified": "2026-12-04"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://odooclaw.dev/"}, {"@type": "ListItem", "position": 2, "name": "Docs", "item": "https://odooclaw.dev/docs/"}, {"@type": "ListItem", "position": 3, "name": "Channels", "item": "https://odooclaw.dev/docs/channels/"}]}]}</script>
+<link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/inter-tight-400700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<style>
+
+.form-status { padding: var(--s-3) var(--s-4); border-radius: var(--r-md); font-size: .875rem; margin-top: var(--s-3); }
+.form-status--ok { background: var(--green-50); color: var(--green-700, #166534); border: 1px solid var(--green-200, #bbf7d0); }
+.form-status--err { background: var(--red-50, #fef2f2); color: var(--red-700, #b91c1c); border: 1px solid var(--red-200, #fecaca); }
+.select { appearance: none; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.doc-side__current { color: var(--violet-700); font-weight: 600; }
+.pop { list-style: none; padding: 0; margin: var(--s-5) 0 0; }
+.pop li { border-bottom: 1px solid var(--ink-100, #eee); }
+.pop li a { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding: var(--s-4) 0; color: var(--ink-900); text-decoration: none; }
+.pop li a:hover { color: var(--violet-700); }
+.pop li a svg { flex: none; color: var(--ink-400); }
+.faq__item summary { cursor: pointer; font-weight: 600; }
+#docs-search [data-search-results] a { display: block; padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--ink-100, #eee); color: var(--ink-900); text-decoration: none; }
+#docs-search [data-search-results] a:hover { background: var(--violet-50); }
+@media (max-width: 1023px) { .chat-frame::after { display: none; } }
+.pop li { flex-wrap: wrap; }
+.pop li code { overflow-wrap: anywhere; }
+.code pre, .doc-content pre, main pre { overflow-x: auto; max-width: 100%; }
+.code { min-width: 0; }
+.final__grid > * { min-width: 0; }
+.grid > *, .split > * { min-width: 0; }
+.final__grid { grid-template-columns: minmax(0, 1fr); }
+table.table { overflow-wrap: anywhere; }
+
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="container container--wide site-header__inner">
+    <a class="brand" href="/">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6.4 27.6C8.4 18 13.4 10 24.6 5.4" stroke="#6D1A80" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M8 28.4C9.8 20 14.6 13.6 27 10" stroke="#9622AA" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M9.8 29C11 22.6 16.2 17.6 27.6 15.2" stroke="#B44FD0" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <circle cx="6.6" cy="27.2" r="2.3" fill="#3B0A45"/>
+      </svg>
+      <span class="brand__name">Odoo<em>Claw</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="/docs/" aria-expanded="false" data-disclosure="product">Product
+        <svg class="nav__caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </a>
+      <a class="nav__link nav__link--current" aria-current="page" href="/docs/">Docs</a>
+      <a class="nav__link" href="/changelog/">Changelog</a>
+      <a class="nav__link" href="/services/">Services</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <span aria-current="true">EN</span><a href="/es/" hreflang="es">ES</a>
+      </div>
+      <a class="github-link" href="https://github.com/nicolasramos/odooclaw" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>Star</span><span class="github-link__count num">74</span>
+      </a>
+      <a class="btn btn--primary btn--sm header-cta" href="/docs/install/">Install OdooClaw</a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="disclosure" id="disclosure-product" hidden>
+    <div class="container container--wide">
+      <div class="disclosure__grid">
+            <a class="disclosure__link" href="/docs/security/"><b>Security</b><span>Permissions, ToolGuard, fails closed</span></a>
+            <a class="disclosure__link" href="/benchmarks/"><b>Benchmarks</b><span>Measured tok/s by hardware</span></a>
+            <a class="disclosure__link" href="/compare/"><b>Compare</b><span>Local versus cloud, by category</span></a>
+            <a class="disclosure__link" href="/mcp/"><b>MCP server</b><span>Odoo tools for any MCP client</span></a>
+            <a class="disclosure__link" href="/models/"><b>Models</b><span>Light and Vision, on Hugging Face</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
+  <div class="mobile-menu__inner">
+    <div class="mobile-menu__row">
+      <div class="lang-switch lang-switch--lg" role="group" aria-label="Language">
+        <span aria-current="true">EN</span><a href="/es/" hreflang="es">ES</a>
+      </div>
+      <button class="menu-btn" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <a class="mobile-menu__link" href="/docs/">Docs</a>
+    <a class="mobile-menu__link" href="/changelog/">Changelog</a>
+    <a class="mobile-menu__link" href="/services/">Services</a>
+    <p class="mobile-menu__group">Product</p>
+    <a class="mobile-menu__link mobile-menu__link--sub" href="/docs/security/">Security</a>
+    <a class="mobile-menu__link mobile-menu__link--sub" href="/benchmarks/">Benchmarks</a>
+    <a class="mobile-menu__link mobile-menu__link--sub" href="/compare/">Compare</a>
+    <a class="mobile-menu__link mobile-menu__link--sub" href="/mcp/">MCP server</a>
+    <a class="mobile-menu__link mobile-menu__link--sub" href="/models/">Models</a>
+    <a class="mobile-menu__link" href="https://github.com/nicolasramos/odooclaw" rel="noopener">GitHub</a>
+    <a class="btn btn--primary mobile-menu__cta" href="/docs/install/">Install OdooClaw</a>
+  </div>
+</nav>
+
+<section class="section" style="padding-top:40px">
+  <div class="doc-shell">
+    <aside class="doc-side" aria-label="Documentation">
+  <div class="doc-side__group">
+    <div class="doc-side__label">Get started</div>
+    <ul>
+      <li><a href="/docs/install/">Install</a></li>
+      <li><a href="/docs/quickstart/">Quickstart</a></li>
+      <li><a href="/docs/upgrade/">Upgrade</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
+    <div class="doc-side__label">Concepts</div>
+    <ul>
+      <li><a href="/docs/architecture/">Architecture</a></li>
+      <li><a href="/docs/models/">Models</a></li>
+      <li><a href="/docs/security/">Security</a></li>
+      <li><a href="/docs/memory/">Memory</a></li>
+      <li><a href="/docs/proactive/">Proactive assistance</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
+    <div class="doc-side__label">Tools</div>
+    <ul>
+      <li><a href="/docs/tools/">Tool catalogue</a></li>
+      <li><a href="/docs/tools/accounting/">Accounting</a></li>
+      <li><a href="/docs/tools/inventory/">Inventory</a></li>
+      <li><a href="/docs/tools/workforce/">Workforce</a></li>
+      <li><a href="/docs/tools/views-reports/">Views and reports</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
+    <div class="doc-side__label">Documents</div>
+    <ul>
+      <li><a href="/docs/ocr/">Invoice OCR</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
+    <div class="doc-side__label">Integrations</div>
+    <ul>
+      <li><a href="/docs/channels/" class="doc-side__current" aria-current="page">Channels</a></li>
+      <li><a href="/docs/mcp/">MCP server</a></li>
+      <li><a href="/docs/voice/">Voice</a></li>
+      <li><a href="/docs/browser-copilot/">Browser copilot</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
+    <div class="doc-side__label">Operating</div>
+    <ul>
+      <li><a href="/docs/configuration/">Configuration</a></li>
+      <li><a href="/docs/commands/">Commands</a></li>
+      <li><a href="/docs/operations/">Operations</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
+    <div class="doc-side__label">Help</div>
+    <ul>
+      <li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+      <li><a href="/faq/">FAQ</a></li>
+      <li><a href="/contributing/">Contributing</a></li>
+    </ul>
+  </div>
+    </aside>
+    <main id="main" class="doc-main">
+      <div class="doc-content">
+        <details class="doc-nav">
+  <summary>
+    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+    Documentation menu
+  </summary>
+  <div class="doc-nav__body">
+    <a href="/docs/install/">Install</a>
+    <a href="/docs/quickstart/">Quickstart</a>
+    <a href="/docs/upgrade/">Upgrade</a>
+    <a href="/docs/architecture/">Architecture</a>
+    <a href="/docs/models/">Models</a>
+    <a href="/docs/security/">Security</a>
+    <a href="/docs/memory/">Memory</a>
+    <a href="/docs/proactive/">Proactive assistance</a>
+    <a href="/docs/tools/">Tool catalogue</a>
+    <a href="/docs/tools/accounting/">Accounting</a>
+    <a href="/docs/tools/inventory/">Inventory</a>
+    <a href="/docs/tools/workforce/">Workforce</a>
+    <a href="/docs/tools/views-reports/">Views and reports</a>
+    <a href="/docs/ocr/">Invoice OCR</a>
+    <a href="/docs/channels/">Channels</a>
+    <a href="/docs/mcp/">MCP server</a>
+    <a href="/docs/voice/">Voice</a>
+    <a href="/docs/browser-copilot/">Browser copilot</a>
+    <a href="/docs/configuration/">Configuration</a>
+    <a href="/docs/commands/">Commands</a>
+    <a href="/docs/operations/">Operations</a>
+    <a href="/docs/troubleshooting/">Troubleshooting</a>
+    <a href="/faq/">FAQ</a>
+    <a href="/contributing/">Contributing</a>
+  </div>
+</details>
+        <p class="breadcrumb"><a href="/">Home</a> <span>/</span> <a href="/docs/">Docs</a> <span>/</span> Channels</p>
+        <h1 style="margin-top:var(--s-4)">Channels</h1>
+        <p class="lead" style="margin-top:var(--s-5)">Odoo works out of the box. Every other channel is optional, off by default, and configured in the same file.</p>
+
+    <p>Channels live under <code>channels</code> in <code>config.json</code>. Each one has <code>enabled</code>, an <code>allow_from</code> allowlist and, for group chats, a <code>group_trigger</code>. Enabling one never affects another: a Telegram chat and an Odoo thread keep separate conversation state.</p>
+    <h2 id="allow">The setting that matters: <code>allow_from</code></h2>
+    <p><code>allow_from</code> lists the sender IDs allowed to use the bot. <b>An empty list means everyone.</b> That is right for a private Odoo gateway and wrong for a public Telegram bot: list your user ID, not your username. In groups, anyone who can post can trigger the bot unless <code>group_trigger</code> narrows it.</p>
+    <div class="callout callout--neutral"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 15 14H1L8 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6v3.5M8 11.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div>Tools run with the Odoo permissions of the person asking, so record rules still apply. The allowlist protects your model budget and your chat surface.</div></div>
+    <h2 id="group">Group chats</h2>
+    <p>With no <code>group_trigger</code> the bot answers every message in a group it belongs to. Two ways to narrow it: <code>{"mention_only": true}</code> answers only when mentioned, and <code>{"prefixes": ["!claw"]}</code> answers only to messages starting with a prefix. A mention always wins.</p>
+    <h2 id="telegram">Telegram in four steps</h2>
+    <ol>
+      <li>Talk to <b>@BotFather</b>, send <code>/newbot</code>, copy the token.</li>
+      <li>Send any message to <b>@userinfobot</b> and copy your numeric ID.</li>
+      <li>Enable the channel with that token and that ID.</li>
+      <li>Restart the gateway and message the bot.</li>
+    </ol>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"telegram": {
+  "enabled": true,
+  "token": "123456789:AA...",
+  "allow_from": ["123456789"],
+  "group_trigger": { "mention_only": true }
+}</pre></div>
+    <h2 id="others">The other channels</h2>
+    <table>
+      <thead><tr><th>Channel</th><th>What it needs</th></tr></thead>
+      <tbody>
+        <tr><td>Discord</td><td>Bot token, Message Content Intent enabled, invitation to the server</td></tr>
+        <tr><td>Slack</td><td>Socket Mode, app token (<code>xapp-</code>) and bot token (<code>xoxb-</code>); no public URL</td></tr>
+        <tr><td>WhatsApp</td><td>A bridge at <code>ws://localhost:3001</code>, or native mode with a QR scan</td></tr>
+        <tr><td>WeCom / Feishu / DingTalk</td><td>App credentials from each console; WeCom has three variants</td></tr>
+        <tr><td>LINE / QQ / OneBot</td><td>LINE needs public HTTPS; QQ and OneBot use their own gateway</td></tr>
+      </tbody>
+    </table>
+    <h2 id="models">A different model per channel</h2>
+    <p>Bindings route traffic to an agent, and each agent can carry its own model and workspace. The routing rules are on <a href="/docs/architecture/">the architecture page</a>; the full reference, with every key and the troubleshooting table, is <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/CHANNELS.md" rel="noopener">docs/CHANNELS.md</a> in the repository.</p>
+      </div>
+    </main>
+    
+  </div>
+</section>
+<footer class="site-footer on-dark">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="/">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6.4 27.6C8.4 18 13.4 10 24.6 5.4" stroke="#B44FD0" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M8 28.4C9.8 20 14.6 13.6 27 10" stroke="#D08CE4" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M9.8 29C11 22.6 16.2 17.6 27.6 15.2" stroke="#E9C7F2" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <circle cx="6.6" cy="27.2" r="2.3" fill="#B44FD0"/>
+      </svg>
+          <span class="brand__name">Odoo<em style="color:var(--violet-400)">Claw</em></span>
+        </a>
+        <p>An open source AI assistant for Odoo that runs on your own hardware. MIT runtime, self hosted, no subscriptions.</p>
+      </div>
+      <div class="footer__col">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/#capabilities">Overview</a></li>
+          <li><a href="/docs/security/">Security</a></li>
+          <li><a href="/benchmarks/">Benchmarks</a></li>
+          <li><a href="/compare/">Compare</a></li>
+          <li><a href="/mcp/">MCP server</a></li>
+          <li><a href="/models/">Models</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2>Documentation</h2>
+        <ul>
+          <li><a href="/docs/install/">Install</a></li>
+          <li><a href="/docs/quickstart/">Quickstart</a></li>
+          <li><a href="/docs/architecture/">Architecture</a></li>
+          <li><a href="/docs/configuration/">Configuration</a></li>
+          <li><a href="/docs/tools/">Tool catalogue</a></li>
+          <li><a href="/docs/troubleshooting/">Troubleshooting</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2>Project</h2>
+        <ul>
+          <li><a href="https://github.com/nicolasramos/odooclaw" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/nicolasramos/odooclaw/releases" rel="noopener">Releases</a></li>
+          <li><a href="https://huggingface.co/nicolasramos" rel="noopener">Hugging Face</a></li>
+          <li><a href="/licence/">Licence</a></li>
+          <li><a href="/contributing/">Contributing</a></li>
+          <li><a href="/roadmap/">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="mailto:hola@nicolasramos.es">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <span>© 2026 Nicolás Ramos</span>
+      <span class="footer__licence">Runtime and MCP server: MIT. Odoo modules: AGPL-3 and LGPL-3.</span>
+      <a href="/privacy/">Privacy</a>
+      <a href="/terms/">Terms</a>
+      <a href="/licence/">Licence</a>
+      <a href="/docs/security/disclosure/">Security disclosure</a>
+      <span class="spacer"></span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <span aria-current="true">EN</span><a href="/es/" hreflang="es">ES</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>

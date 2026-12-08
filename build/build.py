@@ -75,16 +75,19 @@ def doc_nav(locale, active):
     if locale == "en":
         groups = [
             ("Get started", [("Install", "/docs/install/"), ("Quickstart", "/docs/quickstart/"), ("Upgrade", "/docs/upgrade/")]),
-            ("Concepts", [("Architecture", "/docs/architecture/"), ("Security", "/docs/security/"), ("Memory", "/docs/memory/"), ("Proactive assistance", "/docs/proactive/")]),
+            ("Concepts", [("Architecture", "/docs/architecture/"), ("Models", "/docs/models/"), ("Security", "/docs/security/"), ("Memory", "/docs/memory/"), ("Proactive assistance", "/docs/proactive/")]),
             ("Tools", [("Tool catalogue", "/docs/tools/"), ("Accounting", "/docs/tools/accounting/"), ("Inventory", "/docs/tools/inventory/"), ("Workforce", "/docs/tools/workforce/"), ("Views and reports", "/docs/tools/views-reports/")]),
             ("Documents", [("Invoice OCR", "/docs/ocr/")]),
-            ("Integrations", [("MCP server", "/docs/mcp/"), ("Voice", "/docs/voice/"), ("Browser copilot", "/docs/browser-copilot/")]),
+            ("Integrations", [("Channels", "/docs/channels/"), ("MCP server", "/docs/mcp/"), ("Voice", "/docs/voice/"), ("Browser copilot", "/docs/browser-copilot/")]),
+            ("Operating", [("Configuration", "/docs/configuration/"), ("Commands", "/docs/commands/"), ("Operations", "/docs/operations/")]),
             ("Help", [("Troubleshooting", "/docs/troubleshooting/"), ("FAQ", "/faq/"), ("Contributing", "/contributing/")]),
         ]
     else:
         groups = [
             ("Empezar", [("Instalación", "/es/docs/install/"), ("Primeros pasos", "/es/docs/quickstart/"), ("Upgrade", "/docs/upgrade/")]),
-            ("Conceptos", [("Arquitectura", "/es/docs/architecture/"), ("Seguridad", "/es/docs/security/"), ("Memoria", "/docs/memory/"), ("Asistencia proactiva", "/docs/proactive/")]),
+            ("Conceptos", [("Arquitectura", "/es/docs/architecture/"), ("Modelos", "/es/docs/models/"), ("Seguridad", "/es/docs/security/"), ("Memoria", "/docs/memory/"), ("Asistencia proactiva", "/docs/proactive/")]),
+            ("Integraciones", [("Canales", "/es/docs/channels/"), ("Servidor MCP", "/docs/mcp/"), ("Voz", "/docs/voice/")]),
+            ("Ejecución", [("Comandos", "/es/docs/commands/"), ("Operación", "/es/docs/operations/")]),
             ("Documentos", [("OCR de facturas", "/es/docs/ocr/")]),
             ("Ayuda", [("Solución de problemas", "/docs/troubleshooting/"), ("FAQ", "/es/faq/")]),
         ]
@@ -635,6 +638,22 @@ for path, mod, crumb, crumb_es, pair in [
     add(pair, dict(path=pair, locale="es", title=d["title"], desc=d["desc"], hreflang_pair=path, active="docs",
                    og="/assets/img/og-docs.png", schema=ld(techarticle(), bc([("Inicio", "/es/"), ("Docs", "/es/docs/"), (crumb_es, pair)]))),
         doc_page("es", pair, crumb_es, d["h1"], d["lead"], d["main"]), "")
+
+for base, mod, crumb_en, crumb_es in [
+    ("channels", C.CHN, "Channels", "Canales"),
+    ("models", C.MDL, "Models", "Modelos"),
+    ("commands", C.CMD, "Commands", "Comandos"),
+    ("operations", C.OPS, "Operations", "Operación"),
+]:
+    p_en, p_es = "/docs/%s/" % base, "/es/docs/%s/" % base
+    d = mod["en"]
+    add(p_en, dict(path=p_en, locale="en", title=d["title"], desc=d["desc"], hreflang_pair=p_es, active="docs",
+                   og="/assets/img/og-docs.png", schema=ld(techarticle(), bc([("Home", "/"), ("Docs", "/docs/"), (crumb_en, p_en)]))),
+        doc_page("en", p_en, crumb_en, d["h1"], d["lead"], d["main"]), "")
+    d = mod["es"]
+    add(p_es, dict(path=p_es, locale="es", title=d["title"], desc=d["desc"], hreflang_pair=p_en, active="docs",
+                   og="/assets/img/og-docs.png", schema=ld(techarticle(), bc([("Inicio", "/es/"), ("Docs", "/es/docs/"), (crumb_es, p_es)]))),
+        doc_page("es", p_es, crumb_es, d["h1"], d["lead"], d["main"]), "")
 
 add("/docs/configuration/", dict(path="/docs/configuration/", locale="en", title=C.CFG["title"], desc=C.CFG["desc"],
     active="docs", schema=ld(techarticle(), bc([("Home", "/"), ("Docs", "/docs/"), ("Configuration", "/docs/configuration/")]))),

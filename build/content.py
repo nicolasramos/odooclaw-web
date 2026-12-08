@@ -308,7 +308,7 @@ h1="Configuration",
 lead="Every option lives, documented, in <code>config.example.json</code> in the repository. This page covers the decisions, not every key.",
 main='''
     <h2 id="model">Which model answers</h2>
-    <p>The default is the pair of small OdooClaw models (Light 1.2B for chat, Vision for documents), downloaded by the installer from Hugging Face. To use a model you already run, point the chat endpoint at any OpenAI-compatible server (llama.cpp, vLLM, Ollama, oMLX) and keep the vision endpoint on the Vision model or disable document reading. The tradeoff is on <a href="/benchmarks/">the benchmarks page</a>: smaller models answer faster with fewer tools in play.</p>
+    <p>The default is the pair of small OdooClaw models (Light 1.2B for chat, Vision for documents), downloaded by the installer from Hugging Face. To use a model you already run, point the chat endpoint at any OpenAI-compatible server (llama.cpp, vLLM, Ollama, oMLX) and keep the vision endpoint on the Vision model or disable document reading. The exact keys and the swap procedure are on <a href="/docs/models/">the models page</a>; the tradeoff is on <a href="/benchmarks/">the benchmarks page</a>: smaller models answer faster with fewer tools in play.</p>
     <h2 id="ports">Ports and network placement</h2>
     <p>The installer prints the two ports it wrote: one for the chat model endpoint and one for vision. The gateway talks to Odoo over HTTP with a shared reply token. Keep both on the private network; nothing on the gateway needs to face the public internet.</p>
     <h2 id="allowlist">What tools may touch</h2>
@@ -323,6 +323,312 @@ main='''
     <p>Turn timeouts, one active turn per conversation, and pagination defaults on list tools. If a deployment needs different numbers, they are configuration, not code.</p>
     <div class="callout callout--neutral"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4M8 5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div>The installer writes the config and prints what it wrote. Re-running it after an upgrade keeps your edits: see <a href="/docs/upgrade/">upgrading</a>.</div></div>''',
 )
+
+# ---------------------------------------------------------------- channels
+CHN = {
+ "en": dict(title="Channels: Telegram, Discord, Slack and WhatsApp",
+            desc="Enable Telegram, Discord, Slack, WhatsApp or WeCom next to Odoo: credentials, who may talk to the bot, and when it answers in groups.",
+            h1="Channels",
+            lead="Odoo works out of the box. Every other channel is optional, off by default, and configured in the same file.",
+            main='''
+    <p>Channels live under <code>channels</code> in <code>config.json</code>. Each one has <code>enabled</code>, an <code>allow_from</code> allowlist and, for group chats, a <code>group_trigger</code>. Enabling one never affects another: a Telegram chat and an Odoo thread keep separate conversation state.</p>
+    <h2 id="allow">The setting that matters: <code>allow_from</code></h2>
+    <p><code>allow_from</code> lists the sender IDs allowed to use the bot. <b>An empty list means everyone.</b> That is right for a private Odoo gateway and wrong for a public Telegram bot: list your user ID, not your username. In groups, anyone who can post can trigger the bot unless <code>group_trigger</code> narrows it.</p>
+    <div class="callout callout--neutral"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 15 14H1L8 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6v3.5M8 11.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div>Tools run with the Odoo permissions of the person asking, so record rules still apply. The allowlist protects your model budget and your chat surface.</div></div>
+    <h2 id="group">Group chats</h2>
+    <p>With no <code>group_trigger</code> the bot answers every message in a group it belongs to. Two ways to narrow it: <code>{"mention_only": true}</code> answers only when mentioned, and <code>{"prefixes": ["!claw"]}</code> answers only to messages starting with a prefix. A mention always wins.</p>
+    <h2 id="telegram">Telegram in four steps</h2>
+    <ol>
+      <li>Talk to <b>@BotFather</b>, send <code>/newbot</code>, copy the token.</li>
+      <li>Send any message to <b>@userinfobot</b> and copy your numeric ID.</li>
+      <li>Enable the channel with that token and that ID.</li>
+      <li>Restart the gateway and message the bot.</li>
+    </ol>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"telegram": {
+  "enabled": true,
+  "token": "123456789:AA...",
+  "allow_from": ["123456789"],
+  "group_trigger": { "mention_only": true }
+}</pre></div>
+    <h2 id="others">The other channels</h2>
+    <table>
+      <thead><tr><th>Channel</th><th>What it needs</th></tr></thead>
+      <tbody>
+        <tr><td>Discord</td><td>Bot token, Message Content Intent enabled, invitation to the server</td></tr>
+        <tr><td>Slack</td><td>Socket Mode, app token (<code>xapp-</code>) and bot token (<code>xoxb-</code>); no public URL</td></tr>
+        <tr><td>WhatsApp</td><td>A bridge at <code>ws://localhost:3001</code>, or native mode with a QR scan</td></tr>
+        <tr><td>WeCom / Feishu / DingTalk</td><td>App credentials from each console; WeCom has three variants</td></tr>
+        <tr><td>LINE / QQ / OneBot</td><td>LINE needs public HTTPS; QQ and OneBot use their own gateway</td></tr>
+      </tbody>
+    </table>
+    <h2 id="models">A different model per channel</h2>
+    <p>Bindings route traffic to an agent, and each agent can carry its own model and workspace. The routing rules are on <a href="/docs/architecture/">the architecture page</a>; the full reference, with every key and the troubleshooting table, is <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/CHANNELS.md" rel="noopener">docs/CHANNELS.md</a> in the repository.</p>'''),
+ "es": dict(title="Canales: Telegram, Discord, Slack y WhatsApp",
+            desc="Activa Telegram, Discord, Slack, WhatsApp o WeCom junto a Odoo: credenciales, quién puede hablar con el bot y cuándo responde en grupos.",
+            h1="Canales",
+            lead="Odoo funciona sin configurar nada. El resto de canales son opcionales, vienen apagados y se configuran en el mismo fichero.",
+            main='''
+    <p>Los canales viven bajo <code>channels</code> en <code>config.json</code>. Cada uno tiene <code>enabled</code>, una lista <code>allow_from</code> y, para grupos, un <code>group_trigger</code>. Activar uno no afecta a otro: un chat de Telegram y un hilo de Odoo mantienen estados separados.</p>
+    <h2 id="allow">El ajuste que importa: <code>allow_from</code></h2>
+    <p><code>allow_from</code> es la lista de identificadores autorizados. <b>Una lista vacía significa todos.</b> Eso está bien en una pasarela privada de Odoo y mal en un bot público de Telegram: pon tu ID numérico, no tu nombre de usuario. En grupos, cualquiera que pueda escribir puede activar el bot salvo que <code>group_trigger</code> lo limite.</p>
+    <div class="callout callout--neutral"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 1.5 15 14H1L8 1.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 6v3.5M8 11.5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div>Las herramientas se ejecutan con los permisos de Odoo de quien pregunta, así que las reglas de registro siguen aplicándose. La lista protege tu gasto de modelo y la superficie de chat.</div></div>
+    <h2 id="group">Chats de grupo</h2>
+    <p>Sin <code>group_trigger</code> el bot responde a todos los mensajes del grupo. Dos formas de limitarlo: <code>{"mention_only": true}</code> responde solo cuando lo mencionan, y <code>{"prefixes": ["!claw"]}</code> solo a mensajes que empiezan por un prefijo. Una mención siempre gana.</p>
+    <h2 id="telegram">Telegram en cuatro pasos</h2>
+    <ol>
+      <li>Habla con <b>@BotFather</b>, envía <code>/newbot</code> y copia el token.</li>
+      <li>Envía cualquier mensaje a <b>@userinfobot</b> y copia tu ID numérico.</li>
+      <li>Activa el canal con ese token y ese ID.</li>
+      <li>Reinicia la pasarela y escribe al bot.</li>
+    </ol>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"telegram": {
+  "enabled": true,
+  "token": "123456789:AA...",
+  "allow_from": ["123456789"],
+  "group_trigger": { "mention_only": true }
+}</pre></div>
+    <h2 id="others">El resto de canales</h2>
+    <table>
+      <thead><tr><th>Canal</th><th>Qué necesita</th></tr></thead>
+      <tbody>
+        <tr><td>Discord</td><td>Token de bot, Message Content Intent activado e invitación al servidor</td></tr>
+        <tr><td>Slack</td><td>Socket Mode, token de app (<code>xapp-</code>) y token de bot (<code>xoxb-</code>); sin URL pública</td></tr>
+        <tr><td>WhatsApp</td><td>Un puente en <code>ws://localhost:3001</code>, o modo nativo con escaneo de QR</td></tr>
+        <tr><td>WeCom / Feishu / DingTalk</td><td>Credenciales de cada consola; WeCom tiene tres variantes</td></tr>
+        <tr><td>LINE / QQ / OneBot</td><td>LINE exige HTTPS público; QQ y OneBot usan su propia pasarela</td></tr>
+      </tbody>
+    </table>
+    <h2 id="models">Un modelo distinto por canal</h2>
+    <p>Los bindings envían el tráfico a un agente, y cada agente puede llevar su propio modelo y espacio de trabajo. Las reglas de enrutado están en <a href="/es/docs/architecture/">la página de arquitectura</a>; la referencia completa, con todas las claves y la tabla de problemas, es <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/CHANNELS.md" rel="noopener">docs/CHANNELS.md</a> en el repositorio.</p>'''),
+}
+
+# ------------------------------------------------------------------ models
+MDL = {
+ "en": dict(title="Choosing and changing the model",
+            desc="Which model answers, how to swap the chat model, how to point invoice OCR at another vision model, and how to verify the change.",
+            h1="Models",
+            lead="Two keys choose the chat model. The vision model belongs to the OCR server. Both are configuration, not code.",
+            main='''
+    <p>OdooClaw talks to any OpenAI-compatible endpoint. The default is the pair of small OdooClaw models the installer downloads; bring your own and nothing else changes.</p>
+    <h2 id="which">Which model answers</h2>
+    <p><code>agents.defaults.model_name</code> picks an alias, and <code>model_list</code> says where that alias lives. The part before the slash in <code>model</code> is the protocol; the rest is the id the endpoint expects.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"agents": { "defaults": { "model_name": "odooclaw-local" } },
+"model_list": [
+  { "model_name": "odooclaw-local",
+    "model": "local/odooclaw-light-1.2b",
+    "api_base": "http://127.0.0.1:8082/v1" },
+  { "model_name": "gpt-4o",
+    "model": "openai/gpt-4o",
+    "api_key": "${OPENAI_API_KEY}" }
+]</pre></div>
+    <h2 id="swap">Changing the chat model</h2>
+    <p>Edit <code>model_list</code> or point <code>model_name</code> at another alias, restart the gateway, and verify with a real turn. There is no hot reload.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw status
+<span class="p">$</span> odooclaw agent -m "hola"
+<span class="p">$</span> curl -s http://127.0.0.1:8082/v1/models</pre></div>
+    <p>To test a model without touching the default: <code>odooclaw agent -m "hola" --model &lt;alias&gt;</code>. Two entries with the same <code>model_name</code> are load-balanced round-robin, which is how you spread two keys or two identical servers.</p>
+    <h2 id="vision">The vision model</h2>
+    <p>Invoice reading is a separate MCP server. Its model is set in that server's environment, not in <code>model_list</code>:</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"ocr-invoice": {
+  "enabled": true,
+  "command": "python3",
+  "args": ["/path/to/skills/ocr-invoice/server.py"],
+  "env": {
+    "VISION_API_BASE": "http://127.0.0.1:8093/v1",
+    "VISION_MODEL": "odooclaw-vision"
+  }
+}</pre></div>
+    <p>Any vision model served over an OpenAI-compatible API works. Changing it does not touch chat, and changing chat does not touch OCR. Restart the gateway after editing: the MCP server reads its environment at start.</p>
+    <h2 id="docs">Full reference</h2>
+    <p>Every field, the publishing convention for our models and the acceleration flags are in <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/MODELS.md" rel="noopener">docs/MODELS.md</a>. The tradeoffs between sizes are on <a href="/benchmarks/">the benchmarks page</a>.</p>'''),
+ "es": dict(title="Elegir y cambiar el modelo",
+            desc="Qué modelo responde, cómo cambiar el modelo de chat, cómo apuntar el OCR a otro modelo de visión y cómo comprobar el cambio.",
+            h1="Modelos",
+            lead="Dos claves eligen el modelo de chat. El de visión pertenece al servidor de OCR. Los dos son configuración, no código.",
+            main='''
+    <p>OdooClaw habla con cualquier endpoint compatible con OpenAI. Por defecto usa los dos modelos pequeños que descarga el instalador; si traes el tuyo, nada más cambia.</p>
+    <h2 id="which">Qué modelo responde</h2>
+    <p><code>agents.defaults.model_name</code> elige un alias, y <code>model_list</code> dice dónde vive. La parte antes de la barra en <code>model</code> es el protocolo; el resto es el identificador que espera el endpoint.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"agents": { "defaults": { "model_name": "odooclaw-local" } },
+"model_list": [
+  { "model_name": "odooclaw-local",
+    "model": "local/odooclaw-light-1.2b",
+    "api_base": "http://127.0.0.1:8082/v1" },
+  { "model_name": "gpt-4o",
+    "model": "openai/gpt-4o",
+    "api_key": "${OPENAI_API_KEY}" }
+]</pre></div>
+    <h2 id="swap">Cambiar el modelo de chat</h2>
+    <p>Edita <code>model_list</code> o apunta <code>model_name</code> a otro alias, reinicia la pasarela y compruébalo con un turno real. No hay recarga en caliente.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw status
+<span class="p">$</span> odooclaw agent -m "hola"
+<span class="p">$</span> curl -s http://127.0.0.1:8082/v1/models</pre></div>
+    <p>Para probar un modelo sin tocar el de por defecto: <code>odooclaw agent -m "hola" --model &lt;alias&gt;</code>. Dos entradas con el mismo <code>model_name</code> se reparten en round-robin, útil para dos claves o dos servidores idénticos.</p>
+    <h2 id="vision">El modelo de visión</h2>
+    <p>La lectura de facturas es un servidor MCP aparte. Su modelo se define en el entorno de ese servidor, no en <code>model_list</code>:</p>
+    <div class="code"><div class="code__head"><span class="code__lang">json</span><button class="copy-btn" type="button">Copy</button></div><pre>"ocr-invoice": {
+  "enabled": true,
+  "command": "python3",
+  "args": ["/path/to/skills/ocr-invoice/server.py"],
+  "env": {
+    "VISION_API_BASE": "http://127.0.0.1:8093/v1",
+    "VISION_MODEL": "odooclaw-vision"
+  }
+}</pre></div>
+    <p>Cualquier modelo de visión servido por una API compatible con OpenAI vale. Cambiarlo no afecta al chat, y cambiar el chat no afecta al OCR. Reinicia la pasarela tras editar: el servidor MCP lee su entorno al arrancar.</p>
+    <h2 id="docs">Referencia completa</h2>
+    <p>Todos los campos, la convención de publicación de nuestros modelos y los flags de aceleración están en <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/MODELS.md" rel="noopener">docs/MODELS.md</a>. El equilibrio entre tamaños está en <a href="/benchmarks/">la página de rendimiento</a>.</p>'''),
+}
+
+# ---------------------------------------------------------------- commands
+CMD = {
+ "en": dict(title="Command reference",
+            desc="Every odooclaw subcommand and flag: gateway, agent, cron, knowledge, skills, session, auth, onboard and migrate, with the daily commands.",
+            h1="Commands",
+            lead="One binary. Every subcommand reads the same config and the same workspace.",
+            main='''
+    <p>The configuration is <code>$ODOOCLAW_HOME/config.json</code>, or <code>~/.odooclaw/config.json</code> when the variable is unset. The same home holds the workspace, memory and knowledge base, so commands and the gateway always agree.</p>
+    <h2 id="table">The commands</h2>
+    <table>
+      <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td><code>onboard</code></td><td>Creates the config and workspace on first run</td></tr>
+        <tr><td><code>gateway</code></td><td>Runs the process: channels, webhooks, cron, agent</td></tr>
+        <tr><td><code>agent</code></td><td>Talks to the agent from the terminal</td></tr>
+        <tr><td><code>status</code></td><td>Version, config path, workspace, default model</td></tr>
+        <tr><td><code>cron</code></td><td>Scheduled agent jobs</td></tr>
+        <tr><td><code>knowledge</code></td><td>Knowledge base: add, index, search, list</td></tr>
+        <tr><td><code>skills</code></td><td>List, search, install and remove skills</td></tr>
+        <tr><td><code>session</code></td><td>Inspect sessions without running the agent</td></tr>
+        <tr><td><code>auth</code></td><td>OAuth login/logout and available models</td></tr>
+        <tr><td><code>migrate</code></td><td>Imports an existing <code>*claw</code> install</td></tr>
+      </tbody>
+    </table>
+    <h2 id="daily">The ones you use daily</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw gateway                 # run it
+<span class="p">$</span> odooclaw gateway --debug         # verbose logs
+<span class="p">$</span> odooclaw agent -m "hola"         # one turn
+<span class="p">$</span> odooclaw agent -m "hola" --model odooclaw-local
+<span class="p">$</span> odooclaw status
+<span class="p">$</span> odooclaw cron list
+<span class="p">$</span> odooclaw knowledge search "factura rectificativa"
+<span class="p">$</span> odooclaw session list --user 42</pre></div>
+    <h2 id="cron">A scheduled job</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw cron add --name "impagos\\
+    --message "resume las facturas vencidas" --every 1800
+<span class="p">$</span> odooclaw cron add -n "resumen" -m "resumen del día\\
+    -c "0 9 * * *" -d --channel telegram --to 123456789</pre></div>
+    <h2 id="flags">Every flag</h2>
+    <p>The full reference, flag by flag, is <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/COMMANDS.md" rel="noopener">docs/COMMANDS.md</a>. <code>odooclaw &lt;command&gt; --help</code> prints the same from the binary.</p>'''),
+ "es": dict(title="Referencia de comandos",
+            desc="Todos los subcomandos y flags de odooclaw: gateway, agent, cron, knowledge, skills, session, auth, onboard y migrate, con los de cada día.",
+            h1="Comandos",
+            lead="Un binario. Todos los subcomandos leen la misma configuración y el mismo espacio de trabajo.",
+            main='''
+    <p>La configuración es <code>$ODOOCLAW_HOME/config.json</code>, o <code>~/.odooclaw/config.json</code> si la variable no está definida. Ese mismo directorio guarda el espacio de trabajo, la memoria y la base de conocimiento, así que comandos y pasarela siempre coinciden.</p>
+    <h2 id="table">Los comandos</h2>
+    <table>
+      <thead><tr><th>Comando</th><th>Qué hace</th></tr></thead>
+      <tbody>
+        <tr><td><code>onboard</code></td><td>Crea la configuración y el espacio de trabajo en el primer arranque</td></tr>
+        <tr><td><code>gateway</code></td><td>Ejecuta el proceso: canales, webhooks, cron, agente</td></tr>
+        <tr><td><code>agent</code></td><td>Habla con el agente desde la terminal</td></tr>
+        <tr><td><code>status</code></td><td>Versión, ruta de config, espacio de trabajo, modelo por defecto</td></tr>
+        <tr><td><code>cron</code></td><td>Tareas programadas del agente</td></tr>
+        <tr><td><code>knowledge</code></td><td>Base de conocimiento: add, index, search, list</td></tr>
+        <tr><td><code>skills</code></td><td>Listar, buscar, instalar y quitar skills</td></tr>
+        <tr><td><code>session</code></td><td>Inspeccionar sesiones sin ejecutar el agente</td></tr>
+        <tr><td><code>auth</code></td><td>Login/logout OAuth y modelos disponibles</td></tr>
+        <tr><td><code>migrate</code></td><td>Importa una instalación existente de <code>*claw</code></td></tr>
+      </tbody>
+    </table>
+    <h2 id="daily">Los de cada día</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw gateway                 # arrancarlo
+<span class="p">$</span> odooclaw gateway --debug         # logs detallados
+<span class="p">$</span> odooclaw agent -m "hola"         # un turno
+<span class="p">$</span> odooclaw agent -m "hola" --model odooclaw-local
+<span class="p">$</span> odooclaw status
+<span class="p">$</span> odooclaw cron list
+<span class="p">$</span> odooclaw knowledge search "factura rectificativa"
+<span class="p">$</span> odooclaw session list --user 42</pre></div>
+    <h2 id="cron">Una tarea programada</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw cron add --name "impagos\\
+    --message "resume las facturas vencidas" --every 1800
+<span class="p">$</span> odooclaw cron add -n "resumen" -m "resumen del día\\
+    -c "0 9 * * *" -d --channel telegram --to 123456789</pre></div>
+    <h2 id="flags">Todos los flags</h2>
+    <p>La referencia completa, flag a flag, es <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/COMMANDS.md" rel="noopener">docs/COMMANDS.md</a>. <code>odooclaw &lt;comando&gt; --help</code> imprime lo mismo desde el binario.</p>'''),
+}
+
+# --------------------------------------------------------------- operations
+OPS = {
+ "en": dict(title="Run, update and back up OdooClaw",
+            desc="Start and stop the gateway with systemd or Docker, check health, update without losing your config, and back up the one directory that matters.",
+            h1="Running and operating",
+            lead="One process, one directory to back up, two endpoints to watch.",
+            main='''
+    <p>The gateway is a single long-lived process. Start it, restart it after a config change, and keep it alive with systemd or Docker. Everything it writes lives under <code>$ODOOCLAW_HOME</code>.</p>
+    <h2 id="start">Start and stop</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw gateway          # foreground
+<span class="p">$</span> odooclaw gateway --debug  # verbose
+<span class="p"># Ctrl+C or SIGTERM stops it cleanly</pre></div>
+    <h2 id="health">Is it alive?</h2>
+    <p><code>/ready</code> says whether startup finished (channels up, webhooks listening); <code>/health</code> reports the process and its checks. Use <code>/ready</code> for probes and <code>/health</code> when a human is looking.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> curl -s http://127.0.0.1:18790/ready
+<span class="p">$</span> curl -s http://127.0.0.1:18790/health</pre></div>
+    <h2 id="systemd">Under systemd</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">ini</span><button class="copy-btn" type="button">Copy</button></div><pre>[Service]
+User=odooclaw
+Environment=ODOOCLAW_HOME=/opt/odooclaw
+ExecStart=/opt/odooclaw/build/odooclaw gateway
+Restart=on-failure
+RestartSec=5</pre></div>
+    <p><code>Restart=on-failure</code>, not <code>always</code>: a clean exit from a bad command should not loop. Logs go to the journal (<code>journalctl -u odooclaw -f</code>).</p>
+    <h2 id="docker">Under Docker</h2>
+    <p>The repository ships a compose file with two profiles, <code>gateway</code> and <code>agent</code>, mounting <code>./data</code> on <code>/root/.odooclaw</code>. On an empty volume the entrypoint runs <code>onboard</code> once; edit the config it writes and start the service again.</p>
+    <h2 id="update">Update without losing your edits</h2>
+    <p>Use the safe updater, not a bare <code>git pull</code>:</p>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> ./scripts/update-odooclaw.sh --dry-run
+<span class="p">$</span> ./scripts/update-odooclaw.sh
+<span class="p">$</span> make build && systemctl restart odooclaw</pre></div>
+    <p>It never touches <code>workspace/**</code>, <code>config/**</code> or <code>.env*</code>, so instructions, skills and credentials survive. Roll back by checking out the previous tag and rebuilding.</p>
+    <h2 id="backup">Back up one directory</h2>
+    <p><code>config.json</code> plus <code>workspace/</code> is the whole state: instructions, skills, memory and the knowledge base. Stop the gateway, tar the home, done. Restore it on the new machine and check <code>odooclaw status</code> and <code>/ready</code>.</p>
+    <p>The full guide, including the common-operations table, is <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/OPERATIONS.md" rel="noopener">docs/OPERATIONS.md</a>.</p>'''),
+ "es": dict(title="Ejecutar, actualizar y respaldar OdooClaw",
+            desc="Arranca y para la pasarela con systemd o Docker, comprueba la salud, actualiza sin perder tu configuración y respalda el único directorio que importa.",
+            h1="Ejecución y operación",
+            lead="Un proceso, un directorio que respaldar, dos endpoints que vigilar.",
+            main='''
+    <p>La pasarela es un único proceso de larga duración. Arráncala, reiníciala tras cada cambio de configuración y mantenla viva con systemd o Docker. Todo lo que escribe vive bajo <code>$ODOOCLAW_HOME</code>.</p>
+    <h2 id="start">Arrancar y parar</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw gateway          # en primer plano
+<span class="p">$</span> odooclaw gateway --debug  # con detalle
+<span class="p"># Ctrl+C o SIGTERM la paran de forma limpia</pre></div>
+    <h2 id="health">¿Está viva?</h2>
+    <p><code>/ready</code> dice si terminó el arranque (canales arriba, webhooks escuchando); <code>/health</code> informa del proceso y sus comprobaciones. Usa <code>/ready</code> para sondas y <code>/health</code> cuando lo mira una persona.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> curl -s http://127.0.0.1:18790/ready
+<span class="p">$</span> curl -s http://127.0.0.1:18790/health</pre></div>
+    <h2 id="systemd">Con systemd</h2>
+    <div class="code"><div class="code__head"><span class="code__lang">ini</span><button class="copy-btn" type="button">Copy</button></div><pre>[Service]
+User=odooclaw
+Environment=ODOOCLAW_HOME=/opt/odooclaw
+ExecStart=/opt/odooclaw/build/odooclaw gateway
+Restart=on-failure
+RestartSec=5</pre></div>
+    <p><code>Restart=on-failure</code>, no <code>always</code>: una salida limpia de un comando mal escrito no debe entrar en bucle. Los logs van al journal (<code>journalctl -u odooclaw -f</code>).</p>
+    <h2 id="docker">Con Docker</h2>
+    <p>El repositorio trae un compose con dos perfiles, <code>gateway</code> y <code>agent</code>, que monta <code>./data</code> en <code>/root/.odooclaw</code>. Con el volumen vacío el entrypoint ejecuta <code>onboard</code> una vez; edita la configuración que escribe y arranca el servicio de nuevo.</p>
+    <h2 id="update">Actualizar sin perder tus cambios</h2>
+    <p>Usa el actualizador seguro, no un <code>git pull</code> a pelo:</p>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> ./scripts/update-odooclaw.sh --dry-run
+<span class="p">$</span> ./scripts/update-odooclaw.sh
+<span class="p">$</span> make build && systemctl restart odooclaw</pre></div>
+    <p>Nunca toca <code>workspace/**</code>, <code>config/**</code> ni <code>.env*</code>, así que instrucciones, skills y credenciales sobreviven. Para volver atrás, haz checkout de la etiqueta anterior y recompila.</p>
+    <h2 id="backup">Respaldar un solo directorio</h2>
+    <p><code>config.json</code> más <code>workspace/</code> es todo el estado: instrucciones, skills, memoria y base de conocimiento. Para la pasarela, empaqueta el home y listo. Restáuralo en la máquina nueva y comprueba <code>odooclaw status</code> y <code>/ready</code>.</p>
+    <p>La guía completa, con la tabla de operaciones habituales, es <a href="https://github.com/nicolasramos/odooclaw/blob/main/odooclaw/docs/OPERATIONS.md" rel="noopener">docs/OPERATIONS.md</a>.</p>'''),
+}
 
 # ------------------------------------------------------------ troubleshooting
 TRS = dict(
