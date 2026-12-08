@@ -144,6 +144,8 @@ table.table { overflow-wrap: anywhere; }
     <div class="doc-side__label">Concepts</div>
     <ul>
       <li><a href="/docs/architecture/">Architecture</a></li>
+      <li><a href="/docs/models/">Models</a></li>
+      <li><a href="/docs/agents/">Agents and routing</a></li>
       <li><a href="/docs/security/">Security</a></li>
       <li><a href="/docs/memory/" class="doc-side__current" aria-current="page">Memory</a></li>
       <li><a href="/docs/proactive/">Proactive assistance</a></li>
@@ -168,9 +170,23 @@ table.table { overflow-wrap: anywhere; }
   <div class="doc-side__group">
     <div class="doc-side__label">Integrations</div>
     <ul>
+      <li><a href="/docs/channels/">Channels</a></li>
+      <li><a href="/docs/skills/">Skills</a></li>
       <li><a href="/docs/mcp/">MCP server</a></li>
       <li><a href="/docs/voice/">Voice</a></li>
       <li><a href="/docs/browser-copilot/">Browser copilot</a></li>
+    </ul>
+  </div>
+  <div class="doc-side__group">
+    <div class="doc-side__label">Operating</div>
+    <ul>
+      <li><a href="/docs/configuration/">Configuration</a></li>
+      <li><a href="/docs/config-reference/">Configuration reference</a></li>
+      <li><a href="/docs/commands/">Commands</a></li>
+      <li><a href="/docs/operations/">Operations</a></li>
+      <li><a href="/docs/scheduling/">Scheduling</a></li>
+      <li><a href="/docs/tools-config/">Tools configuration</a></li>
+      <li><a href="/docs/launcher/">Launcher</a></li>
     </ul>
   </div>
   <div class="doc-side__group">
@@ -194,6 +210,8 @@ table.table { overflow-wrap: anywhere; }
     <a href="/docs/quickstart/">Quickstart</a>
     <a href="/docs/upgrade/">Upgrade</a>
     <a href="/docs/architecture/">Architecture</a>
+    <a href="/docs/models/">Models</a>
+    <a href="/docs/agents/">Agents and routing</a>
     <a href="/docs/security/">Security</a>
     <a href="/docs/memory/">Memory</a>
     <a href="/docs/proactive/">Proactive assistance</a>
@@ -203,9 +221,17 @@ table.table { overflow-wrap: anywhere; }
     <a href="/docs/tools/workforce/">Workforce</a>
     <a href="/docs/tools/views-reports/">Views and reports</a>
     <a href="/docs/ocr/">Invoice OCR</a>
+    <a href="/docs/channels/">Channels</a>
+    <a href="/docs/skills/">Skills</a>
     <a href="/docs/mcp/">MCP server</a>
     <a href="/docs/voice/">Voice</a>
     <a href="/docs/browser-copilot/">Browser copilot</a>
+    <a href="/docs/configuration/">Configuration</a>
+    <a href="/docs/config-reference/">Configuration reference</a>
+    <a href="/docs/commands/">Commands</a>
+    <a href="/docs/operations/">Operations</a>
+    <a href="/docs/scheduling/">Scheduling</a>
+    <a href="/docs/tools-config/">Tools configuration</a>
     <a href="/docs/troubleshooting/">Troubleshooting</a>
     <a href="/faq/">FAQ</a>
     <a href="/contributing/">Contributing</a>
@@ -221,6 +247,18 @@ table.table { overflow-wrap: anywhere; }
     <p>In the gateway workspace, on your server, as plain files and an index you can rebuild. Delete the directory and the memory is gone. There is no cloud side.</p>
     <h2 id="scope">Scope</h2>
     <p>Memory is per workspace and per database. A conversation in one database does not leak into another's answers.</p>
+    <h2 id="files">What is on disk</h2>
+    <p>Under <code>&lt;workspace&gt;/memory/</code> the SQLite stores hold the hot layer, the scoped historical layer and the recipes; under <code>&lt;workspace&gt;/knowledge/</code> the knowledge base keeps its markdown sources and <code>kb.sqlite</code>. Both are yours: copy them, inspect them, delete them.</p>
+    <h2 id="knowledge">The knowledge base</h2>
+    <p>Drop markdown files in <code>&lt;workspace&gt;/knowledge/</code> and index them, or add entries from the CLI. Retrieval injects only the few relevant tool schemas instead of all 130+.</p>
+    <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> odooclaw knowledge add "Cierres de IVA" "..." --category workflow --tags tax
+<span class="p">$</span> odooclaw knowledge index
+<span class="p">$</span> odooclaw knowledge search "factura rectificativa" --limit 5
+<span class="p">$</span> odooclaw knowledge list</pre></div>
+    <h2 id="session">Structured session state</h2>
+    <p>Beyond the transcript, a session keeps business state: the partner, company or document in play, and any confirmation waiting for the user. That is what lets a follow-up like "and the second one?" mean something. Closing a session writes a summary; with <code>skills.self_improvement.promote_on_session_close</code> it can also propose a skill.</p>
+    <h2 id="engram">Strategic memory through Engram</h2>
+    <p>Set <code>engram.enabled</code> and <code>engram.mcp_server</code> to connect an Engram MCP server. It adds a cross-session, cross-project memory next to the local one; the local layers keep working if it is off.</p>
       </div>
     </main>
     
