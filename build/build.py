@@ -14,6 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "build"))
 import shell as SH
 import content as C
+import cases as K
 from shell import BASE, DATA
 
 MOCK = os.path.join(ROOT, "build", "mockups")
@@ -783,6 +784,26 @@ OUT["/docs/"] = OUT["/docs/"].replace(
       <input class="input" id="dq" type="search" placeholder="install, ocr, security…" autocomplete="off">
       <div data-search-results hidden style="border:1px solid var(--ink-200);border-radius:var(--r-md);margin-top:var(--s-2);background:var(--paper)"></div>
     </div>''' % idx_json)
+
+# ---- use cases (EN + ES)
+add("/cases/", dict(path="/cases/", locale="en", title=K.INDEX["title"]["en"], desc=K.INDEX["desc"]["en"],
+                    active="cases", hreflang_pair="/es/cases/", lang_pair="/es/cases/"),
+    K.index_body("en"), K.CSS)
+add("/es/cases/", dict(path="/es/cases/", locale="es", title=K.INDEX["title"]["es"], desc=K.INDEX["desc"]["es"],
+                       active="cases", hreflang_pair="/cases/", lang_pair="/cases/"),
+    K.index_body("es"), K.CSS)
+for _c in K.CASES:
+    _slug = _c["slug"]
+    _schema_en, _body_en = K.case_body(_c, "en")
+    add("/cases/%s/" % _slug, dict(path="/cases/%s/" % _slug, locale="en",
+        title="%s | OdooClaw case" % _c["title"]["en"], desc=_c["desc"]["en"], active="cases",
+        hreflang_pair="/es/cases/%s/" % _slug, lang_pair="/es/cases/%s/" % _slug, schema=_schema_en),
+        _body_en, K.CSS)
+    _schema_es, _body_es = K.case_body(_c, "es")
+    add("/es/cases/%s/" % _slug, dict(path="/es/cases/%s/" % _slug, locale="es",
+        title="%s | Caso de OdooClaw" % _c["title"]["es"], desc=_c["desc"]["es"], active="cases",
+        hreflang_pair="/cases/%s/" % _slug, lang_pair="/cases/%s/" % _slug, schema=_schema_es),
+        _body_es, K.CSS)
 
 # ---- robots, sitemap, manifest, security.txt
 GENERATED["robots.txt"] = "User-agent: *\nAllow: /\nSitemap: %s/sitemap.xml\n" % BASE
