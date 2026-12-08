@@ -108,14 +108,15 @@ def _inject(text, d):
     return re.sub(r"\{\{(\w+)\}\}", sub, text)
 
 
-def header(data, locale, active):
-    """active: one of product, docs, changelog, services, or None."""
+def header(data, locale, active, lang_pair=None):
+    """active: one of product, docs, cases, changelog, services, or None."""
     d = data or DATA
     home = "/es/" if locale == "es" else "/"
     docs = "/es/docs/" if locale == "es" else "/docs/"
     changelog = "/changelog/"
     services = "/es/services/" if locale == "es" else "/services/"
-    other = "/es/" if locale == "en" else "/"
+    cases = "/es/cases/" if locale == "es" else "/cases/"
+    other = lang_pair or ("/es/" if locale == "en" else "/")
     other_lang = "es" if locale == "en" else "en"
 
     def cls(name):
@@ -142,6 +143,7 @@ def header(data, locale, active):
         <svg class="nav__caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
       </a>
       <a{cls("docs")} href="{docs}">Docs</a>
+      <a{cls("cases")} href="{cases}">{"Casos" if locale == "es" else "Cases"}</a>
       <a{cls("changelog")} href="{changelog}">{"Novedades (EN)" if locale == "es" else "Changelog"}</a>
       <a{cls("services")} href="{services}">{"Servicios" if locale == "es" else "Services"}</a>
     </nav>
@@ -181,6 +183,7 @@ def header(data, locale, active):
       </button>
     </div>
     <a class="mobile-menu__link" href="{docs}">Docs</a>
+    <a class="mobile-menu__link" href="{cases}">{"Casos" if locale == "es" else "Cases"}</a>
     <a class="mobile-menu__link" href="{changelog}">{"Novedades (EN)" if locale == "es" else "Changelog"}</a>
     <a class="mobile-menu__link" href="{services}">{"Servicios" if locale == "es" else "Services"}</a>
     <p class="mobile-menu__group">{"Producto" if locale == "es" else "Product"}</p>
@@ -192,20 +195,22 @@ def header(data, locale, active):
 '''
 
 
-def footer(data, locale):
+def footer(data, locale, lang_pair=None):
     d = data or DATA
     home = "/es/" if locale == "es" else "/"
     docs = "/es/docs/" if locale == "es" else "/docs/"
     services = "/es/services/" if locale == "es" else "/services/"
     faq = "/es/faq/" if locale == "es" else "/faq/"
     support = "/es/support/" if locale == "es" else "/support/"
-    other = "/es/" if locale == "en" else "/"
+    cases = "/es/cases/" if locale == "es" else "/cases/"
+    other = lang_pair or ("/es/" if locale == "en" else "/")
     other_lang = "es" if locale == "en" else "en"
 
     col_product = f"""<div class="footer__col">
         <h2>Product</h2>
         <ul>
           <li><a href="{home}#capabilities">Overview</a></li>
+          <li><a href="{cases}">{"Casos de uso" if locale == "es" else "Use cases"}</a></li>
           <li><a href="{docs}security/">Security</a></li>
           <li><a href="/benchmarks/">Benchmarks</a></li>
           <li><a href="/compare/">Compare</a></li>
@@ -305,6 +310,6 @@ def render(page, data, body, page_css=""):
     if css:
         extra_head = css
     head_html = head({**page, "extra_head": extra_head}, d)
-    header_html = header(d, locale, page.get("active"))
-    footer_html = footer(d, locale)
+    header_html = header(d, locale, page.get("active"), page.get("lang_pair"))
+    footer_html = footer(d, locale, page.get("lang_pair"))
     return head_html + header_html + body + footer_html

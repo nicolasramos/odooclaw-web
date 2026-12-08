@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuestas de reposición con movimientos reales | Caso de OdooClaw</title>
+<meta name="description" content="Lee reglas de reposición y salidas, calcula la previsión y propone qué comprar, qué esperar y qué no.">
+<link rel="canonical" href="https://odooclaw.dev/es/cases/stock/">
+    <link rel="alternate" hreflang="es" href="https://odooclaw.dev/es/cases/stock/">
+    <link rel="alternate" hreflang="en" href="https://odooclaw.dev/cases/stock/">
+    <link rel="alternate" hreflang="x-default" href="https://odooclaw.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OdooClaw">
+<meta property="og:title" content="Propuestas de reposición con movimientos reales | Caso de OdooClaw">
+<meta property="og:description" content="Lee reglas de reposición y salidas, calcula la previsión y propone qué comprar, qué esperar y qué no.">
+<meta property="og:url" content="https://odooclaw.dev/es/cases/stock/">
+<meta property="og:image" content="https://odooclaw.dev/assets/img/og-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Propuestas de reposición con movimientos reales","description":"Lee reglas de reposición y salidas, calcula la previsión y propone qué comprar, qué esperar y qué no.","inLanguage":"es","author":{"@type":"Person","name":"Nicolás Ramos"}},{"@type":"VideoObject","name":"Propuestas de reposición con movimientos reales","description":"Lee reglas de reposición y salidas, calcula la previsión y propone qué comprar, qué esperar y qué no.","thumbnailUrl":"https://odooclaw.dev/assets/img/cases/stock.jpg","contentUrl":"https://odooclaw.dev/assets/video/cases/stock.mp4","uploadDate":"2026-12-08","duration":"PT36S"}]}</script>
+<link rel="icon" type="image/png" sizes="512x512" href="/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+    <link rel="preload" href="/assets/fonts/inter-tight-400700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/css/tokens.css">
+<link rel="stylesheet" href="/assets/css/components.css">
+<style>
+
+.form-status { padding: var(--s-3) var(--s-4); border-radius: var(--r-md); font-size: .875rem; margin-top: var(--s-3); }
+.form-status--ok { background: var(--green-50); color: var(--green-700, #166534); border: 1px solid var(--green-200, #bbf7d0); }
+.form-status--err { background: var(--red-50, #fef2f2); color: var(--red-700, #b91c1c); border: 1px solid var(--red-200, #fecaca); }
+.select { appearance: none; background: var(--paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%236b7280' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center; }
+.doc-side__current { color: var(--violet-700); font-weight: 600; }
+.pop { list-style: none; padding: 0; margin: var(--s-5) 0 0; }
+.pop li { border-bottom: 1px solid var(--ink-100, #eee); }
+.pop li a { display: flex; justify-content: space-between; align-items: center; gap: var(--s-4); padding: var(--s-4) 0; color: var(--ink-900); text-decoration: none; }
+.pop li a:hover { color: var(--violet-700); }
+.pop li a svg { flex: none; color: var(--ink-400); }
+.faq__item summary { cursor: pointer; font-weight: 600; }
+#docs-search [data-search-results] a { display: block; padding: var(--s-3) var(--s-4); border-bottom: 1px solid var(--ink-100, #eee); color: var(--ink-900); text-decoration: none; }
+#docs-search [data-search-results] a:hover { background: var(--violet-50); }
+@media (max-width: 1023px) { .chat-frame::after { display: none; } }
+.pop li { flex-wrap: wrap; }
+.pop li code { overflow-wrap: anywhere; }
+.code pre, .doc-content pre, main pre { overflow-x: auto; max-width: 100%; }
+.code { min-width: 0; }
+.final__grid > * { min-width: 0; }
+.grid > *, .split > * { min-width: 0; }
+.final__grid { grid-template-columns: minmax(0, 1fr); }
+table.table { overflow-wrap: anywhere; }
+
+
+.eyebrow a { color: inherit; }
+.case-video { margin: 0; }
+.case-video video { display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 4 / 5;
+  object-fit: cover; margin: 0 auto; border-radius: var(--r-lg); background: #0B0710;
+  box-shadow: 0 24px 60px rgba(11,7,16,.18); }
+.case-video figcaption { margin-top: var(--s-3); text-align: center; font-size: .8125rem; color: var(--ink-500); }
+.case-steps { counter-reset: step; list-style: none; padding: 0; margin: var(--s-5) 0; }
+.case-steps li { position: relative; padding: 0 0 var(--s-4) 44px; border-left: 1px solid var(--ink-100, #eee); margin-left: 14px; }
+.case-steps li:last-child { border-left-color: transparent; padding-bottom: 0; }
+.case-steps li::before { counter-increment: step; content: counter(step); position: absolute; left: -15px; top: -2px;
+  width: 28px; height: 28px; border-radius: 50%; background: var(--violet-600, #9622AA); color: #fff;
+  font-size: .8125rem; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.case-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s-4); margin: var(--s-5) 0; }
+.case-metric { border: 1px solid var(--ink-100, #eee); border-radius: var(--r-md); padding: var(--s-4); }
+.case-metric .num { display: block; font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; color: var(--violet-700, #6D1A80); }
+.case-metric span:last-child { font-size: .8125rem; color: var(--ink-500); }
+.case-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s-5); margin-top: var(--s-5); }
+.case-card { overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+.case-card img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; display: block; }
+.case-card__cat { font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--violet-700, #6D1A80); font-weight: 700; }
+.case-card .card__title { font-size: 1.0625rem; margin: var(--s-2) 0; }
+.case-card--cta { background: #0B0710; color: #F4F1EA; justify-content: center; min-height: 320px; }
+.case-card--cta .case-card__cat { color: #E9C7F2; }
+.case-card--cta .small { color: rgba(244,241,234,.72); }
+.case-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); margin: var(--s-6) 0; }
+@media (max-width: 640px) { .case-video video { max-width: 100%; } }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<header class="site-header">
+  <div class="container container--wide site-header__inner">
+    <a class="brand" href="/es/">
+      <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6.4 27.6C8.4 18 13.4 10 24.6 5.4" stroke="#6D1A80" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M8 28.4C9.8 20 14.6 13.6 27 10" stroke="#9622AA" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M9.8 29C11 22.6 16.2 17.6 27.6 15.2" stroke="#B44FD0" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <circle cx="6.6" cy="27.2" r="2.3" fill="#3B0A45"/>
+      </svg>
+      <span class="brand__name">Odoo<em>Claw</em></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a class="nav__link" href="/es/docs/" aria-expanded="false" data-disclosure="product">Producto
+        <svg class="nav__caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+      </a>
+      <a class="nav__link" href="/es/docs/">Docs</a>
+      <a class="nav__link nav__link--current" aria-current="page" href="/es/cases/">Casos</a>
+      <a class="nav__link" href="/changelog/">Novedades (EN)</a>
+      <a class="nav__link" href="/es/services/">Servicios</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <span aria-current="true">ES</span><a href="/cases/stock/" hreflang="en">EN</a>
+      </div>
+      <a class="github-link" href="https://github.com/nicolasramos/odooclaw" rel="noopener">
+        <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        <span>Star</span><span class="github-link__count num">74</span>
+      </a>
+      <a class="btn btn--primary btn--sm header-cta" href="/es/docs/install/">Instalar OdooClaw</a>
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="disclosure" id="disclosure-product" hidden>
+    <div class="container container--wide">
+      <div class="disclosure__grid">
+            <a class="disclosure__link" href="/docs/security/"><b>Security</b><span>Permissions, ToolGuard, fails closed</span></a>
+            <a class="disclosure__link" href="/benchmarks/"><b>Benchmarks</b><span>Measured tok/s by hardware</span></a>
+            <a class="disclosure__link" href="/compare/"><b>Compare</b><span>Local versus cloud, by category</span></a>
+            <a class="disclosure__link" href="/mcp/"><b>MCP server</b><span>Odoo tools for any MCP client</span></a>
+            <a class="disclosure__link" href="/models/"><b>Models</b><span>Light and Vision, on Hugging Face</span></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobile-menu" aria-label="Menu" hidden>
+  <div class="mobile-menu__inner">
+    <div class="mobile-menu__row">
+      <div class="lang-switch lang-switch--lg" role="group" aria-label="Language">
+        <span aria-current="true">ES</span><a href="/cases/stock/" hreflang="en">EN</a>
+      </div>
+      <button class="menu-btn" aria-label="Cerrar menú">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <a class="mobile-menu__link" href="/es/docs/">Docs</a>
+    <a class="mobile-menu__link" href="/es/cases/">Casos</a>
+    <a class="mobile-menu__link" href="/changelog/">Novedades (EN)</a>
+    <a class="mobile-menu__link" href="/es/services/">Servicios</a>
+    <p class="mobile-menu__group">Producto</p>
+    <a class="mobile-menu__link mobile-menu__link--sub" href="/docs/security/">Security</a>
+    <a class="mobile-menu__link mobile-menu__link--sub" href="/benchmarks/">Benchmarks</a>
+    <a class="mobile-menu__link mobile-menu__link--sub" href="/compare/">Compare</a>
+    <a class="mobile-menu__link mobile-menu__link--sub" href="/mcp/">MCP server</a>
+    <a class="mobile-menu__link mobile-menu__link--sub" href="/models/">Models</a>
+    <a class="mobile-menu__link" href="https://github.com/nicolasramos/odooclaw" rel="noopener">GitHub</a>
+    <a class="btn btn--primary mobile-menu__cta" href="/es/docs/install/">Instalar OdooClaw</a>
+  </div>
+</nav>
+<main id="main">
+
+<section class="section" style="padding-top:40px">
+  <div class="container container--narrow">
+    <p class="eyebrow"><a href="/es/cases/">Todos los casos</a> · Compras y almacén</p>
+    <h1>Propuestas de reposición con movimientos reales</h1>
+    <p class="lead">O te quedas sin stock o te sobra medio almacén. Lo de en medio es raro, y normalmente te enteras cuando el cliente pregunta.</p>
+    <p class="small">Caso práctico 5 de 7 · 36 s</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container container--narrow">
+    <figure class="case-video">
+      <video controls playsinline preload="none" poster="/assets/img/cases/stock.jpg" width="1080" height="1350" style="width:100%;max-width:420px;height:auto">
+        <source src="/assets/video/cases/stock.mp4" type="video/mp4">
+        Tu navegador no puede reproducir el vídeo.
+      </video>
+      <figcaption>Faro Distribución es una empresa inventada para explicar el producto.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container container--narrow">
+    <h2>El problema</h2>
+    <p>Las roturas de stock cuestan entre el 4% y el 8% de la venta anual en retail, y el sobrestock inmoviliza el efectivo que necesitas para lo demás.</p><p>Comprar por costumbre sale barato hasta que deja de salir barato.</p>
+    <h2>Cómo funciona</h2>
+    <ol class="case-steps"><li><b>Usar tus reglas.</b> Las reglas de reposición que ya tienes en Odoo son el punto de partida, no un reemplazo.</li><li><b>Mirar la salida real.</b> Los movimientos de salida de los últimos meses, el stock actual y las reservas alimentan la previsión.</li><li><b>Tres decisiones.</b> Comprar 40, no comprar, esperar. Una línea por producto, con el motivo.</li><li><b>Tú apruebas.</b> El pedido de compra se crea solo cuando dices que sí, y la trazabilidad de lote dice a qué entregas llegó un lote malo.</li></ol>
+    <h2>Qué cambia</h2>
+    <div class="case-metrics"><div class="case-metric"><span class="num">12</span><span>referencias con decisión</span></div><div class="case-metric"><span class="num">40</span><span>unidades propuestas</span></div><div class="case-metric"><span class="num">2 s</span><span>para trazar un lote malo</span></div></div>
+    <h2>Qué no cambia</h2>
+    <ul><li>Nada se compra solo: la propuesta espera tu aprobación.</li><li>Si tu dato de stock está mal, la propuesta estará mal. Primero se limpia el dato.</li></ul>
+    <p class="small"><b>Requisitos:</b> Reglas de reposición y movimientos de stock en Odoo.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="container container--narrow">
+    <div class="case-cta">
+      <a class="btn btn--primary" href="https://github.com/nicolasramos/odooclaw" rel="noopener">Ver el repositorio</a>
+      <a class="btn" href="/es/services/">Implantación y soporte</a>
+    </div>
+    <h2>Más casos</h2>
+    <div class="case-grid"><a class="card case-card" href="/es/cases/whatsapp/"><img src="/assets/img/cases/whatsapp.jpg" alt="" width="400" height="500" loading="lazy"><div class="card__body"><span class="case-card__cat">Atención al cliente</span><h3 class="card__title">Soporte por WhatsApp a las 23:04, respondido a las 23:05</h3></div></a><a class="card case-card" href="/es/cases/evolution/"><img src="/assets/img/cases/evolution.jpg" alt="" width="400" height="500" loading="lazy"><div class="card__body"><span class="case-card__cat">OdooClaw Evolution</span><h3 class="card__title">Cambia Odoo desde el chat, con diff y vuelta atrás</h3></div></a><a class="card case-card" href="/es/cases/inbox/"><img src="/assets/img/cases/inbox.jpg" alt="" width="400" height="500" loading="lazy"><div class="card__body"><span class="case-card__cat">Bandeja y correo</span><h3 class="card__title">Ordena Gmail y Outlook y llévalos a Odoo</h3></div></a></div>
+  </div>
+</section>
+</main>
+<footer class="site-footer on-dark">
+  <div class="container container--wide">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="/es/">
+          <svg class="brand__mark" viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M6.4 27.6C8.4 18 13.4 10 24.6 5.4" stroke="#B44FD0" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M8 28.4C9.8 20 14.6 13.6 27 10" stroke="#D08CE4" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <path d="M9.8 29C11 22.6 16.2 17.6 27.6 15.2" stroke="#E9C7F2" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+        <circle cx="6.6" cy="27.2" r="2.3" fill="#B44FD0"/>
+      </svg>
+          <span class="brand__name">Odoo<em style="color:var(--violet-400)">Claw</em></span>
+        </a>
+        <p>Un asistente de IA de código abierto para Odoo que corre en tu propio hardware. Entorno MIT, autoalojado, sin suscripciones.</p>
+      </div>
+      <div class="footer__col">
+        <h2>Product</h2>
+        <ul>
+          <li><a href="/es/#capabilities">Overview</a></li>
+          <li><a href="/es/cases/">Casos de uso</a></li>
+          <li><a href="/es/docs/security/">Security</a></li>
+          <li><a href="/benchmarks/">Benchmarks</a></li>
+          <li><a href="/compare/">Compare</a></li>
+          <li><a href="/mcp/">MCP server</a></li>
+          <li><a href="/models/">Models</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2>Documentación</h2>
+        <ul>
+          <li><a href="/es/docs/install/">Instalación</a></li>
+          <li><a href="/es/docs/quickstart/">Primeros pasos</a></li>
+          <li><a href="/es/docs/architecture/">Arquitectura</a></li>
+          <li><a href="/docs/configuration/">Configuration</a></li>
+          <li><a href="/docs/tools/">Catálogo de herramientas</a></li>
+          <li><a href="/es/docs/troubleshooting/">Solución de problemas</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2>Proyecto</h2>
+        <ul>
+          <li><a href="https://github.com/nicolasramos/odooclaw" rel="noopener">GitHub</a></li>
+          <li><a href="https://github.com/nicolasramos/odooclaw/releases" rel="noopener">Versiones</a></li>
+          <li><a href="https://huggingface.co/nicolasramos" rel="noopener">Hugging Face</a></li>
+          <li><a href="/licence/">Licencias</a></li>
+          <li><a href="/contributing/">Contributing</a></li>
+          <li><a href="/roadmap/">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2>Empresa</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/es/services/">Servicios</a></li>
+          <li><a href="/es/support/">Soporte</a></li>
+          <li><a href="mailto:hola@nicolasramos.es">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__legal">
+      <span>© 2026 Nicolás Ramos</span>
+      <span class="footer__licence">Entorno y servidor MCP: MIT. Módulos de Odoo: AGPL-3 y LGPL-3.</span>
+      <a href="/es/privacy/">Privacidad</a>
+      <a href="/es/terms/">Términos</a>
+      <a href="/licence/">Licencias</a>
+      <a href="/docs/security/disclosure/">Divulgación de seguridad</a>
+      <span class="spacer"></span>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <span aria-current="true">ES</span><a href="/cases/stock/" hreflang="en">EN</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
