@@ -1327,7 +1327,7 @@ body=f'''
     <ul>
       <li><b>Speculative decoding:</b> +49% tokens per second on Linux.</li>
       <li><b>Model footprint:</b> under 1 GB, which is why a VPS is enough.</li>
-      <li><b>Light 1.2B quality:</b> 95% accuracy on real conversations, 600/600 record creations with full schemas.</li>
+      <li><b>Light 1.2B quality:</b> 95% accuracy on real conversations, 600/600 record creations with full schemas, and 42.4% business / 41.1% invoices on the v18 1000-case batteries. Use the 1.2B for chat on a small VPS; for bills use Medium 2.6B (94.2% conversation, 99.5% creation) or Vision (794/800 fields correct).</li>
       <li><b>Vision quality:</b> 794/800 fields correct on the invoice benchmark.</li>
     </ul>
     <div class="callout callout--neutral" {S}><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 7v4M8 5h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><div>Throughput is not accuracy. These numbers say how fast answers arrive on each machine; the quality numbers above say what the model gets right. Both are ours, both have a method, neither is a lab record.</div></div>

@@ -143,8 +143,8 @@ def techarticle(kind="TechArticle"):
 
 # ------------------------------------------------------------------ FAQ data
 FAQ = [
- ("Does it work with Odoo 16, 17, 18 and 19?", "Yes. Each version has its own branch of the Odoo module, `odooclaw_evolution`, with the channel model that version uses. Install it from odoo-addons.",
-  "¿Funciona con Odoo 16, 17, 18 y 19?", "Sí. Cada versión tiene su propia rama del módulo de Odoo, `odooclaw_evolution`, con el modelo de canal que usa esa versión. Se instala desde odoo-addons."),
+ ("Does it work with Odoo 16, 17, 18 and 19?", "Yes. Each version has its own branch of the bot module, `mail_bot_odooclaw`, with the channel model that version uses; installing it pulls `odooclaw_mcp`, its dependency. Install them from odoo-addons. `odooclaw_evolution` is an optional add-on.",
+  "¿Funciona con Odoo 16, 17, 18 y 19?", "Sí. Cada versión tiene su propia rama del módulo del bot, `mail_bot_odooclaw`, con el modelo de canal que usa esa versión; al instalarlo arrastra `odooclaw_mcp`, su dependencia. Se instalan desde odoo-addons. `odooclaw_evolution` es un módulo opcional."),
  ("Do I need a GPU?", "No. It runs on CPU: 20 tokens per second on a 1 vCPU VPS, 72 on an N100. A GPU makes it faster, not possible.",
   "¿Necesito una GPU?", "No. Funciona en CPU: 20 tokens por segundo en un VPS de 1 vCPU y 72 en un N100. Una GPU lo hace más rápido, no posible."),
  ("Does any data leave my server?", "Not when you run a local model. The installer needs no API keys, and the runtime makes no outbound calls for inference. You only download the models once.",
@@ -410,7 +410,7 @@ HOWTO = {"@type": "HowTo", "name": "Install OdooClaw", "step": [
     {"@type": "HowToStep", "name": "Point the module at the gateway"},
     {"@type": "HowToStep", "name": "Verify"}]}
 add("/docs/install/", dict(path="/docs/install/", locale="en",
-    title="Install OdooClaw on Linux, macOS, Docker or Doodba",
+    title="Install OdooClaw on Linux, macOS or Doodba",
     desc="Install the OdooClaw runtime with one command, add the Odoo module and send your first message in Discuss. Odoo 16, 17, 18 and 19.",
     hreflang_pair="/es/docs/install/", active="docs", og="/assets/img/og-docs.png",
     schema=ld(HOWTO, bc([("Home", "/"), ("Docs", "/docs/"), ("Install", "/docs/install/")]))), ins_body, ins_css)
@@ -426,7 +426,7 @@ ins_body_es = doc_page("es", "/es/docs/install/", "Instalación", "Instalar Odoo
     "Un comando para el entorno y luego el módulo de Odoo. Quince minutos en un servidor limpio.",
     ins_es, toc=[("run", "Ejecuta el instalador"), ("module", "Añade el módulo de Odoo"), ("channel", "Apunta el módulo a la pasarela"), ("verify", "Comprueba")])
 add("/es/docs/install/", dict(path="/es/docs/install/", locale="es",
-    title="Instalar OdooClaw en Linux, macOS, Docker o Doodba",
+    title="Instalar OdooClaw en Linux, macOS o Doodba",
     desc="Instala el entorno con un comando, añade el módulo de Odoo y envía tu primer mensaje en el chat. Odoo 16, 17, 18 y 19.",
     hreflang_pair="/docs/install/", active="docs", og="/assets/img/og-docs.png",
     schema=ld(bc([("Inicio", "/es/"), ("Docs", "/es/docs/"), ("Instalación", "/es/docs/install/")]))), ins_body_es, ins_css)
@@ -830,9 +830,15 @@ GENERATED["site.webmanifest"] = json.dumps({"name": "OdooClaw", "short_name": "O
               {"src": "/assets/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}],
     "theme_color": "#FCFCFD", "background_color": "#FCFCFD", "display": "browser"})
 GENERATED["install.sh"] = """#!/usr/bin/env bash
-# OdooClaw one-shot installer. Pinned to the latest release by the site build.
-set -e
-exec curl -fsSL https://raw.githubusercontent.com/nicolasramos/odooclaw/{v}/odooclaw/scripts/setup-local.sh | bash
+# OdooClaw one-shot installer.
+# macOS: Apple Silicon goes to the platform-detecting script on main (MLX via
+# oMLX; never llama.cpp). Linux: pinned to the latest release (llama.cpp).
+set -eo pipefail
+if [ "$(uname -s)" = "Darwin" ]; then
+  curl -fsSL https://raw.githubusercontent.com/nicolasramos/odooclaw/main/odooclaw/scripts/setup-local.sh | bash
+else
+  curl -fsSL https://raw.githubusercontent.com/nicolasramos/odooclaw/{v}/odooclaw/scripts/setup-local.sh | bash
+fi
 """.format(v=DATA["version"])
 GENERATED[".well-known/security.txt"] = ("Contact: mailto:hola@nicolasramos.es\n"
     "Expires: 2027-12-01T00:00:00.000Z\nPreferred-Languages: en, es\nCanonical: %s/.well-known/security.txt\n" % BASE)
