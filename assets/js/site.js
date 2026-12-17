@@ -112,13 +112,20 @@
     var tablist = document.querySelector('.tabs[role="tablist"]');
     if (tablist) {
       var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
-      var panels = Array.prototype.slice.call(tablist.querySelectorAll(".tabpanel"));
+      var panels = tabs.map(function (t) {
+        var id = t.getAttribute("aria-controls");
+        return id ? document.getElementById(id) : null;
+      });
+      if (!panels.some(Boolean)) {
+        var scope = tablist.parentNode || document;
+        panels = Array.prototype.slice.call(scope.querySelectorAll(".tabpanel"));
+      }
       function select(i) {
         tabs.forEach(function (t, j) {
           t.setAttribute("aria-selected", String(i === j));
           t.tabIndex = i === j ? 0 : -1;
         });
-        panels.forEach(function (p, j) { p.hidden = i !== j; });
+        panels.forEach(function (p, j) { if (p) p.hidden = i !== j; });
       }
       tabs.forEach(function (t, i) {
         t.addEventListener("click", function () { select(i); });
