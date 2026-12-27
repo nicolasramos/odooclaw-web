@@ -326,7 +326,7 @@
         <article class="card">
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3v5h5M8.5 14h7M8.5 17.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           <h3 class="card__title">Invoices become vendor bills</h3>
-          <p class="card__body">Drop a PDF in Discuss. It reads the supplier, the lines and the taxes, then creates the bill as a draft.</p>
+          <p class="card__body">Drop a PDF in Discuss. It reads the supplier, the lines and the taxes with per-field confidence, validates the NIF, and creates the draft bill only when the intake criteria are met.</p>
           <a class="link-arrow card__link" href="#">Invoice OCR
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -380,7 +380,7 @@
       <div class="section-head">
         <p class="eyebrow">Evolution</p>
         <h2 style="margin-top:16px">It extends your Odoo, and it writes down what it learns</h2>
-        <p class="lead" style="margin-top:12px">Two additions in v1.2.4: a module that lets the assistant change Odoo itself, and a core that keeps its own procedures as versioned skills.</p>
+        <p class="lead" style="margin-top:12px">The v1.2.4 module and skills core, completed by v1.2.5: skills you can archive and restore without losing them, a finished session that promotes its procedure into a proposed skill, and a session registry you can inspect.</p>
       </div>
 
       <div class="cards cards--3" style="margin-top:40px">
@@ -396,7 +396,7 @@
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 3 4 13h6l-1 8 9-10h-6l1-8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
           <h3 class="card__title">It writes and versions its own skills</h3>
           <p class="card__body">When it works out a procedure it saves it with <code>skill_write</code>, revises it with <code>skill_patch</code> and can undo with <code>skill_rollback</code>. Every version stays in SQLite, the prompt carries one line per skill, and <code>auto</code> or <code>propose</code> decides who approves a change.</p>
-          <a class="link-arrow card__link" href="/changelog/v1-2-3/">Read the v1.2.3 notes
+          <a class="link-arrow card__link" href="/changelog/v1-2-5/">Read the v1.2.5 notes
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
       </div>

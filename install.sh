@@ -6,5 +6,5 @@ set -eo pipefail
 if [ "$(uname -s)" = "Darwin" ]; then
   curl -fsSL https://raw.githubusercontent.com/nicolasramos/odooclaw/main/odooclaw/scripts/setup-local.sh | bash
 else
-  curl -fsSL https://raw.githubusercontent.com/nicolasramos/odooclaw/v1.2.4/odooclaw/scripts/setup-local.sh | bash
+  curl -fsSL https://raw.githubusercontent.com/nicolasramos/odooclaw/v1.2.5/odooclaw/scripts/setup-local.sh | bash
 fi

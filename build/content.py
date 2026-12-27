@@ -1012,7 +1012,7 @@ SHORT = {
   main='''
     <h2 id="runtime">The runtime</h2>
     <div class="code"><div class="code__head"><span class="code__lang">bash</span><button class="copy-btn" type="button">Copy</button></div><pre><span class="p">$</span> cd /path/to/odooclaw
-<span class="p">$</span> git fetch --tags && git checkout v{{version}}
+<span class="p">$</span> git fetch --tags && git checkout {{version}}
 <span class="p">$</span> ./install.sh   # rebuilds, keeps your config and models</pre></div>
     <p>Then restart the gateway service. The installer keeps the config you edited; it adds new keys with their defaults and prints what changed.</p>
     <h2 id="module">The Odoo module</h2>
