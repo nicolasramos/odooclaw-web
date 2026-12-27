@@ -29,6 +29,7 @@ GH_ICON = '<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path
 
 # Product disclosure items: (label, href, description)
 PRODUCT_ITEMS = [
+    ("The Tower", "/docs/tower/", "Your Odoo as a 3D office"),
     ("Security", "/docs/security/", "Permissions, ToolGuard, fails closed"),
     ("Benchmarks", "/benchmarks/", "Measured tok/s by hardware"),
     ("Compare", "/compare/", "Local versus cloud, by category"),

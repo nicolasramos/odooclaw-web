@@ -1447,3 +1447,62 @@ body=f'''
   </div>
 </section>''',
 )
+
+
+# ------------------------------------------------------------- the Tower
+def tower_body(en):
+    if en:
+        return """
+    <p><code>odooclaw_tower</code> is an optional Odoo module. Install it and <b>Discuss &rarr; La Torre</b> opens a 3D cutaway of an office building that mirrors the Odoo database it runs on: five floors by functional domain, one room per app or state, and a real number on every room.</p>
+    <figure class="card" style="margin:0"><img src="/assets/img/tower.webp" alt="The OdooClaw Tower inside Odoo: five floors of rooms with live counters and the agent chat on the right" loading="lazy" style="width:100%;border-radius:var(--r-md)"><figcaption class="small">Discuss &rarr; La Torre, inside Odoo 18</figcaption></figure>
+    <h2 id="what">What the building shows</h2>
+    <ul>
+      <li><b>Floors are domains</b>: ground floor for reception and service (web, calendar, knowledge, helpdesk), then sales, purchases and stock, finance, and operations and people.</li>
+      <li><b>Rooms are apps or queues</b>: an installed module or a concrete state of one (draft quotations, confirmed orders, posted invoices still unpaid, pending receipts, overdue tasks) with its count read from your database when the page loads.</li>
+      <li><b>An app that is not installed is a room under construction</b>: no counters, no people.</li>
+      <li><b>People sit where there is work</b>: a room with pending items has one or two people, an empty queue has none. The agent is the coral figure with the OC badge, in the room it is working in.</li>
+    </ul>
+    <h2 id="how">Where the numbers come from</h2>
+    <p>Nothing is a fixture. The state is computed server side from <code>ir.module.module</code> (which apps are installed) and <code>search_count</code> over real records (<code>sale.order</code>, <code>purchase.order</code>, <code>stock.picking</code>, <code>account.move</code>, <code>project.task</code>, <code>hr.expense</code>, and the counters of the areas defined in <code>mail.odooclaw.area</code>). No demo data ships in the module: the building you see is your database.</p>
+    <h2 id="chat">Talk to the agent from the tower</h2>
+    <p>When the module runs inside Odoo with the gateway connected, the chat on the right is the real assistant: the message goes to the bot DM and the answer comes back without leaving the page. Outside Odoo, in the standalone prototype, the agent script and the chat are simulated.</p>
+    <h2 id="install">Install</h2>
+    <p>The module lives in <a href="https://github.com/nicolasramos/odoo-addons" data-outbound>nicolasramos/odoo-addons</a> on every version branch (16.0, 17.0, 18.0, 19.0 and 20.0) and travels with the same release as the rest of the product, from <code>v1.2.5</code> on:</p>
+    <pre><code>odoo -d &lt;your-db&gt; -i odooclaw_tower</code></pre>
+    <p>It installs next to <code>mail_bot_odooclaw</code>; the <b>Torre</b> button in the top bar opens the same tower in a dialog from any screen. Keys: <b>1</b>-<b>5</b> floor view, <b>N</b> day or night, <b>C</b> follow the agent, <b>Space</b> pause, <b>Esc</b> back to the tower.</p>
+    <p class="small">Spanish and English interface. See <a href="/docs/install/">Install</a> for the runtime and <a href="/docs/channels/">Channels</a> for the gateway.</p>"""
+    return """
+    <p><code>odooclaw_tower</code> es un módulo opcional de Odoo. Lo instalas y <b>Discuss &rarr; La Torre</b> abre un corte en 3D de un edificio de oficinas que refleja la base de datos de Odoo donde corre: cinco plantas por dominio funcional, una sala por app o estado, y un número real en cada sala.</p>
+    <figure class="card" style="margin:0"><img src="/assets/img/tower.webp" alt="La Torre de OdooClaw dentro de Odoo: cinco plantas de salas con contadores en vivo y el chat del agente a la derecha" loading="lazy" style="width:100%;border-radius:var(--r-md)"><figcaption class="small">Discuss &rarr; La Torre, dentro de Odoo 18</figcaption></figure>
+    <h2 id="what">Qué enseña el edificio</h2>
+    <ul>
+      <li><b>Las plantas son dominios</b>: planta baja de recepción y servicio (web, calendario, conocimiento, soporte), después comercial, compras y almacén, finanzas, y operaciones y personas.</li>
+      <li><b>Las salas son apps o colas</b>: un módulo instalado o un estado concreto suyo (presupuestos en borrador, pedidos confirmados, facturas publicadas sin cobrar, recepciones pendientes, tareas atrasadas) con el recuento leído de tu base de datos al cargar la página.</li>
+      <li><b>Una app sin instalar es una sala en obras</b>: sin contadores y sin personas.</li>
+      <li><b>La gente se sienta donde hay trabajo</b>: una sala con pendientes tiene una o dos personas, una cola vacía no tiene ninguna. El agente es la figura coral con la chapa OC, en la sala en la que está trabajando.</li>
+    </ul>
+    <h2 id="how">De dónde salen los números</h2>
+    <p>Nada es de mentira. El estado se calcula en el servidor desde <code>ir.module.module</code> (qué apps están instaladas) y <code>search_count</code> sobre registros reales (<code>sale.order</code>, <code>purchase.order</code>, <code>stock.picking</code>, <code>account.move</code>, <code>project.task</code>, <code>hr.expense</code>, y los contadores de las áreas definidas en <code>mail.odooclaw.area</code>). El módulo no lleva datos de demostración: el edificio que ves es tu base de datos.</p>
+    <h2 id="chat">Hablar con el agente desde la torre</h2>
+    <p>Cuando el módulo corre dentro de Odoo con el gateway conectado, el chat de la derecha es el asistente de verdad: el mensaje va al DM del bot y la respuesta vuelve sin salir de la página. Fuera de Odoo, en el prototipo suelto, el guion del agente y el chat son simulados.</p>
+    <h2 id="install">Instalar</h2>
+    <p>El módulo vive en <a href="https://github.com/nicolasramos/odoo-addons" data-outbound>nicolasramos/odoo-addons</a> en todas las ramas de versión (16.0, 17.0, 18.0, 19.0 y 20.0) y viaja con la misma release que el resto del producto, desde <code>v1.2.5</code>:</p>
+    <pre><code>odoo -d &lt;tu-bd&gt; -i odooclaw_tower</code></pre>
+    <p>Se instala junto a <code>mail_bot_odooclaw</code>; el botón <b>Torre</b> de la barra superior abre la misma torre en un diálogo desde cualquier pantalla. Teclas: <b>1</b>-<b>5</b> vista de planta, <b>N</b> día o noche, <b>C</b> seguir al agente, <b>Espacio</b> pausa, <b>Esc</b> volver a la torre.</p>
+    <p class="small">Interfaz en español e inglés. Ver <a href="/es/docs/install/">Instalación</a> para el entorno y <a href="/es/docs/channels/">Canales</a> para el gateway.</p>"""
+
+
+TOWER = {
+ "en": dict(title="The OdooClaw Tower: your Odoo as a 3D office",
+            desc="The Tower draws your Odoo as a 3D office: a floor per domain, a room per app with live counters from your database, and the agent at work in its room.",
+            h1="The Tower: your Odoo, floor by floor",
+            lead="An optional Odoo module that turns the install into a 3D office building with real counters, and keeps the chat inside Odoo.",
+            main=tower_body(True),
+            toc=[("what", "What the building shows"), ("how", "Where the numbers come from"), ("chat", "Talk to the agent"), ("install", "Install")]),
+ "es": dict(title="La Torre de OdooClaw: tu Odoo como oficina en 3D",
+            desc="La Torre dibuja tu Odoo como oficina en 3D: una planta por dominio, una sala por app con contadores reales de tu base de datos y el agente en su sala.",
+            h1="La Torre: tu Odoo, planta a planta",
+            lead="Un módulo opcional de Odoo que convierte la instalación en un edificio de oficinas en 3D con contadores reales, y deja el chat dentro de Odoo.",
+            main=tower_body(False),
+            toc=[("what", "Qué enseña el edificio"), ("how", "De dónde salen los números"), ("chat", "Hablar con el agente"), ("install", "Instalar")]),
+}

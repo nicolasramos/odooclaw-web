@@ -108,6 +108,7 @@ table.table { overflow-wrap: anywhere; }
   <div class="disclosure" id="disclosure-product" hidden>
     <div class="container container--wide">
       <div class="disclosure__grid">
+            <a class="disclosure__link" href="/docs/tower/"><b>The Tower</b><span>Your Odoo as a 3D office</span></a>
             <a class="disclosure__link" href="/docs/security/"><b>Security</b><span>Permissions, ToolGuard, fails closed</span></a>
             <a class="disclosure__link" href="/benchmarks/"><b>Benchmarks</b><span>Measured tok/s by hardware</span></a>
             <a class="disclosure__link" href="/compare/"><b>Compare</b><span>Local versus cloud, by category</span></a>
@@ -133,6 +134,7 @@ table.table { overflow-wrap: anywhere; }
     <a class="mobile-menu__link" href="/changelog/">Changelog</a>
     <a class="mobile-menu__link" href="/services/">Services</a>
     <p class="mobile-menu__group">Product</p>
+    <a class="mobile-menu__link mobile-menu__link--sub" href="/docs/tower/">The Tower</a>
     <a class="mobile-menu__link mobile-menu__link--sub" href="/docs/security/">Security</a>
     <a class="mobile-menu__link mobile-menu__link--sub" href="/benchmarks/">Benchmarks</a>
     <a class="mobile-menu__link mobile-menu__link--sub" href="/compare/">Compare</a>
@@ -158,6 +160,7 @@ table.table { overflow-wrap: anywhere; }
     <div class="doc-side__label">Concepts</div>
     <ul>
       <li><a href="/docs/architecture/">Architecture</a></li>
+      <li><a href="/docs/tower/">The Tower</a></li>
       <li><a href="/docs/models/">Models</a></li>
       <li><a href="/docs/agents/">Agents and routing</a></li>
       <li><a href="/docs/security/">Security</a></li>
@@ -224,11 +227,11 @@ table.table { overflow-wrap: anywhere; }
     <a href="/docs/quickstart/">Quickstart</a>
     <a href="/docs/upgrade/">Upgrade</a>
     <a href="/docs/architecture/">Architecture</a>
+    <a href="/docs/tower/">The Tower</a>
     <a href="/docs/models/">Models</a>
     <a href="/docs/agents/">Agents and routing</a>
     <a href="/docs/security/">Security</a>
     <a href="/docs/memory/">Memory</a>
-    <a href="/docs/proactive/">Proactive assistance</a>
     <a href="/docs/tools/">Tool catalogue</a>
     <a href="/docs/tools/accounting/">Accounting</a>
     <a href="/docs/tools/inventory/">Inventory</a>
@@ -255,7 +258,7 @@ table.table { overflow-wrap: anywhere; }
         <h1 style="margin-top:var(--s-4)">v1.2.5</h1>
         <p class="lead" style="margin-top:var(--s-5)">26 Dec 2026. Latest release.</p>
 <h2 id="added">Added</h2>
-    <ul><li>OCR invoice intake, end to end: per-field confidence and a hard NIF validator (letter table fixed for rests 15-22).</li><li>Deterministic document type classifier (T5) and write-back of intake outcomes to the review queue.</li><li>Vendor bill creation gate with refusal paths and pinned criteria tests.</li><li>Draft expense from a ticket with category hint.</li><li>Contact proposal from a business card (dedupe + D4).</li><li>`skill_archive` to retire a skill without deleting it; a closed session can be promoted to a proposed skill (PR #147).</li><li>Inspectable session registry with identity, continuity and compaction (PR #153); session owner fields; `/odooclaw/cron/jobs` management API; read-only sessions API on the Odoo channel.</li><li>Composite module builder, third-party dependency map and session target version (PR #154); `odoo_get_ar_ap_aging` now requires its fields up front.</li><li>Artifacts tagged with their turn session and apply proofs recorded (PR #152 ties apply/rollback truth to the ledger).</li><li>Attachment ids structured into the media list on the Odoo channel.</li><li>Installers: non-interactive CLI contract + native Odoo installer, shellcheck harness; Apple Silicon routed to oMLX in setup-local.sh.</li><li>Docs: channels, command reference and operations guides; measured version matrix.</li></ul>
+    <ul><li>`odooclaw_tower`: the OdooClaw Tower, an optional Odoo module that draws the install as a 3D office building (a floor per domain, a room per app with live counters) with the agent chat inside Odoo.</li><li>OCR invoice intake, end to end: per-field confidence and a hard NIF validator (letter table fixed for rests 15-22).</li><li>Deterministic document type classifier (T5) and write-back of intake outcomes to the review queue.</li><li>Vendor bill creation gate with refusal paths and pinned criteria tests.</li><li>Draft expense from a ticket with category hint.</li><li>Contact proposal from a business card (dedupe + D4).</li><li>`skill_archive` to retire a skill without deleting it; a closed session can be promoted to a proposed skill (PR #147).</li><li>Inspectable session registry with identity, continuity and compaction (PR #153); session owner fields; `/odooclaw/cron/jobs` management API; read-only sessions API on the Odoo channel.</li><li>Composite module builder, third-party dependency map and session target version (PR #154); `odoo_get_ar_ap_aging` now requires its fields up front.</li><li>Artifacts tagged with their turn session and apply proofs recorded (PR #152 ties apply/rollback truth to the ledger).</li><li>Attachment ids structured into the media list on the Odoo channel.</li><li>Installers: non-interactive CLI contract + native Odoo installer, shellcheck harness; Apple Silicon routed to oMLX in setup-local.sh.</li><li>Docs: channels, command reference and operations guides; measured version matrix.</li></ul>
     <h2 id="fixed">Fixed</h2>
     <ul><li>Unauthenticated Odoo webhooks fail closed (PR #170); token-less mode is an explicit opt-in.</li><li>Cron expressions evaluated in the job&#x27;s timezone when it names one.</li><li>Session listing shows every user and every workspace by default.</li><li>Claims guard exempts only state citations.</li><li>`dev_view` honours the requested view anchor and requires `currency_field`.</li><li>Onboarding regenerates the embedded skills tree from source; CI checks workspace divergence.</li><li>Security (`ocr-invoice`): attachments are read with the sender&#x27;s permissions instead of the service session (PR #171).</li><li>Skills: archiving is reversible again and the dedupe no longer rewrites live skills (PR #161, NRA-6015).</li></ul>
     <h2 id="breaking">Breaking changes</h2>

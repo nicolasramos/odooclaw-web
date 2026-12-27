@@ -4,6 +4,7 @@
   "date": "2026-12-26",
   "sections": {
    "added": [
+    "`odooclaw_tower`: the OdooClaw Tower, an optional Odoo module that draws the install as a 3D office building (a floor per domain, a room per app with live counters) with the agent chat inside Odoo.",
     "OCR invoice intake, end to end: per-field confidence and a hard NIF validator (letter table fixed for rests 15-22).",
     "Deterministic document type classifier (T5) and write-back of intake outcomes to the review queue.",
     "Vendor bill creation gate with refusal paths and pinned criteria tests.",
