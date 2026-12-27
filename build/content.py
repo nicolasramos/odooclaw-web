@@ -1506,3 +1506,78 @@ TOWER = {
             main=tower_body(False),
             toc=[("what", "Qué enseña el edificio"), ("how", "De dónde salen los números"), ("chat", "Hablar con el agente"), ("install", "Instalar")]),
 }
+
+
+# ------------------------------------------------------------- inside Odoo (artifacts, sessions, scheduled tasks)
+def inside_body(en):
+    if en:
+        return """
+    <p>Besides the chat and the Tower, the Odoo module adds three sections to <b>Discuss</b> that mirror what the assistant has done: <a href="#artifacts">Artifacts</a>, <a href="#sessions">Sessions</a> and <a href="#scheduled">Scheduled Tasks</a>. They live inside the Odoo web client: no separate tab, no external dashboard.</p>
+    <h2 id="artifacts">Artifacts</h2>
+    <p>Discuss &rarr; <b>Artifacts</b> lists what the assistant produced in a conversation: a document, a table, a chart, a snippet of code, or the proof of a change it applied. Each artifact has a type (<code>document</code>, <code>table</code>, <code>code</code>, <code>chart</code>, <code>other</code>), a role in the flow (<code>document</code>, proposed change, check, apply proof) and a state: <b>proposed</b>, <b>applied</b>, <b>rejected</b> or <b>expired</b>.</p>
+    <ul>
+      <li>The content is stored as sanitized HTML, searchable as plain text; tags, the conversation and the engine session it came from are kept as references.</li>
+      <li>Only its owner and administrators see an artifact; it never crosses companies.</li>
+      <li>A proposal is accepted or rejected from the artifact itself; rejected and expired ones can be archived without deleting them.</li>
+    </ul>
+    <h2 id="sessions">Sessions</h2>
+    <p>Discuss &rarr; <b>Sessions</b> is a read-only mirror of the gateway session registry. Opening the menu synchronizes it (new sessions appear, changed ones update, sessions the gateway no longer lists are removed); the <b>Synchronize</b> button does the same on demand.</p>
+    <ul>
+      <li>The list shows subject, owner, channel, active document, state, last message and last update; each session opens a form with its transcript, the skills it proposed, the changes it applied and the artifacts it produced, each linking to its record in Odoo.</li>
+      <li>There is no New button: the gateway is the source of truth, so sessions cannot be created, edited or deleted in Odoo.</li>
+      <li>A regular user only sees their own sessions; an administrator sees the sessions of the companies they share.</li>
+      <li>Search covers subject, document and last message, with one filter per channel and state value the mirrored rows carry, plus a <b>My sessions</b> shortcut.</li>
+    </ul>
+    <h2 id="scheduled">Scheduled Tasks</h2>
+    <p>Discuss &rarr; <b>Scheduled Tasks</b> lists the cron jobs the assistant owns on the gateway: reminders and recurring tasks anyone can create from the chat ("remind me tomorrow at 19:00 to call Pepe").</p>
+    <ul>
+      <li>Each row carries the name, the message it will post, whether it is enabled, the schedule (a one-off date, a fixed interval or a cron expression with its timezone), the next and last run, and the last status.</li>
+      <li>The list synchronizes when the menu opens, when the list is read, and with the <b>Synchronize</b> button; <b>Pause</b> and <b>Resume</b> act on the gateway, not only on the mirror.</li>
+      <li>It shows your tasks; administrators see the ones of their companies.</li>
+    </ul>
+    <h2 id="tower">And the Tower</h2>
+    <p>The same module ships the 3D office building: <a href="/docs/tower/">see the Tower page</a>.</p>
+    <p class="small">All three sections ship in <code>mail_bot_odooclaw</code> on every version branch (16.0, 17.0, 18.0, 19.0 and 20.0), with Spanish and English translations.</p>"""
+    return """
+    <p>Además del chat y de La Torre, el módulo de Odoo añade tres secciones a <b>Discuss</b> que reflejan lo que ha hecho el asistente: <a href="#artifacts">Artefactos</a>, <a href="#sessions">Sesiones</a> y <a href="#scheduled">Tareas programadas</a>. Viven dentro del cliente web de Odoo: sin pestaña aparte ni panel externo.</p>
+    <h2 id="artifacts">Artefactos</h2>
+    <p>Discuss &rarr; <b>Artifacts</b> lista lo que el asistente ha producido en una conversación: un documento, una tabla, un gráfico, un trozo de código o la prueba de un cambio aplicado. Cada artefacto tiene un tipo (<code>document</code>, <code>table</code>, <code>code</code>, <code>chart</code>, <code>other</code>), un papel en el flujo (<code>document</code>, cambio propuesto, comprobación, prueba de aplicación) y un estado: <b>propuesto</b>, <b>aplicado</b>, <b>rechazado</b> o <b>caducado</b>.</p>
+    <ul>
+      <li>El contenido se guarda como HTML saneado, buscable como texto plano; las etiquetas, la conversación y la sesión del motor de la que viene se guardan como referencias.</li>
+      <li>Solo su dueño y los administradores ven un artefacto; nunca cruza compañías.</li>
+      <li>Una propuesta se acepta o se rechaza desde el propio artefacto; los rechazados y caducados se pueden archivar sin borrarlos.</li>
+    </ul>
+    <h2 id="sessions">Sesiones</h2>
+    <p>Discuss &rarr; <b>Sessions</b> es un espejo de solo lectura del registro de sesiones del gateway. Al abrir el menú se sincroniza (aparecen las nuevas, se actualizan las cambiadas y se quitan las que el gateway ya no lista); el botón <b>Synchronize</b> hace lo mismo a mano.</p>
+    <ul>
+      <li>La lista muestra asunto, dueño, canal, documento activo, estado, último mensaje y última actualización; cada sesión abre un formulario con su transcripción, las skills que propuso, los cambios que aplicó y los artefactos que produjo, cada uno enlazado a su registro en Odoo.</li>
+      <li>No hay botón de nuevo: el gateway es la fuente de verdad, así que las sesiones no se crean, editan ni borran en Odoo.</li>
+      <li>Un usuario normal solo ve sus sesiones; un administrador ve las de las compañías que comparte.</li>
+      <li>La búsqueda cubre asunto, documento y último mensaje, con un filtro por cada canal y estado que llevan las filas espejadas, y un atajo <b>Mis sesiones</b>.</li>
+    </ul>
+    <h2 id="scheduled">Tareas programadas</h2>
+    <p>Discuss &rarr; <b>Scheduled Tasks</b> lista las tareas programadas del asistente en el gateway: recordatorios y tareas recurrentes que cualquiera crea desde el chat («recuérdame mañana a las 19:00 llamar a Pepe»).</p>
+    <ul>
+      <li>Cada fila lleva el nombre, el mensaje que publicará, si está activa, la programación (una fecha puntual, un intervalo fijo o una expresión cron con su zona horaria), la próxima y la última ejecución y el último estado.</li>
+      <li>La lista se sincroniza al abrir el menú, al leer la lista y con el botón <b>Synchronize</b>; <b>Pause</b> y <b>Resume</b> actúan sobre el gateway, no solo sobre el espejo.</li>
+      <li>Muestra tus tareas; los administradores ven las de sus compañías.</li>
+    </ul>
+    <h2 id="tower">Y La Torre</h2>
+    <p>El mismo módulo trae el edificio de oficinas en 3D: <a href="/es/docs/tower/">ver la página de La Torre</a>.</p>
+    <p class="small">Las tres secciones van en <code>mail_bot_odooclaw</code> en todas las ramas de versión (16.0, 17.0, 18.0, 19.0 y 20.0), con traducciones a español e inglés.</p>"""
+
+
+INSIDE = {
+ "en": dict(title="Artifacts, Sessions and Scheduled Tasks inside Odoo",
+            desc="The Odoo module adds Artifacts, Sessions and Scheduled Tasks to Discuss: what the assistant produced, the sessions it runs and its cron jobs, all inside Odoo.",
+            h1="Inside Odoo: artifacts, sessions and scheduled tasks",
+            lead="Three sections of Discuss that mirror what the assistant has done and what it will do, with no separate window.",
+            main=inside_body(True),
+            toc=[("artifacts", "Artifacts"), ("sessions", "Sessions"), ("scheduled", "Scheduled Tasks"), ("tower", "And the Tower")]),
+ "es": dict(title="Artefactos, sesiones y tareas programadas dentro de Odoo",
+            desc="El módulo de Odoo añade Artefactos, Sesiones y Tareas programadas a Discuss: lo que produjo el asistente, sus sesiones y sus tareas, sin salir de Odoo.",
+            h1="Dentro de Odoo: artefactos, sesiones y tareas programadas",
+            lead="Tres secciones de Discuss que reflejan lo que ha hecho el asistente y lo que hará, sin ninguna ventana aparte.",
+            main=inside_body(False),
+            toc=[("artifacts", "Artefactos"), ("sessions", "Sesiones"), ("scheduled", "Tareas programadas"), ("tower", "Y La Torre")]),
+}

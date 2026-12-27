@@ -76,7 +76,7 @@ def doc_nav(locale, active):
     if locale == "en":
         groups = [
             ("Get started", [("Install", "/docs/install/"), ("Quickstart", "/docs/quickstart/"), ("Upgrade", "/docs/upgrade/")]),
-            ("Concepts", [("Architecture", "/docs/architecture/"), ("The Tower", "/docs/tower/"), ("Models", "/docs/models/"), ("Agents and routing", "/docs/agents/"), ("Security", "/docs/security/"), ("Memory", "/docs/memory/"), ("Proactive assistance", "/docs/proactive/")]),
+            ("Concepts", [("Architecture", "/docs/architecture/"), ("Inside Odoo", "/docs/inside-odoo/"), ("The Tower", "/docs/tower/"), ("Models", "/docs/models/"), ("Agents and routing", "/docs/agents/"), ("Security", "/docs/security/"), ("Memory", "/docs/memory/"), ("Proactive assistance", "/docs/proactive/")]),
             ("Tools", [("Tool catalogue", "/docs/tools/"), ("Accounting", "/docs/tools/accounting/"), ("Inventory", "/docs/tools/inventory/"), ("Workforce", "/docs/tools/workforce/"), ("Views and reports", "/docs/tools/views-reports/")]),
             ("Documents", [("Invoice OCR", "/docs/ocr/")]),
             ("Integrations", [("Channels", "/docs/channels/"), ("Skills", "/docs/skills/"), ("MCP server", "/docs/mcp/"), ("Voice", "/docs/voice/"), ("Browser copilot", "/docs/browser-copilot/")]),
@@ -86,7 +86,7 @@ def doc_nav(locale, active):
     else:
         groups = [
             ("Empezar", [("Instalación", "/es/docs/install/"), ("Primeros pasos", "/es/docs/quickstart/"), ("Upgrade", "/docs/upgrade/")]),
-            ("Conceptos", [("Arquitectura", "/es/docs/architecture/"), ("La Torre", "/es/docs/tower/"), ("Modelos", "/es/docs/models/"), ("Seguridad", "/es/docs/security/"), ("Memoria", "/docs/memory/"), ("Asistencia proactiva", "/docs/proactive/")]),
+            ("Conceptos", [("Arquitectura", "/es/docs/architecture/"), ("Dentro de Odoo", "/es/docs/inside-odoo/"), ("La Torre", "/es/docs/tower/"), ("Modelos", "/es/docs/models/"), ("Seguridad", "/es/docs/security/"), ("Memoria", "/docs/memory/"), ("Asistencia proactiva", "/docs/proactive/")]),
             ("Integraciones", [("Canales", "/es/docs/channels/"), ("Servidor MCP", "/docs/mcp/"), ("Voz", "/docs/voice/")]),
             ("Ejecución", [("Comandos", "/es/docs/commands/"), ("Operación", "/es/docs/operations/")]),
             ("Referencia (inglés)", [("Configuración completa", "/docs/config-reference/"), ("Agentes y enrutado", "/docs/agents/"), ("Skills", "/docs/skills/"), ("Programación", "/docs/scheduling/"), ("Herramientas", "/docs/tools-config/"), ("Launcher", "/docs/launcher/")]),
@@ -366,6 +366,7 @@ for a, b in [("/docs/install/", "/es/docs/install/"), ("/docs/quickstart/", "/es
              ("Popular pages", "Páginas populares"),
              ("Your first conversation", "Tu primera conversación"),
              ("The Tower: your Odoo as a 3D office", "La Torre: tu Odoo como oficina en 3D"),
+             ("Artifacts, sessions and scheduled tasks inside Odoo", "Artefactos, sesiones y tareas programadas dentro de Odoo"),
              ("Tool catalogue: 134 tools by domain", "Catálogo de herramientas: 134 por dominio"),
              ("Invoice OCR and the review path", "OCR de facturas y el camino de revisión"),
              ("Troubleshooting the failures people actually hit", "Solución de problemas reales"),
@@ -377,6 +378,7 @@ for a, b in [("/docs/install/", "/es/docs/install/"), ("/docs/quickstart/", "/es
              (">Quickstart<", ">Primeros pasos<"),
              (">Architecture<", ">Arquitectura<"),
              (">The Tower<", ">La Torre<"),
+             (">Inside Odoo<", ">Dentro de Odoo<"),
              (">Security<", ">Seguridad<"),
              (">Invoice OCR<", ">OCR de facturas<"),
              (">Troubleshooting<", ">Solución de problemas<"),
@@ -708,6 +710,17 @@ for _loc, _path, _crumb in [("en", "/docs/tower/", "The Tower"), ("es", "/es/doc
     _pair = "/es/docs/tower/" if _loc == "en" else "/docs/tower/"
     add(_path, dict(path=_path, locale=_loc, title=_d["title"], desc=_d["desc"], hreflang_pair=_pair, active="docs",
                     og="/assets/img/tower.png",
+                    schema=ld(techarticle(), bc([("Home" if _loc == "en" else "Inicio", "/" if _loc == "en" else "/es/"),
+                                                 ("Docs", "/docs/" if _loc == "en" else "/es/docs/"),
+                                                 (_crumb, _path)]))),
+        doc_page(_loc, _path, _crumb, _d["h1"], _d["lead"], _d["main"], toc=_d["toc"]), "")
+
+# ---- inside Odoo: artifacts, sessions, scheduled tasks (EN + ES)
+for _loc, _path, _crumb in [("en", "/docs/inside-odoo/", "Inside Odoo"), ("es", "/es/docs/inside-odoo/", "Dentro de Odoo")]:
+    _d = C.INSIDE[_loc]
+    _pair = "/es/docs/inside-odoo/" if _loc == "en" else "/docs/inside-odoo/"
+    add(_path, dict(path=_path, locale=_loc, title=_d["title"], desc=_d["desc"], hreflang_pair=_pair, active="docs",
+                    og="/assets/img/og-docs.png",
                     schema=ld(techarticle(), bc([("Home" if _loc == "en" else "Inicio", "/" if _loc == "en" else "/es/"),
                                                  ("Docs", "/docs/" if _loc == "en" else "/es/docs/"),
                                                  (_crumb, _path)]))),
