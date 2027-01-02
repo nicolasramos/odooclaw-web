@@ -106,6 +106,15 @@
 
   .sec-band { border-block: 1px solid var(--border-subtle); }
 
+  .card__ask {
+    margin: 0; padding-left: 10px; border-left: 2px solid var(--violet-200);
+    font-family: var(--font-mono); font-size: 11.5px; line-height: 1.55; color: var(--ink-600);
+  }
+  .card__ask { margin-top: auto; }
+  .card__ask span { display: block; margin-bottom: 3px; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); }
+  .card__ask + .card__link { margin-top: 0; }
+  @media (min-width: 900px) { .steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
   .perf-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-6); margin-bottom: var(--s-8); }
 
   .models { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
@@ -313,9 +322,9 @@
     <div class="container">
       <div class="caps-head">
         <div class="section-head">
-          <p class="eyebrow">Capacidades</p>
-          <h2 style="margin-top:16px">Qué hace dentro de Odoo</h2>
-          <p class="lead" style="margin-top:12px">Seis trabajos, cada uno termina en un registro real o en una respuesta real.</p>
+          <p class="eyebrow">Trabajos</p>
+          <h2 style="margin-top:16px">Dale un trabajo, dentro de Odoo</h2>
+          <p class="lead" style="margin-top:12px">Seis trabajos, cada uno termina en un registro real o en una respuesta real. Cada uno empieza como una frase en el chat, y los que repites se pueden guardar como skill.</p>
         </div>
         <a class="link-arrow" href="#">Ver las 134 herramientas
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -327,6 +336,7 @@
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3v5h5M8.5 14h7M8.5 17.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           <h3 class="card__title">Las facturas se convierten en facturas de proveedor</h3>
           <p class="card__body">Suelta un PDF en el chat. Lee el proveedor, las líneas y los impuestos con confianza por campo, valida el NIF y crea la factura en borrador solo cuando se cumplen los criterios de entrada.</p>
+          <p class="card__ask"><span>Tú escribes</span>Lee esta factura y prepara la factura de proveedor en borrador. No la valides.</p>
           <a class="link-arrow card__link" href="#">OCR de facturas
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -335,6 +345,7 @@
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           <h3 class="card__title">Respuestas de contabilidad con datos reales</h3>
           <p class="card__body">Facturas vencidas, antigüedad de saldos, resúmenes de impuestos y duplicados, leídos de tu base de datos al preguntar.</p>
+          <p class="card__ask"><span>Tú escribes</span>¿Qué facturas están vencidas este mes y cuál es la más antigua?</p>
           <a class="link-arrow card__link" href="#">Herramientas de contabilidad
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -343,6 +354,7 @@
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 8.5V16l9 4.5 9-4.5V8.5M12 13v7.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
           <h3 class="card__title">Compras, stock y recepciones</h3>
           <p class="card__body">Busca un producto, consulta disponibilidad, prepara una recepción y valídala sin salir del chat.</p>
+          <p class="card__ask"><span>Tú escribes</span>Busca la referencia 2281, mira el stock y prepara la recepción.</p>
           <a class="link-arrow card__link" href="#">Herramientas de inventario
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -351,6 +363,7 @@
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20c.9-3.6 3.9-5.5 7.5-5.5s6.6 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           <h3 class="card__title">Partes de horas, gastos y asistencia</h3>
           <p class="card__body">Registra horas en una tarea, sube un gasto desde una foto y consulta quién está hoy.</p>
+          <p class="card__ask"><span>Tú escribes</span>Apunta dos horas en la tarea de almacén y sube este gasto de la foto.</p>
           <a class="link-arrow card__link" href="#">Herramientas de personal
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -359,6 +372,7 @@
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 0 0-4 10.5V17h8v-3.5A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 20h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           <h3 class="card__title">Ayuda antes de que preguntes</h3>
           <p class="card__body">Cuando una pantalla tiene algo que merece la pena decir, el asistente abre un chat privado con un paso concreto. Desactivado por defecto.</p>
+          <p class="card__ask"><span>Tú escribes</span>Avísame cuando una factura lleve tres días en borrador.</p>
           <a class="link-arrow card__link" href="#">Asistencia proactiva
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -367,6 +381,7 @@
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           <h3 class="card__title">Notas de voz, de ida y vuelta</h3>
           <p class="card__body">Manda una nota de voz y recibe una respuesta. Pide que te conteste hablando y sube el audio al chat.</p>
+          <p class="card__ask"><span>Tú escribes</span>Manda una nota de voz: ¿cuánto debo esta semana? Respóndeme con audio.</p>
           <a class="link-arrow card__link" href="#">Funciones de voz
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -417,6 +432,24 @@
         <p class="eyebrow">Evolución</p>
         <h2 style="margin-top:16px">Amplía tu Odoo y apunta lo que aprende</h2>
         <p class="lead" style="margin-top:12px">El módulo y el núcleo de skills de la v1.2.4, completados por la v1.2.5: skills que se archivan y se restauran sin perderse, sesiones terminadas que promueven su procedimiento como skill propuesta y un registro de sesiones inspeccionable.</p>
+      </div>
+
+      <div class="steps steps--3" style="margin-top:40px">
+        <div class="step">
+          <div class="step__num">01</div>
+          <div class="step__title">Se lo enseñas una vez</div>
+          <p class="step__body">Haz la tarea en el chat, con tus palabras. Sin esquema y sin formulario que rellenar.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">02</div>
+          <div class="step__title">La sesión lo escribe</div>
+          <p class="step__body">Al cerrar la sesión propone el procedimiento como skill, y el modo, <code>propose</code> o <code>auto</code>, decide si espera aprobación o se aplica directamente.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">03</div>
+          <div class="step__title">La próxima vez ya lo sabe</div>
+          <p class="step__body">Una línea por skill en el prompt, todas las versiones en SQLite y <code>skill_rollback</code> si una revisión sale peor.</p>
+        </div>
       </div>
 
       <div class="cards cards--3" style="margin-top:40px">
@@ -600,8 +633,8 @@
           <p>El asistente se ejecuta como el usuario que pregunta, así que los derechos de acceso y las reglas de registro se aplican igual que para esa persona.</p>
         </div>
         <div class="triad__item">
-          <h3>Cada llamada se valida</h3>
-          <p>ToolGuard comprueba el esquema, aplica la lista de modelos permitidos y detiene las llamadas destructivas hasta que alguien confirma.</p>
+          <h3>Tú apruebas lo que importa</h3>
+          <p>ToolGuard comprueba el esquema y la lista de modelos permitidos, y lo destructivo espera a una persona. Lo que propone sigue propuesto hasta que alguien lo aplica.</p>
         </div>
         <div class="triad__item">
           <h3>Falla en cerrado</h3>

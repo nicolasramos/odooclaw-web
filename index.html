@@ -149,6 +149,15 @@ table.table { overflow-wrap: anywhere; }
 
   .sec-band { border-block: 1px solid var(--border-subtle); }
 
+  .card__ask {
+    margin: 0; padding-left: 10px; border-left: 2px solid var(--violet-200);
+    font-family: var(--font-mono); font-size: 11.5px; line-height: 1.55; color: var(--ink-600);
+  }
+  .card__ask { margin-top: auto; }
+  .card__ask span { display: block; margin-bottom: 3px; font-size: 9.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-400); }
+  .card__ask + .card__link { margin-top: 0; }
+  @media (min-width: 900px) { .steps--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
   .perf-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--s-6); margin-bottom: var(--s-8); }
 
   .models { display: grid; gap: var(--s-4); grid-template-columns: 1fr; }
@@ -380,9 +389,9 @@ table.table { overflow-wrap: anywhere; }
     <div class="container">
       <div class="caps-head">
         <div class="section-head">
-          <p class="eyebrow">Capabilities</p>
-          <h2 style="margin-top:16px">What it does inside Odoo</h2>
-          <p class="lead" style="margin-top:12px">Six jobs, each one ending in a real record or a real answer.</p>
+          <p class="eyebrow">Jobs</p>
+          <h2 style="margin-top:16px">Give it a job, inside Odoo</h2>
+          <p class="lead" style="margin-top:12px">Six jobs, each one ending in a real record or a real answer. Every job starts as one sentence in Discuss, and the ones you repeat can be kept as a skill.</p>
         </div>
         <a class="link-arrow" href="/docs/tools/">Browse the 134 tools
           <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -394,6 +403,7 @@ table.table { overflow-wrap: anywhere; }
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3v5h5M8.5 14h7M8.5 17.5h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           <h3 class="card__title">Invoices become vendor bills</h3>
           <p class="card__body">Drop a PDF in Discuss. It reads the supplier, the lines and the taxes with per-field confidence, validates the NIF, and creates the draft bill only when the intake criteria are met.</p>
+          <p class="card__ask"><span>You type</span>Read this invoice and draft the vendor bill. Do not post it.</p>
           <a class="link-arrow card__link" href="/docs/ocr/">Invoice OCR
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -402,6 +412,7 @@ table.table { overflow-wrap: anywhere; }
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           <h3 class="card__title">Accounting answers from live data</h3>
           <p class="card__body">Overdue invoices, aging, tax summaries and duplicate checks, read from your database at the moment you ask.</p>
+          <p class="card__ask"><span>You type</span>Which invoices are overdue this month, and which one is the oldest?</p>
           <a class="link-arrow card__link" href="/docs/tools/accounting/">Accounting tools
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -410,6 +421,7 @@ table.table { overflow-wrap: anywhere; }
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 8.5 12 4l9 4.5-9 4.5-9-4.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3 8.5V16l9 4.5 9-4.5V8.5M12 13v7.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
           <h3 class="card__title">Purchases, stock and receipts</h3>
           <p class="card__body">Find a product, check availability, prepare a receipt and validate it, without leaving the chat.</p>
+          <p class="card__ask"><span>You type</span>Find reference 2281, check the stock and prepare the receipt.</p>
           <a class="link-arrow card__link" href="/docs/tools/inventory/">Inventory tools
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -418,6 +430,7 @@ table.table { overflow-wrap: anywhere; }
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="8" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 20c.9-3.6 3.9-5.5 7.5-5.5s6.6 1.9 7.5 5.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           <h3 class="card__title">Timesheets, expenses and attendance</h3>
           <p class="card__body">Register hours on a task, file an expense from a photo, check who is in today.</p>
+          <p class="card__ask"><span>You type</span>Log two hours on the warehouse task and file this expense photo.</p>
           <a class="link-arrow card__link" href="/docs/tools/workforce/">Workforce tools
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -426,6 +439,7 @@ table.table { overflow-wrap: anywhere; }
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3a6 6 0 0 0-4 10.5V17h8v-3.5A6 6 0 0 0 12 3Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9.5 20h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           <h3 class="card__title">Help before you ask</h3>
           <p class="card__body">When a screen has something worth saying, the assistant opens a private chat with a concrete next step. Off by default.</p>
+          <p class="card__ask"><span>You type</span>Tell me when a bill has been sitting in draft for three days.</p>
           <a class="link-arrow card__link" href="/docs/proactive/">Proactive assistance
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -434,6 +448,7 @@ table.table { overflow-wrap: anywhere; }
           <span class="card__icon"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
           <h3 class="card__title">Voice notes, in and out</h3>
           <p class="card__body">Send a voice note and get an answer. Ask for a spoken reply and it uploads one to the chat.</p>
+          <p class="card__ask"><span>You type</span>Send a voice note: what do I owe this week? Answer with audio.</p>
           <a class="link-arrow card__link" href="/docs/voice/">Voice features
             <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </article>
@@ -484,6 +499,24 @@ table.table { overflow-wrap: anywhere; }
         <p class="eyebrow">Evolution</p>
         <h2 style="margin-top:16px">It extends your Odoo, and it writes down what it learns</h2>
         <p class="lead" style="margin-top:12px">The v1.2.4 module and skills core, completed by v1.2.5: skills you can archive and restore without losing them, a finished session that promotes its procedure into a proposed skill, and a session registry you can inspect.</p>
+      </div>
+
+      <div class="steps steps--3" style="margin-top:40px">
+        <div class="step">
+          <div class="step__num">01</div>
+          <div class="step__title">Show it once</div>
+          <p class="step__body">Do the task in Discuss, in your own words. No schema, no form to fill in.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">02</div>
+          <div class="step__title">The session writes it down</div>
+          <p class="step__body">When the session closes it promotes the procedure to a proposed skill, and the mode, <code>propose</code> or <code>auto</code>, decides whether it waits for approval or is applied directly.</p>
+        </div>
+        <div class="step">
+          <div class="step__num">03</div>
+          <div class="step__title">Next time it already knows</div>
+          <p class="step__body">One line per skill in the prompt, every version kept in SQLite, and <code>skill_rollback</code> if a revision turns out worse.</p>
+        </div>
       </div>
 
       <div class="cards cards--3" style="margin-top:40px">
@@ -667,8 +700,8 @@ table.table { overflow-wrap: anywhere; }
           <p>The assistant runs as the asking user, so Odoo access rights and record rules apply exactly as they do for that person.</p>
         </div>
         <div class="triad__item">
-          <h3>Every call is validated</h3>
-          <p>ToolGuard checks the schema, enforces the model allowlist and stops destructive calls until someone confirms.</p>
+          <h3>You approve what matters</h3>
+          <p>ToolGuard checks the schema and the model allowlist, and anything destructive waits for a person. What it proposes stays proposed until someone applies it.</p>
         </div>
         <div class="triad__item">
           <h3>Fails closed</h3>
